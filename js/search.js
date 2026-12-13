@@ -1,0 +1,334 @@
+/* =========================================================
+   Vidhyajan Classes — accessible global search
+   ========================================================= */
+
+(function () {
+  "use strict";
+
+  const data = window.VC_DATA || {};
+  const notes = window.VC_NOTES || [];
+  const assessment = window.VC_ASSESSMENT || { quizzes: [], pyqs: [] };
+  const overlay = document.getElementById("searchOverlay");
+  const input = document.getElementById("globalSearchInput");
+  const resultsEl = document.getElementById("searchResults");
+  const clearBtn = document.getElementById("searchClear");
+  const filters = Array.from(document.querySelectorAll("[data-search-type]"));
+
+  if (!overlay || !input || !resultsEl) return;
+
+  const typeLabels = {
+    exam: "Examination",
+    note: "Study note",
+    affairs: "Current affairs",
+    pyq: "PYQ set",
+    quiz: "Practice test",
+    page: "Page"
+  };
+
+  const typeIcons = {
+    exam: "landmark",
+    note: "book-open",
+    affairs: "newspaper",
+    pyq: "file-text",
+    quiz: "target",
+    page: "layers"
+  };
+
+  let activeType = "all";
+  let index = [];
+
+  function buildIndex() {
+    const items = [];
+
+    (data.exams || []).forEach((exam) => {
+      items.push({
+        type: "exam",
+        title: exam.title,
+        description: `${exam.group} • ${exam.description}`,
+        href: exam.href,
+        tags: [exam.group, exam.mode, exam.eligibility, exam.shortTitle].join(" ")
+      });
+    });
+
+    notes.forEach((subject) => {
+      items.push({
+        type: "note",
+        title: subject.title,
+        description: `${subject.chapters.length} chapter${subject.chapters.length === 1 ? "" : "s"} · ${subject.description}`,
+        href: `study-materials/subject.html?subject=${subject.id}`,
+        tags: `${subject.title} ${subject.hindi || ""} study materials notes`
+      });
+      subject.chapters.forEach((chapter) => {
+        items.push({
+          type: "note",
+          title: chapter.title,
+          description: `${subject.title} · ${chapter.summary}`,
+          href: `study-materials/subject.html?subject=${subject.id}&chapter=${chapter.id}`,
+          tags: `${subject.title} ${subject.hindi || ""} ${chapter.level} ${chapter.titleHi || ""} notes`
+        });
+      });
+    });
+
+    (window.VC_NCERT && window.VC_NCERT.classes || []).forEach((entry) => {
+      items.push({
+        type: "note",
+        title: `NCERT Class ${entry.id}`,
+        description: `${entry.stage} · ${entry.subjects.length} subjects · ${entry.subjects.slice(0, 3).map((subject) => subject.name).join(", ")}`,
+        href: `ncert/class.html?class=${entry.id}`,
+        tags: `ncert class ${entry.id} ${entry.stage} ${entry.subjects.map((subject) => `${subject.name} ${subject.book}`).join(" ")}`
+      });
+    });
+
+    (data.currentAffairs || []).forEach((article) => {
+      items.push({
+        type: "affairs",
+        title: article.title,
+        description: `${article.category} • ${article.summary}`,
+        href: `current-affairs/index.html?article=${article.id}`,
+        tags: `${article.category} ${article.syllabus} current affairs`
+      });
+    });
+
+    (assessment.quizzes || []).forEach((quiz) => {
+      items.push({
+        type: "quiz",
+        title: quiz.title,
+        description: `${quiz.questions.length} sample questions · ${quiz.subtitle}`,
+        href: `quizzes/quiz.html?quiz=${quiz.id}`,
+        tags: `${quiz.category} ${quiz.level} quiz practice test`
+      });
+    });
+
+    (assessment.pyqs || []).forEach((paper) => {
+      items.push({
+        type: "pyq",
+        title: paper.title,
+        description: `${paper.examLabel} ${paper.year} · ${paper.subject} · ${paper.type === "MCQ" ? "Sample questions" : "Descriptive practice"}`,
+        href: `pyq/index.html?paper=${paper.id}`,
+        tags: `${paper.exam} ${paper.year} ${paper.subject} ${paper.paper} previous year questions`
+      });
+    });
+
+    [
+      ["Student dashboard", "Track bookmarks, quiz scores and local study progress.", "dashboard/index.html", "dashboard progress bookmarks"],
+      ["About Vidhyajan Classes", "Our mission, educational approach and content standards.", "about.html", "about mission vision standards"],
+      ["Contact and corrections", "Send a content correction or platform message.", "contact.html", "contact corrections help"],
+      ["UPSC preparation hub", "Syllabus, prelims, mains, subjects and resources.", "upsc/index.html", "upsc civil services ias"],
+      ["UPSC syllabus and pattern", "Prelims, mains, optional and interview structure.", "upsc/syllabus.html", "upsc syllabus exam pattern"],
+      ["Bihar government exam portal", "BPSC, Bihar Police, BSSC, teaching and other exams.", "bihar-exams/index.html", "bihar bpsc police bssc teaching"],
+      ["Study materials library", "All subjects and chapter-wise notes.", "study-materials/index.html", "notes subjects study materials"],
+      ["NCERT books by class", "Class 1 to 8 and Class 10 to 12 subject and book map.", "ncert/index.html", "ncert class 1 2 3 4 5 6 7 8 10 11 12 books school"],
+      ["Current affairs library", "Curated explainers for UPSC and BPSC.", "current-affairs/index.html", "current affairs daily news"],
+      ["Previous year questions", "Sample practice sets and official source links.", "pyq/index.html", "pyq previous year papers"],
+      ["Practice tests", "Daily, subject and exam-wise quizzes.", "quizzes/index.html", "quiz mock test practice"],
+      ["Privacy policy", "How local demo data is stored.", "privacy.html", "privacy data localstorage"],
+      ["Terms and conditions", "Platform use and educational limitations.", "terms.html", "terms conditions"],
+      ["Disclaimer", "Official verification and accuracy notice.", "disclaimer.html", "disclaimer official verification"]
+    ].forEach(([title, description, href, tags]) => {
+      items.push({ type: "page", title, description, href, tags });
+    });
+
+    return items.map((item) => ({
+      ...item,
+      haystack: `${item.title} ${item.description} ${item.tags}`.toLowerCase()
+    }));
+  }
+
+  function escapeRegex(value) {
+    return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function highlight(text, query) {
+    const raw = String(text || "");
+    const terms = query
+      .trim()
+      .split(/\s+/)
+      .filter((term) => term.length > 1)
+      .map(escapeRegex);
+    if (!terms.length) return window.VC.escapeHtml(raw);
+    const regex = new RegExp(`(${terms.join("|")})`, "gi");
+    return raw
+      .split(regex)
+      .map((part, indexPart) =>
+        indexPart % 2 === 1
+          ? `<mark>${window.VC.escapeHtml(part)}</mark>`
+          : window.VC.escapeHtml(part)
+      )
+      .join("");
+  }
+
+  function scoreEntry(entry, query) {
+    const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!terms.length) return 0;
+    if (!terms.every((term) => entry.haystack.includes(term))) return 0;
+    let score = 0;
+    const title = entry.title.toLowerCase();
+    terms.forEach((term) => {
+      if (title === term) score += 80;
+      else if (title.startsWith(term)) score += 50;
+      else if (title.includes(term)) score += 34;
+      if (entry.tags.toLowerCase().includes(term)) score += 10;
+      if (entry.description.toLowerCase().includes(term)) score += 6;
+    });
+    const order = { exam: 6, note: 5, affairs: 4, pyq: 3, quiz: 2, page: 1 };
+    return score + (order[entry.type] || 0);
+  }
+
+  function renderEmpty(query) {
+    resultsEl.innerHTML = `
+      <div class="search-empty">
+        ${window.VC.icon("search")}
+        <h3>No results for “${window.VC.escapeHtml(query)}”</h3>
+        <p>Try a shorter phrase, check the spelling, or browse the study materials library.</p>
+        <p><a class="link-arrow" href="${window.VC.url("study-materials/index.html")}">Browse study materials ${window.VC.icon("arrow-right")}</a></p>
+      </div>`;
+    clearBtn.hidden = false;
+  }
+
+  function renderSuggestions() {
+    const shortcuts = [
+      ["Daily mixed quiz", "5 minutes", "quizzes/quiz.html?quiz=daily", "target"],
+      ["Indian Polity notes", "Constitution and rights", "study-materials/subject.html?subject=polity", "scale"],
+      ["BPSC preparation", "Bihar PSC portal", "bihar-exams/bpsc.html", "scale"],
+      ["Current affairs", "Curated exam explainers", "current-affairs/index.html", "newspaper"],
+      ["PYQ library", "Filter by exam and year", "pyq/index.html", "file-text"]
+    ];
+    resultsEl.innerHTML = `
+      <div class="search-results__meta"><span><strong>Quick links</strong> to start with</span></div>
+      ${shortcuts.map(([title, description, href, iconName]) => `
+        <a class="search-result" href="${window.VC.url(href)}">
+          <span class="search-result__icon">${window.VC.icon(iconName)}</span>
+          <span class="search-result__body">
+            <span class="search-result__top">
+              <span class="search-result__title">${window.VC.escapeHtml(title)}</span>
+              <span class="search-result__type">Shortcut</span>
+            </span>
+            <span class="search-result__desc">${window.VC.escapeHtml(description)}</span>
+          </span>
+        </a>`).join("")}`;
+    clearBtn.hidden = true;
+  }
+
+  function render(query) {
+    const trimmed = query.trim();
+    if (!trimmed) {
+      renderSuggestions();
+      return;
+    }
+
+    const filtered = index
+      .filter((entry) => activeType === "all" || entry.type === activeType)
+      .map((entry) => ({ entry, score: scoreEntry(entry, trimmed) }))
+      .filter((item) => item.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 14)
+      .map((item) => item.entry);
+
+    clearBtn.hidden = false;
+
+    if (!filtered.length) {
+      renderEmpty(trimmed);
+      return;
+    }
+
+    resultsEl.innerHTML = `
+      <div class="search-results__meta">
+        <span><strong>${filtered.length}</strong> result${filtered.length === 1 ? "" : "s"} for “${window.VC.escapeHtml(trimmed)}”</span>
+        <span>${activeType === "all" ? "All content" : typeLabels[activeType]}</span>
+      </div>
+      ${filtered.map((entry) => `
+        <a class="search-result" href="${window.VC.url(entry.href)}">
+          <span class="search-result__icon">${window.VC.icon(typeIcons[entry.type] || "layers")}</span>
+          <span class="search-result__body">
+            <span class="search-result__top">
+              <span class="search-result__title">${highlight(entry.title, trimmed)}</span>
+              <span class="search-result__type">${typeLabels[entry.type] || "Content"}</span>
+            </span>
+            <span class="search-result__desc">${highlight(entry.description, trimmed)}</span>
+          </span>
+        </a>`).join("")}`;
+  }
+
+  function openSearch(initialQuery) {
+    window.VC.closeMobileNav();
+    overlay.hidden = false;
+    document.body.classList.add("modal-open");
+    if (typeof initialQuery === "string" && initialQuery.trim()) {
+      input.value = initialQuery.trim();
+      render(input.value);
+    } else {
+      input.value = "";
+      render("");
+    }
+    window.setTimeout(() => input.focus(), 20);
+  }
+
+  function closeSearch() {
+    overlay.hidden = true;
+    document.body.classList.remove("modal-open");
+    const trigger = document.querySelector("[data-open-search]");
+    if (trigger) trigger.focus();
+  }
+
+  index = buildIndex();
+
+  document.addEventListener("click", (event) => {
+    const openTrigger = event.target.closest("[data-open-search]");
+    if (openTrigger) {
+      event.preventDefault();
+      openSearch();
+      return;
+    }
+    if (event.target.closest("[data-close-search]")) {
+      event.preventDefault();
+      closeSearch();
+      return;
+    }
+    if (event.target.closest(".search-result")) {
+      closeSearch();
+    }
+  });
+
+  input.addEventListener("input", () => render(input.value));
+
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      const first = resultsEl.querySelector(".search-result");
+      if (first) {
+        event.preventDefault();
+        window.location.href = first.getAttribute("href");
+      }
+    }
+  });
+
+  clearBtn.addEventListener("click", () => {
+    input.value = "";
+    input.focus();
+    render("");
+  });
+
+  filters.forEach((filter) => {
+    filter.addEventListener("click", () => {
+      activeType = filter.dataset.searchType;
+      filters.forEach((item) => item.setAttribute("aria-pressed", String(item === filter)));
+      render(input.value);
+    });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !overlay.hidden) {
+      closeSearch();
+      return;
+    }
+    const tag = document.activeElement ? document.activeElement.tagName.toLowerCase() : "";
+    const isTyping = ["input", "textarea", "select"].includes(tag) || document.activeElement.isContentEditable;
+    if (event.key === "/" && !isTyping && overlay.hidden) {
+      event.preventDefault();
+      openSearch();
+    }
+  });
+
+  window.VC.openSearch = openSearch;
+  window.VC.closeSearch = closeSearch;
+  window.VC.searchIndex = index;
+})();

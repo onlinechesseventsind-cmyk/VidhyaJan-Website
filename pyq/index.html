@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Previous Year Questions — Vidhyajan Classes</title>
+  <meta name="description" content="Filter original practice sets modelled on UPSC, BPSC, Bihar Police, SSC, Railway and other exams. Official previous-paper source links included.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/notes-data.js" defer></script>
+  <script src="../js/data.js" defer></script>
+  <script src="../js/ncert-data.js" defer></script>
+  <script src="../js/assessment-data.js" defer></script>
+  <script src="../js/exam-data.js" defer></script>
+  <script src="../js/components.js" defer></script>
+  <script src="../js/search.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/pyq.js" defer></script>
+</head>
+<body data-root=".." data-page="pyqs">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero__inner">
+        <div>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a>
+            <span data-icon="chevron-right"></span>
+            <span aria-current="page">Previous year questions</span>
+          </nav>
+          <p class="eyebrow">Practise the pattern, verify the paper</p>
+          <h1>Previous year question practice</h1>
+          <p class="page-hero__lead">
+            Use the practice sets below to test concepts in an exam-like format. Each set is original
+            sample material written for this platform. To read an actual official paper, use the
+            commission's own previous-paper page linked with every set.
+          </p>
+        </div>
+        <div class="page-hero__aside">
+          <div class="page-hero__aside-item"><span data-icon="file-text"></span> Exam and year filters</div>
+          <div class="page-hero__aside-item"><span data-icon="check-circle"></span> Answer explanations included</div>
+          <div class="page-hero__aside-item"><span data-icon="external-link"></span> Official source links</div>
+          <div class="page-hero__aside-item"><span data-icon="info"></span> No fake official PDFs</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="notice" style="margin-bottom:1.3rem;">
+          <span data-icon="alert-circle"></span>
+          <span><strong>Important:</strong> the question sets here are practice material, not official question papers. They are clearly labelled as samples. Use the official link for the authentic previous paper.</span>
+        </div>
+
+        <form class="pyq-filters" id="pyqFilters" aria-label="Filter previous year question sets">
+          <div class="field">
+            <label class="field-label" for="pyqExam">Exam</label>
+            <select id="pyqExam">
+              <option value="all">All exams</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="pyqYear">Year</label>
+            <select id="pyqYear">
+              <option value="all">All years</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="pyqSubject">Subject</label>
+            <select id="pyqSubject">
+              <option value="all">All subjects</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="pyqType">Format</label>
+            <select id="pyqType">
+              <option value="all">All formats</option>
+              <option value="MCQ">MCQ practice</option>
+              <option value="Descriptive">Descriptive practice</option>
+            </select>
+          </div>
+          <div class="pyq-filter-actions">
+            <button class="btn btn--outline btn--sm" type="reset" id="pyqReset">Reset</button>
+          </div>
+        </form>
+
+        <div class="pyq-results-head">
+          <p><strong id="pyqCount">0</strong> practice set(s) shown</p>
+          <p>Newest first · Original sample questions</p>
+        </div>
+
+        <div class="pyq-list" id="pyqList"></div>
+
+        <div class="empty-state pyq-empty" id="pyqEmpty" hidden>
+          <span data-icon="file-text"></span>
+          <h3>No practice set matches those filters</h3>
+          <p>Reset the filters or choose a broader subject. You can also search the site for a chapter to revise first.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="official-sources">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-heading__copy">
+            <p class="eyebrow">Primary sources</p>
+            <h2>Where to find genuine official question papers</h2>
+            <p>These portals are maintained by the recruiting authorities. Availability and download formats are controlled by each portal.</p>
+          </div>
+        </div>
+        <div class="hub-grid">
+          <a class="hub-card" href="https://upsc.gov.in/examinations/previous-question-papers" target="_blank" rel="noopener">
+            <div class="hub-card__top"><span class="icon-tile"><span data-icon="landmark"></span></span><span class="badge badge--neutral">UPSC</span></div>
+            <h3>UPSC previous question papers</h3>
+            <p>Official preliminary and main examination papers published by the Union Public Service Commission.</p>
+            <div class="hub-card__foot"><span>Official portal</span><span data-icon="external-link"></span></div>
+          </a>
+          <a class="hub-card" href="https://bpsc.bihar.gov.in/" target="_blank" rel="noopener">
+            <div class="hub-card__top"><span class="icon-tile"><span data-icon="scale"></span></span><span class="badge badge--neutral">BPSC</span></div>
+            <h3>Bihar Public Service Commission</h3>
+            <p>Check the commission's downloads, notices and examination pages for official BPSC material.</p>
+            <div class="hub-card__foot"><span>Official portal</span><span data-icon="external-link"></span></div>
+          </a>
+          <a class="hub-card" href="https://csbc.bihar.gov.in/" target="_blank" rel="noopener">
+            <div class="hub-card__top"><span class="icon-tile"><span data-icon="shield"></span></span><span class="badge badge--neutral">CSBC</span></div>
+            <h3>Central Selection Board of Constable</h3>
+            <p>Bihar Police constable recruitment notices, syllabi and candidate information.</p>
+            <div class="hub-card__foot"><span>Official portal</span><span data-icon="external-link"></span></div>
+          </a>
+          <a class="hub-card" href="https://bssc.bihar.gov.in/" target="_blank" rel="noopener">
+            <div class="hub-card__top"><span class="icon-tile"><span data-icon="file-text"></span></span><span class="badge badge--neutral">BSSC</span></div>
+            <h3>Bihar Staff Selection Commission</h3>
+            <p>BSSC advertisements, syllabi and examination updates published by the commission.</p>
+            <div class="hub-card__foot"><span>Official portal</span><span data-icon="external-link"></span></div>
+          </a>
+          <a class="hub-card" href="https://ssc.gov.in/" target="_blank" rel="noopener">
+            <div class="hub-card__top"><span class="icon-tile"><span data-icon="building"></span></span><span class="badge badge--neutral">SSC</span></div>
+            <h3>Staff Selection Commission</h3>
+            <p>SSC notices, answer keys, previous papers and result archives.</p>
+            <div class="hub-card__foot"><span>Official portal</span><span data-icon="external-link"></span></div>
+          </a>
+          <a class="hub-card" href="https://indianrailways.gov.in/" target="_blank" rel="noopener">
+            <div class="hub-card__top"><span class="icon-tile"><span data-icon="train"></span></span><span class="badge badge--neutral">Railway</span></div>
+            <h3>Indian Railways</h3>
+            <p>Centralised employment notices and links to the regional recruitment boards.</p>
+            <div class="hub-card__foot"><span>Official portal</span><span data-icon="external-link"></span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vidhyajan Classes — UPSC & Bihar Government Exam Preparation</title>
+  <meta name="description" content="Structured, original study notes, practice tests, current-affairs explainers and official-source exam trackers for UPSC and Bihar government exam aspirants.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/notes-data.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/ncert-data.js" defer></script>
+  <script src="js/assessment-data.js" defer></script>
+  <script src="js/exam-data.js" defer></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/search.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body data-root="." data-page="home">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <div class="hero__grid">
+          <div>
+            <span class="hero__badge">
+              <span class="hero__badge-icon" data-icon="graduation-cap"></span>
+              Built for UPSC & Bihar government exam aspirants
+            </span>
+            <h1>Preparation that is <span class="accent">clear, honest</span> and built for serious learners.</h1>
+            <p class="hero__lead">
+              Original chapter-wise notes, exam-wise practice tests, previous-question practice and
+              curated current-affairs explainers. Every examination detail points you back to the
+              official source — no invented dates, vacancies or downloadable “PDFs”.
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--accent btn--lg" href="study-materials/index.html">
+                Start studying
+                <span class="btn-arrow" data-icon="arrow-right"></span>
+              </a>
+              <a class="btn btn--outline btn--lg" href="quizzes/quiz.html?quiz=daily">
+                Try the daily quiz
+                <span data-icon="play"></span>
+              </a>
+            </div>
+            <div class="hero__assurance">
+              <span><span data-icon="check-circle"></span> Original study content</span>
+              <span><span data-icon="check-circle"></span> Official-source links</span>
+              <span><span data-icon="check-circle"></span> Progress saved on your device</span>
+            </div>
+
+            <div class="hero-search">
+              <form class="hero-search__form" id="heroSearchForm" role="search">
+                <span class="hero-search__icon" data-icon="search"></span>
+                <input id="heroSearchInput" type="search" placeholder="Search “polity”, “BPSC”, “percentage” or “current affairs”" aria-label="Search the website" autocomplete="off">
+                <button class="btn btn--blue hero-search__submit" type="submit">Search</button>
+              </form>
+              <div class="hero-search__popular">
+                <span>Popular</span>
+                <button type="button" data-popular-search="UPSC">UPSC</button>
+                <button type="button" data-popular-search="BPSC">BPSC</button>
+                <button type="button" data-popular-search="polity">Polity</button>
+                <button type="button" data-popular-search="percentage">Percentage</button>
+                <button type="button" data-popular-search="Bihar Police">Bihar Police</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__visual">
+            <img src="assets/images/hero-education.svg" alt="Illustration of study books, a lamp of learning and a target representing focused preparation" width="590" height="520">
+            <p class="hero__micro-note">Illustration created for Vidhyajan Classes</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="exams">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="section-heading__copy">
+            <p class="eyebrow">Find your examination</p>
+            <h2>One preparation home for central and Bihar government exams</h2>
+            <p>Filter the catalogue, open an exam, and move straight into notes, practice tests and official verification links.</p>
+          </div>
+          <div class="section-heading__action">
+            <a class="btn btn--outline" href="exams/index.html">All exams <span data-icon="arrow-right"></span></a>
+          </div>
+        </div>
+
+        <div class="exam-filter-bar reveal">
+          <div class="chip-row" role="group" aria-label="Filter examinations by category">
+            <button class="chip is-active" type="button" data-exam-filter="all" aria-pressed="true">All exams</button>
+            <button class="chip" type="button" data-exam-filter="UPSC" aria-pressed="false">UPSC</button>
+            <button class="chip" type="button" data-exam-filter="Bihar" aria-pressed="false">Bihar</button>
+            <button class="chip" type="button" data-exam-filter="Teaching" aria-pressed="false">Teaching</button>
+            <button class="chip" type="button" data-exam-filter="Central" aria-pressed="false">Central</button>
+            <button class="chip" type="button" data-exam-filter="Railway" aria-pressed="false">Railway</button>
+            <button class="chip" type="button" data-exam-filter="Banking" aria-pressed="false">Banking</button>
+            <button class="chip" type="button" data-exam-filter="Other" aria-pressed="false">Other states</button>
+          </div>
+          <span class="muted-count" id="examCount">15 exams</span>
+        </div>
+
+        <div class="exam-grid" id="examGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="materials">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="section-heading__copy">
+            <p class="eyebrow">Study materials</p>
+            <h2>Chapter-wise notes that respect your time</h2>
+            <p>Read online, switch text size and reading theme, bookmark a chapter, or print a clean copy. Selected chapters include a complete Hindi version.</p>
+          </div>
+          <div class="section-heading__action">
+            <a class="btn btn--outline" href="study-materials/index.html">Browse all materials <span data-icon="arrow-right"></span></a>
+          </div>
+        </div>
+        <div class="subject-grid" id="homeSubjectGrid"></div>
+        <div class="home-materials-cta reveal">
+          <p><strong>Bilingual where it matters.</strong> Hindi notes are shown only where a genuine translation exists — never machine-filled for appearance.</p>
+          <a class="link-arrow" href="about.html#content-standards">Read our content standards <span data-icon="arrow-right"></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="home-split">
+          <div class="panel reveal">
+            <div class="panel__head">
+              <h3><span data-icon="calendar"></span> Official notification watch</h3>
+              <a href="exams/index.html">Exam catalogue</a>
+            </div>
+            <p class="notice notice--info" style="margin:0 1.2rem 0.6rem;">
+              <span data-icon="info"></span>
+              <span>This platform does not publish live vacancies or dates. Each item below is a verification pointer to the recruiting authority.</span>
+            </p>
+            <div class="panel__body" id="updatesList"></div>
+          </div>
+
+          <div class="panel reveal">
+            <div class="panel__head">
+              <h3><span data-icon="newspaper"></span> Current affairs, explained</h3>
+              <a href="current-affairs/index.html">Full library</a>
+            </div>
+            <div class="panel__body">
+              <div class="affairs-feature" id="affairsFeature"></div>
+              <div class="affairs-list" id="affairsList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tinted">
+      <div class="container">
+        <div class="quiz-spotlight reveal">
+          <div>
+            <p class="eyebrow eyebrow--light">Practice, not passive reading</p>
+            <h2>Short tests with real explanations</h2>
+            <p class="quiz-spotlight__lead">
+              Every quiz is original practice material. Choose a mode, answer, review the explanation and keep a local score history on your own device.
+            </p>
+            <div class="quiz-spotlight__meta">
+              <span><span data-icon="target"></span> Topic-wise explanations</span>
+              <span><span data-icon="clock"></span> Timed or untimed</span>
+              <span><span data-icon="bookmark"></span> Local result history</span>
+            </div>
+          </div>
+          <div class="quiz-choice-list" id="quizChoices"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="pyq-teaser reveal">
+          <div class="pyq-teaser__copy">
+            <p class="eyebrow">Previous year questions</p>
+            <h2>Practise the pattern. Verify the source.</h2>
+            <p>
+              Use our original sample sets to practise exam-style questions, then open the official
+              commission website for genuine previous papers. We never label a sample set as an official paper.
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--blue" href="pyq/index.html">Open the PYQ library <span data-icon="arrow-right"></span></a>
+              <a class="btn btn--outline" href="pyq/index.html#official-sources">Official paper sources <span data-icon="external-link"></span></a>
+            </div>
+          </div>
+          <div class="pyq-preview" id="pyqPreview"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="section-heading__copy">
+            <p class="eyebrow">Why Vidhyajan Classes</p>
+            <h2>A calmer, more credible way to prepare</h2>
+          </div>
+        </div>
+        <div class="why-grid">
+          <article class="why-card reveal">
+            <span class="why-card__number">01</span>
+            <h3>Original explanations</h3>
+            <p>Notes are written as structured educational summaries. We do not copy coaching material or present scraped content as our own.</p>
+          </article>
+          <article class="why-card reveal">
+            <span class="why-card__number">02</span>
+            <h3>Official-source discipline</h3>
+            <p>Dates, eligibility, vacancies and results belong to the recruiting authority. We link you to the source instead of inventing certainty.</p>
+          </article>
+          <article class="why-card reveal">
+            <span class="why-card__number">03</span>
+            <h3>Local-first privacy</h3>
+            <p>Bookmarks, reading settings, quiz history and demo login stay in your browser's localStorage. No account data is sent to a server.</p>
+          </article>
+          <article class="why-card reveal">
+            <span class="why-card__number">04</span>
+            <h3>Accessible by design</h3>
+            <p>Responsive layouts, keyboard support, visible focus styles, reduced-motion respect and high-contrast reading themes are part of the build.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div class="cta-band__inner">
+            <div>
+              <p class="eyebrow eyebrow--light">A steady routine beats a frantic sprint</p>
+              <h2>Begin with one chapter and one practice set today.</h2>
+              <p>No sign-up is needed to read. Create a local demo account only if you want a dashboard greeting and a single place to review saved progress.</p>
+            </div>
+            <div class="cta-band__actions">
+              <a class="btn btn--accent btn--lg" href="study-materials/index.html">Start studying <span data-icon="arrow-right"></span></a>
+              <a class="btn btn--outline-light btn--lg" href="register.html">Create demo account</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

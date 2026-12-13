@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Vidhyajan Classes</title>
+  <meta name="description" content="Sign in to the Vidhyajan Classes local demo account. No password is sent to a server.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/notes-data.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/ncert-data.js" defer></script>
+  <script src="js/assessment-data.js" defer></script>
+  <script src="js/exam-data.js" defer></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/search.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</head>
+<body data-root="." data-page="login">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header id="site-header"></header>
+
+  <main id="main" class="auth-page">
+    <div class="container">
+      <div class="auth-grid">
+        <section class="auth-panel" aria-labelledby="loginTitle">
+          <span class="badge badge--sample">Local demo authentication</span>
+          <h1 id="loginTitle">Welcome back</h1>
+          <p class="auth-panel__lead">Sign in to personalise the dashboard greeting. Your password is never stored or transmitted by this demo.</p>
+
+          <div class="form-alert form-alert--error" id="authAlert" role="alert" hidden></div>
+
+          <div class="auth-demo" id="existingSession" hidden></div>
+
+          <form class="auth-form" id="loginForm" novalidate>
+            <div class="field" data-field="email">
+              <label class="field-label" for="loginEmail">Email address</label>
+              <input class="input" id="loginEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+              <span class="field-error" hidden>Enter a valid email address.</span>
+            </div>
+            <div class="field" data-field="password">
+              <label class="field-label" for="loginPassword">Password</label>
+              <div class="password-wrap">
+                <input class="input" id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your demo password" minlength="6" required>
+                <button class="password-toggle" type="button" data-toggle-password="loginPassword" aria-label="Show password" aria-pressed="false"><span data-icon="eye"></span></button>
+              </div>
+              <span class="field-error" hidden>Use at least 6 characters.</span>
+            </div>
+            <button class="btn btn--accent btn--lg btn--block" type="submit">Sign in to demo <span data-icon="arrow-right"></span></button>
+          </form>
+
+          <p class="auth-switch">New here? <a href="register.html">Create a demo account</a></p>
+
+          <div class="notice form-alert" style="margin-top:1rem;background:var(--surface-2);border-color:var(--border);color:var(--muted);">
+            <span data-icon="info"></span>
+            <span><strong>Backend limitation:</strong> there is no server in this project. Login cannot verify a real password or protect an account. The session is a local preference only.</span>
+          </div>
+        </section>
+
+        <aside class="auth-side">
+          <div>
+            <span class="auth-side__badge"><span data-icon="shield"></span> Privacy-first by design</span>
+            <h2>No password leaves this device.</h2>
+            <p>The demo deliberately avoids pretending to be secure authentication. It exists to show the interface and to personalise the local dashboard.</p>
+            <ul class="auth-benefits">
+              <li><span data-icon="check"></span> Bookmarks and progress already work without signing in.</li>
+              <li><span data-icon="check"></span> The demo account stores a display name and email in localStorage.</li>
+              <li><span data-icon="check"></span> Passwords are validated in the form but never saved.</li>
+              <li><span data-icon="check"></span> Use the important-password habit: never reuse a real password on a demo page.</li>
+            </ul>
+          </div>
+          <p class="auth-side__foot">For a production deployment, connect a reviewed server-side authentication service with hashed passwords, secure cookies, rate limiting and account recovery.</p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

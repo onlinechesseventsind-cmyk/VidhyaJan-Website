@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard — Vidhyajan Classes</title>
+  <meta name="description" content="Review your locally saved study progress, bookmarks, quiz history and recommendations. Demo dashboard with no server-side account.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/notes-data.js" defer></script>
+  <script src="../js/data.js" defer></script>
+  <script src="../js/ncert-data.js" defer></script>
+  <script src="../js/assessment-data.js" defer></script>
+  <script src="../js/exam-data.js" defer></script>
+  <script src="../js/components.js" defer></script>
+  <script src="../js/search.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/dashboard.js" defer></script>
+</head>
+<body data-root=".." data-page="dashboard">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="dashboard-hero">
+      <div class="container dashboard-hero__inner">
+        <div>
+          <p class="eyebrow">Your local learning space</p>
+          <h1 id="dashGreeting">Welcome back, learner.</h1>
+          <p id="dashSubline">Your notes, bookmarks and quiz history are stored privately in this browser.</p>
+        </div>
+        <div class="dashboard-hero__actions" id="dashActions"></div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="dashboard-layout">
+        <div class="dashboard-main">
+          <section class="dash-card" aria-labelledby="dashOverviewTitle">
+            <div class="dash-card__head">
+              <h2 id="dashOverviewTitle"><span data-icon="chart"></span> Your overview</h2>
+              <a href="../study-materials/index.html">Study library</a>
+            </div>
+            <div class="dash-stats" id="dashStats"></div>
+          </section>
+
+          <section class="dash-card" aria-labelledby="dashContinueTitle">
+            <div class="dash-card__head">
+              <h2 id="dashContinueTitle"><span data-icon="book-open"></span> Continue where you left off</h2>
+              <a href="../study-materials/index.html">All subjects</a>
+            </div>
+            <div id="dashContinue"></div>
+          </section>
+
+          <section class="dash-card" aria-labelledby="dashBookmarksTitle">
+            <div class="dash-card__head">
+              <h2 id="dashBookmarksTitle"><span data-icon="bookmark"></span> Bookmarked chapters</h2>
+              <span class="muted-count" id="dashBookmarkCount"></span>
+            </div>
+            <div id="dashBookmarks"></div>
+          </section>
+
+          <section class="dash-card" aria-labelledby="dashHistoryTitle">
+            <div class="dash-card__head">
+              <h2 id="dashHistoryTitle"><span data-icon="target"></span> Recent quiz results</h2>
+              <a href="../quizzes/index.html">Attempt a test</a>
+            </div>
+            <div id="dashHistory"></div>
+          </section>
+        </div>
+
+        <aside class="dashboard-aside" aria-label="Dashboard side panel">
+          <div id="dashAccountNotice"></div>
+
+          <section class="dash-card" aria-labelledby="dashProgressTitle">
+            <div class="dash-card__head">
+              <h2 id="dashProgressTitle"><span data-icon="layers"></span> Subject progress</h2>
+            </div>
+            <div class="progress-summary" id="dashProgress"></div>
+          </section>
+
+          <section class="dash-card" aria-labelledby="dashTargetsTitle">
+            <div class="dash-card__head">
+              <h2 id="dashTargetsTitle"><span data-icon="check-circle"></span> Today's targets</h2>
+            </div>
+            <div class="daily-targets" id="dashTargets"></div>
+          </section>
+
+          <section class="weekly-goal" id="dashWeekly" aria-label="Weekly study goal"></section>
+
+          <section class="dash-card" aria-labelledby="dashRecommendTitle">
+            <div class="dash-card__head">
+              <h2 id="dashRecommendTitle"><span data-icon="spark"></span> Recommended next</h2>
+            </div>
+            <div class="recommend-list" id="dashRecommend"></div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

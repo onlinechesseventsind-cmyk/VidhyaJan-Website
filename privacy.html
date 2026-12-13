@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Notice — Vidhyajan Classes</title>
+  <meta name="description" content="How the Vidhyajan Classes demo stores preferences, bookmarks and quiz history in your browser, and what it does not collect.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/notes-data.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/ncert-data.js" defer></script>
+  <script src="js/assessment-data.js" defer></script>
+  <script src="js/exam-data.js" defer></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/search.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body data-root="." data-page="privacy">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero__inner">
+        <div>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span data-icon="chevron-right"></span>
+            <span aria-current="page">Privacy notice</span>
+          </nav>
+          <p class="eyebrow">Your data, explained plainly</p>
+          <h1>Privacy notice</h1>
+          <p class="page-hero__lead">This demo stores study preferences in your browser. It does not run an account server, analytics tracker or advertising network.</p>
+        </div>
+        <div class="page-hero__aside">
+          <div class="page-hero__aside-item"><span data-icon="lock"></span> Local storage only</div>
+          <div class="page-hero__aside-item"><span data-icon="shield"></span> No password storage</div>
+          <div class="page-hero__aside-item"><span data-icon="trash"></span> Clear it from your browser</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container container--reading">
+        <article class="prose">
+          <p><strong>Last updated:</strong> 12 December 2026</p>
+          <p>
+            This notice describes the behaviour of the Vidhyajan Classes demonstration website. It is written
+            for a static, front-end project. If the site is deployed with a backend, analytics, accounts or
+            payments in future, this notice must be replaced with one that accurately describes those systems.
+          </p>
+
+          <h2>What is stored on your device</h2>
+          <p>The site uses your browser's <code>localStorage</code> for a small number of preferences and study records:</p>
+          <ul>
+            <li><strong>vcUser:</strong> a demo display name, email and timestamp shown in the header and dashboard.</li>
+            <li><strong>vcDemoAccounts:</strong> demo display names and emails created on this device. Passwords are not included.</li>
+            <li><strong>vcBookmarks:</strong> chapters you choose to bookmark.</li>
+            <li><strong>vcCompletedNotes:</strong> chapter identifiers you mark complete.</li>
+            <li><strong>vcLastLesson:</strong> the last chapter you opened, used for the “continue” card.</li>
+            <li><strong>vcReaderSettings:</strong> text-size and reading-theme preferences.</li>
+            <li><strong>vcQuizHistory / vcLastQuiz:</strong> your practice-test scores and answer counts.</li>
+            <li><strong>vcStudyDays:</strong> dates on which you opened a chapter or completed a quiz.</li>
+            <li><strong>vcDailyTargets:</strong> checklist selections for the current day.</li>
+          </ul>
+
+          <h2>What is not collected</h2>
+          <ul>
+            <li>No password is stored or transmitted by the demo authentication.</li>
+            <li>No account data is sent to a server operated by this project, because there is no such server.</li>
+            <li>No advertising, behavioural tracking or third-party analytics script is included.</li>
+            <li>No payment information is requested or processed.</li>
+            <li>No contact-form message is transmitted; the form prepares a message locally.</li>
+          </ul>
+
+          <h2>Third-party requests</h2>
+          <p>
+            The site loads font files from Google Fonts and links to official government and institutional
+            websites. When your browser loads Google Fonts, Google may receive technical request information
+            such as your IP address, according to its own policies. External links open the destination site,
+            which has its own privacy practices.
+          </p>
+
+          <h2>Clearing your data</h2>
+          <p>
+            You can remove all local data by clearing site data for this site in your browser settings, using a
+            private browsing window, or by pressing the demo logout button and removing individual bookmarks.
+            Logging out removes the demo session but may leave other study records in place.
+          </p>
+
+          <h2>Children and sensitive information</h2>
+          <p>
+            This educational demo is not designed to collect personal information from children. Please do not
+            enter identity documents, financial details, health information, passwords or other sensitive data
+            into any demo field.
+          </p>
+
+          <h2>Contact</h2>
+          <p>
+            Because no backend inbox is connected, this project cannot receive a privacy request through the
+            website. Use the <a href="contact.html">contact page</a> to prepare a message locally and understand
+            the limitation.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

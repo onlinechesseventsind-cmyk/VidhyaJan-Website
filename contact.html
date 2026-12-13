@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact and Corrections — Vidhyajan Classes</title>
+  <meta name="description" content="Report a content correction or prepare a message. This demo form validates locally and clearly explains that no backend inbox exists.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/notes-data.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/ncert-data.js" defer></script>
+  <script src="js/assessment-data.js" defer></script>
+  <script src="js/exam-data.js" defer></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/search.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/contact.js" defer></script>
+</head>
+<body data-root="." data-page="contact">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero__inner">
+        <div>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span data-icon="chevron-right"></span>
+            <span aria-current="page">Contact</span>
+          </nav>
+          <p class="eyebrow">Contact and corrections</p>
+          <h1>Help us keep the material accurate</h1>
+          <p class="page-hero__lead">
+            Correction reports are valuable, especially when they point to an official source. Use the form
+            to prepare a clear message, then copy it into your own email client. This demo has no server inbox.
+          </p>
+        </div>
+        <div class="page-hero__aside">
+          <div class="page-hero__aside-item"><span data-icon="edit"></span> Content corrections</div>
+          <div class="page-hero__aside-item"><span data-icon="external-link"></span> Include an official source</div>
+          <div class="page-hero__aside-item"><span data-icon="info"></span> No message is transmitted</div>
+          <div class="page-hero__aside-item"><span data-icon="shield"></span> Do not share passwords</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="contact-layout">
+          <section class="contact-form-card" aria-labelledby="contactFormTitle">
+            <h2 id="contactFormTitle">Prepare a correction message</h2>
+            <p>Fields marked as required help make a report actionable. The form checks your input and builds a message locally.</p>
+
+            <div class="form-alert form-alert--error" id="contactAlert" role="alert" hidden></div>
+
+            <form class="auth-form" id="contactForm" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label class="field-label" for="contactName">Your name</label>
+                  <input class="input" id="contactName" name="name" type="text" autocomplete="name" placeholder="Name" minlength="2" required>
+                  <span class="field-error" hidden>Enter at least two characters.</span>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="contactEmail">Email address</label>
+                  <input class="input" id="contactEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+                  <span class="field-error" hidden>Enter a valid email address.</span>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="contactTopic">What is this about?</label>
+                <select class="select" id="contactTopic" name="topic" required>
+                  <option value="">Choose a topic</option>
+                  <option value="Content correction">Content correction</option>
+                  <option value="Broken link">Broken link</option>
+                  <option value="Accessibility issue">Accessibility issue</option>
+                  <option value="Exam detail clarification">Exam detail clarification</option>
+                  <option value="General feedback">General feedback</option>
+                </select>
+                <span class="field-error" hidden>Choose a topic.</span>
+              </div>
+              <div class="field">
+                <label class="field-label" for="contactMessage">Your message</label>
+                <textarea class="textarea" id="contactMessage" name="message" minlength="20" placeholder="Describe the correction or issue. Include the page name and, where possible, a link to the official source." required></textarea>
+                <span class="hint">At least 20 characters. Do not include passwords or sensitive personal information.</span>
+                <span class="field-error" hidden>Write at least 20 characters.</span>
+              </div>
+              <button class="btn btn--accent btn--lg" type="submit">Prepare message <span data-icon="mail"></span></button>
+            </form>
+
+            <div id="contactResult" hidden style="margin-top:1rem;">
+              <div class="form-alert" id="contactResultText"></div>
+              <label class="field-label" for="contactPreview" style="margin-top:1rem;display:block;">Message preview</label>
+              <textarea class="textarea" id="contactPreview" readonly rows="8"></textarea>
+              <div class="hero__actions" style="margin-top:0.8rem;">
+                <button class="btn btn--blue btn--sm" type="button" id="copyContactMessage">Copy message</button>
+                <button class="btn btn--outline btn--sm" type="button" id="resetContactForm">Start again</button>
+              </div>
+            </div>
+
+            <div class="notice" style="margin-top:1.2rem;">
+              <span data-icon="alert-circle"></span>
+              <span><strong>No backend:</strong> this form cannot deliver an email. It validates the fields and creates a copyable message. A production site must connect a secure, monitored contact channel.</span>
+            </div>
+          </section>
+
+          <aside class="contact-aside">
+            <div class="contact-info-card">
+              <span class="contact-info-card__icon"><span data-icon="edit"></span></span>
+              <h3>Good correction reports</h3>
+              <p>Include the page title, the sentence or claim that needs changing, and a primary source such as a commission notification or constitutional text.</p>
+            </div>
+            <div class="contact-info-card">
+              <span class="contact-info-card__icon"><span data-icon="external-link"></span></span>
+              <h3>Exam dates and vacancies</h3>
+              <p>We cannot confirm individual application status. For dates, fees, vacancies and results, use the official recruiting authority website.</p>
+            </div>
+            <div class="contact-info-card">
+              <span class="contact-info-card__icon"><span data-icon="shield"></span></span>
+              <h3>Privacy reminder</h3>
+              <p>Never send a password, identity document or payment details. This demo does not need any of them.</p>
+            </div>
+            <div class="contact-info-card">
+              <span class="contact-info-card__icon"><span data-icon="clock"></span></span>
+              <h3>Response expectations</h3>
+              <p>Because no inbox is connected, there is no response time to promise. The form is an interface demonstration and a message-preparation tool.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-heading__copy">
+            <p class="eyebrow">Frequently asked</p>
+            <h2>Before you write</h2>
+          </div>
+        </div>
+        <div class="faq-list">
+          <details class="contact-info-card">
+            <summary><strong>Where are the official exam notifications?</strong></summary>
+            <p style="margin-top:0.6rem;">They are published by the recruiting authority. The exam catalogue and notification-watch sections link to UPSC, BPSC, CSBC, BSSC, SSC, railway boards and CTET portals. This platform does not mirror or invent them.</p>
+          </details>
+          <details class="contact-info-card">
+            <summary><strong>Can I download notes as a PDF?</strong></summary>
+            <p style="margin-top:0.6rem;">No verified PDF files are bundled. The notes reader offers a print option so you can save a clean page through your browser's print dialog. This limitation is stated on every chapter.</p>
+          </details>
+          <details class="contact-info-card">
+            <summary><strong>Why is the Hindi button sometimes disabled?</strong></summary>
+            <p style="margin-top:0.6rem;">Only chapters with a genuine Hindi translation show the option. We do not use machine-filled placeholder text merely to appear bilingual.</p>
+          </details>
+          <details class="contact-info-card">
+            <summary><strong>Is my quiz history uploaded anywhere?</strong></summary>
+            <p style="margin-top:0.6rem;">No. Quiz results, bookmarks, reading settings and demo login details are stored in this browser's localStorage. Clearing site data removes them.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

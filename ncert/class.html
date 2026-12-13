@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NCERT Class Books — Vidhyajan Classes</title>
+  <meta name="description" content="NCERT subject and book list for a selected class, with a link to the official NCERT textbook portal.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/ncert-data.js" defer></script>
+  <script src="../js/components.js" defer></script>
+  <script src="../js/search.js" defer></script>
+  <script src="../js/ncert.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</head>
+<body data-root=".." data-page="ncert">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero__inner">
+        <div>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a>
+            <span data-icon="chevron-right"></span>
+            <a href="index.html">NCERT</a>
+            <span data-icon="chevron-right"></span>
+            <span aria-current="page" id="ncertCrumb">Class</span>
+          </nav>
+          <p class="eyebrow" id="ncertEyebrow">NCERT library</p>
+          <h1 id="ncertTitle">NCERT books by class</h1>
+          <p class="page-hero__lead" id="ncertLead">
+            Pick a class to see its subjects and the NCERT volume used for each one.
+          </p>
+        </div>
+        <div class="page-hero__aside">
+          <div class="page-hero__aside-item"><span data-icon="book-open"></span> <span id="ncertSubjectCount">Subjects loading…</span></div>
+          <div class="page-hero__aside-item"><span data-icon="graduation-cap"></span> <span id="ncertStage">Stage</span></div>
+          <div class="page-hero__aside-item"><span data-icon="external-link"></span> Official NCERT editions</div>
+          <div class="page-hero__aside-item"><span data-icon="printer"></span> Clean print layout</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="notice notice--info" style="margin-bottom:1.6rem;">
+          <span data-icon="info"></span>
+          <span><strong>Content note:</strong> book titles are listed for orientation. Editions and chapter numbers change between reprints, so confirm the current copy on the official NCERT textbook portal.</span>
+        </div>
+
+        <div class="section-heading">
+          <div class="section-heading__copy">
+            <p class="eyebrow">Subjects and books</p>
+            <h2 id="ncertGridHeading">This class at a glance</h2>
+          </div>
+          <div class="section-heading__action">
+            <a class="btn btn--outline" href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener" id="ncertOfficialLink">NCERT textbooks <span data-icon="external-link"></span></a>
+          </div>
+        </div>
+
+        <div class="search-filters" id="ncertStreamFilters" role="group" aria-label="Filter subjects by stream" hidden></div>
+
+        <div class="hub-grid" id="ncertSubjectGrid"></div>
+
+        <div class="empty-state" id="ncertSubjectEmpty" hidden>
+          <span data-icon="search"></span>
+          <h3>That class is not in this map</h3>
+          <p>This library covers Classes 1 to 8 and Classes 10 to 12. <a href="index.html">Choose a class from the NCERT hub</a>.</p>
+        </div>
+
+        <noscript>
+          <div class="notice notice--info">
+            <span data-icon="info"></span>
+            <span>This page builds the subject list in your browser. Enable JavaScript, or open the <a href="index.html">NCERT hub</a> to browse by class.</span>
+          </div>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="ncertRelated" hidden>
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-heading__copy">
+            <p class="eyebrow">Keep going</p>
+            <h2>Other classes in this section</h2>
+          </div>
+        </div>
+        <div class="hub-grid" id="ncertRelatedGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

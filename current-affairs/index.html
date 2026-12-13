@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Current Affairs Library — Vidhyajan Classes</title>
+  <meta name="description" content="Curated current-affairs explainers for UPSC and BPSC, with syllabus relevance and official source links. Not a live news feed.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/notes-data.js" defer></script>
+  <script src="../js/data.js" defer></script>
+  <script src="../js/ncert-data.js" defer></script>
+  <script src="../js/assessment-data.js" defer></script>
+  <script src="../js/exam-data.js" defer></script>
+  <script src="../js/components.js" defer></script>
+  <script src="../js/search.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/affairs.js" defer></script>
+</head>
+<body data-root=".." data-page="current-affairs">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero__inner">
+        <div>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a>
+            <span data-icon="chevron-right"></span>
+            <span aria-current="page">Current affairs</span>
+          </nav>
+          <p class="eyebrow">Concepts over headlines</p>
+          <h1>Current affairs that connect to the syllabus</h1>
+          <p class="page-hero__lead">
+            Each explainer gives you the background, the exam relevance and an official source to verify.
+            This is a curated, date-stamped study library — not a live news service and not a substitute
+            for reading the original government release.
+          </p>
+        </div>
+        <div class="page-hero__aside">
+          <div class="page-hero__aside-item"><span data-icon="newspaper"></span> <span id="affairsAsideCount">Curated explainers</span></div>
+          <div class="page-hero__aside-item"><span data-icon="filter"></span> Filter by category and date</div>
+          <div class="page-hero__aside-item"><span data-icon="external-link"></span> Source link with every article</div>
+          <div class="page-hero__aside-item"><span data-icon="info"></span> Clearly labelled archive dates</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="notice" style="margin-bottom:1.4rem;">
+          <span data-icon="alert-circle"></span>
+          <span><strong>Archive notice:</strong> these explainers are educational summaries with recorded review dates. They are not breaking-news reports. For current government decisions, read the official release linked inside each article.</span>
+        </div>
+
+        <div class="affairs-toolbar">
+          <div class="affairs-filter-chips" id="affairsFilters" role="group" aria-label="Filter current affairs by category"></div>
+          <label class="affairs-date">
+            Sort by date
+            <select id="affairsSort">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="affairs-page-grid" id="affairsGrid"></div>
+
+        <div class="empty-state" id="affairsEmpty" hidden>
+          <span data-icon="newspaper"></span>
+          <h3>No articles in this category</h3>
+          <p>Choose another category or reset the filter to see the full library.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-heading__copy">
+            <p class="eyebrow">How to revise an explainer</p>
+            <h2>Turn one article into usable exam material</h2>
+          </div>
+        </div>
+        <div class="why-grid">
+          <article class="why-card"><span class="why-card__number">01</span><h3>Identify the theme</h3><p>Decide whether the issue belongs to polity, economy, environment, international relations or another syllabus area.</p></article>
+          <article class="why-card"><span class="why-card__number">02</span><h3>Write three facts</h3><p>Keep only the definitions, institutions and dates that you can explain in your own words.</p></article>
+          <article class="why-card"><span class="why-card__number">03</span><h3>Find the debate</h3><p>Most exam questions reward an understanding of trade-offs, not just a description of a scheme or event.</p></article>
+          <article class="why-card"><span class="why-card__number">04</span><h3>Verify the source</h3><p>Open the official link and check whether the detail is current. Archive notes can age; official pages are authoritative.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="article-dialog" id="articleDialog" aria-labelledby="articleDialogTitle">
+    <div class="article-dialog__head">
+      <div>
+        <span class="badge badge--saffron" id="articleDialogCategory"></span>
+        <h2 id="articleDialogTitle"></h2>
+        <span class="article-card__date" id="articleDialogDate"></span>
+      </div>
+      <button class="icon-button article-dialog__close" type="button" id="articleDialogClose" aria-label="Close article">
+        <span data-icon="close"></span>
+      </button>
+    </div>
+    <div class="article-dialog__body" id="articleDialogBody"></div>
+  </dialog>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

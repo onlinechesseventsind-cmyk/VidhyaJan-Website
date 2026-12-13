@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Catalogue — Vidhyajan Classes</title>
+  <meta name="description" content="Browse UPSC, BPSC, Bihar Police, BSSC, SSC, railway, banking and teaching exam preparation guides, with official verification links.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/notes-data.js" defer></script>
+  <script src="../js/data.js" defer></script>
+  <script src="../js/ncert-data.js" defer></script>
+  <script src="../js/assessment-data.js" defer></script>
+  <script src="../js/exam-data.js" defer></script>
+  <script src="../js/components.js" defer></script>
+  <script src="../js/search.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</head>
+<body data-root=".." data-page="exams">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero__inner">
+        <div>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a>
+            <span data-icon="chevron-right"></span>
+            <span aria-current="page">Exam catalogue</span>
+          </nav>
+          <p class="eyebrow">Find your examination</p>
+          <h1>Exam catalogue</h1>
+          <p class="page-hero__lead">
+            Preparation hubs for UPSC, Bihar state examinations, central government recruitment, banking and
+            teaching pathways. Each entry connects to study material and, where relevant, an official portal.
+          </p>
+        </div>
+        <div class="page-hero__aside">
+          <div class="page-hero__aside-item"><span data-icon="landmark"></span> UPSC and BPSC</div>
+          <div class="page-hero__aside-item"><span data-icon="shield"></span> Police and defence pathways</div>
+          <div class="page-hero__aside-item"><span data-icon="building"></span> SSC, railways and banking</div>
+          <div class="page-hero__aside-item"><span data-icon="graduation-cap"></span> Teaching examinations</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="notice notice--info" style="margin-bottom:1.3rem;">
+          <span data-icon="info"></span>
+          <span><strong>Indicative guidance:</strong> this catalogue explains examination structure and links to study material. It does not publish live notification dates, vacancy counts or fees. Always verify on the recruiting authority's official website.</span>
+        </div>
+
+        <div class="exam-filter-bar">
+          <div class="chip-row" id="examCatalogFilters" role="group" aria-label="Filter exams by category">
+            <button class="chip is-active" type="button" data-exam-filter="all" aria-pressed="true">All exams</button>
+            <button class="chip" type="button" data-exam-filter="UPSC" aria-pressed="false">UPSC</button>
+            <button class="chip" type="button" data-exam-filter="Bihar" aria-pressed="false">Bihar</button>
+            <button class="chip" type="button" data-exam-filter="Central" aria-pressed="false">Central</button>
+            <button class="chip" type="button" data-exam-filter="Railway" aria-pressed="false">Railways</button>
+            <button class="chip" type="button" data-exam-filter="Banking" aria-pressed="false">Banking</button>
+            <button class="chip" type="button" data-exam-filter="Teaching" aria-pressed="false">Teaching</button>
+            <button class="chip" type="button" data-exam-filter="Other" aria-pressed="false">Other states</button>
+          </div>
+          <span class="muted-count" id="examCatalogCount">15 exams</span>
+        </div>
+
+        <div class="exam-grid" id="examCatalogGrid"></div>
+
+        <div class="empty-state" id="examCatalogEmpty" hidden>
+          <span data-icon="search"></span>
+          <h3>No exam in this category</h3>
+          <p>Choose another category to see the available examination guides.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-heading__copy">
+            <p class="eyebrow">Before choosing an examination</p>
+            <h2>Three questions worth answering honestly</h2>
+          </div>
+        </div>
+        <div class="why-grid">
+          <article class="why-card">
+            <span class="why-card__number">01</span>
+            <h3>Do I meet the eligibility?</h3>
+            <p>Qualification, age and post-specific conditions can decide your application before preparation even begins. Read the current advertisement.</p>
+          </article>
+          <article class="why-card">
+            <span class="why-card__number">02</span>
+            <h3>What does the exam actually test?</h3>
+            <p>An objective screening test and a descriptive mains examination need different practice. Match your study method to the format.</p>
+          </article>
+          <article class="why-card">
+            <span class="why-card__number">03</span>
+            <h3>Can I sustain this preparation?</h3>
+            <p>Choose a pathway that fits your available time and academic background. A realistic plan beats an ambitious one you abandon.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="info-strip">
+          <div class="info-strip__item"><span data-icon="shield"></span><div><strong>Official first</strong><span>Use the commission or board website for dates and vacancies.</span></div></div>
+          <div class="info-strip__item"><span data-icon="book-open"></span><div><strong>Shared foundation</strong><span>Many exams share general studies, mathematics, reasoning and language.</span></div></div>
+          <div class="info-strip__item"><span data-icon="bookmark"></span><div><strong>Local record</strong><span>Bookmarks and progress are stored in your browser only.</span></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>
