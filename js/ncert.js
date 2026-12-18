@@ -35,12 +35,14 @@
   }
 
   function subjectCard(entry, subject) {
+    const isHindiEdition = subject.medium === "Hindi" && subject.name !== "Hindi";
+    const title = isHindiEdition ? `${subject.name} (Hindi)` : subject.name;
     const meta = [subject.stream, subject.book].filter(Boolean).join(" · ");
     return `
-      <a class="subject-link-card" href="${html(data.official.url)}" target="_blank" rel="noopener" data-stream="${html(subject.stream || "")}">
+      <a class="subject-link-card" href="${html(subject.href || data.official.url)}" target="_blank" rel="noopener" data-stream="${html(subject.stream || "")}">
         <span class="subject-link-card__icon">${VC.icon(subject.icon || "book-open")}</span>
         <span class="subject-link-card__body">
-          <h4>${html(subject.name)}</h4>
+          <h4>${html(title)}</h4>
           <p>${html(meta)}</p>
         </span>
       </a>`;

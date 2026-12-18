@@ -14,24 +14,29 @@
     classEntry(1, "Primary", "foundation",
       "The first year of school builds early reading, writing and number sense. Keep sessions short and repeat aloud.",
       [
-        { name: "English", book: "Marigold — Book 1", icon: "languages" },
-        { name: "Hindi", book: "Rimjhim — Bhag 1", icon: "languages", lang: "Hindi" },
-        { name: "Mathematics", book: "Math-Magic — Book 1", icon: "calculator" }
+        { name: "English", book: "Marigold — Book 1", icon: "languages", medium: "English", href: "https://ncert.nic.in/textbook.php?aemr1=0-9" },
+        { name: "Hindi", book: "Rimjhim — Bhag 1", icon: "languages", medium: "Hindi", lang: "Hindi", href: "https://ncert.nic.in/textbook.php?ahsr1=0-19" },
+        { name: "Mathematics", book: "Math-Magic — Book 1", icon: "calculator", medium: "English", href: "https://ncert.nic.in/textbook.php?aejm1=0-13" },
+        { name: "Mathematics", book: "Ganit ka Jadu — Book 1", icon: "calculator", medium: "Hindi", lang: "Hindi", href: "https://ncert.nic.in/textbook.php?ahjm1=0-13" }
       ]),
     classEntry(2, "Primary", "foundation",
       "Reading fluency and basic arithmetic widen here. Picture-based exercises do most of the teaching.",
       [
-        { name: "English", book: "Marigold — Book 2", icon: "languages" },
-        { name: "Hindi", book: "Rimjhim — Bhag 2", icon: "languages", lang: "Hindi" },
-        { name: "Mathematics", book: "Math-Magic — Book 2", icon: "calculator" }
+        { name: "English", book: "Marigold — Book 2", icon: "languages", medium: "English", href: "https://ncert.nic.in/textbook.php?bemr1=0-13" },
+        { name: "Hindi", book: "Rimjhim — Bhag 2", icon: "languages", medium: "Hindi", lang: "Hindi", href: "https://ncert.nic.in/textbook.php?bhsr1=0-26" },
+        { name: "Mathematics", book: "Math-Magic — Book 2", icon: "calculator", medium: "English", href: "https://ncert.nic.in/textbook.php?bejm1=0-11" },
+        { name: "Mathematics", book: "Ganit ka Jadu — Book 2", icon: "calculator", medium: "Hindi", lang: "Hindi", href: "https://ncert.nic.in/textbook.php?bhjm1=0-11" }
       ]),
     classEntry(3, "Primary", "foundation",
       "Environmental Studies appears from this class, connecting science and social science through the child's surroundings.",
       [
-        { name: "English", book: "Marigold — Book 3", icon: "languages" },
-        { name: "Hindi", book: "Rimjhim — Bhag 3", icon: "languages", lang: "Hindi" },
-        { name: "Mathematics", book: "Math-Magic — Book 3", icon: "calculator" },
-        { name: "Environmental Studies", book: "Looking Around — Book 3", icon: "leaf" }
+        { name: "English", book: "Santoor — Book 3", icon: "languages", medium: "English", href: "https://ncert.nic.in/textbook.php?cesa1=0-12" },
+        { name: "Hindi", book: "Veena — Bhag 3", icon: "languages", medium: "Hindi", lang: "Hindi", href: "https://ncert.nic.in/textbook.php?chve1=0-18" },
+        { name: "Mathematics", book: "Maths Mela — Book 3", icon: "calculator", medium: "English", href: "https://ncert.nic.in/textbook.php?cemm1=0-14" },
+        { name: "Mathematics", book: "Maths Mela — Book 3", icon: "calculator", medium: "Hindi", lang: "Hindi", href: "https://ncert.nic.in/textbook.php?chmm1=0-14" },
+        { name: "Environmental Studies", book: "The World Around Us — Book 3", icon: "leaf", medium: "English", href: "https://ncert.nic.in/textbook.php?ceev1=0-12" },
+        { name: "Art", book: "Art — Class 3", icon: "edit", medium: "English", href: "https://ncert.nic.in/textbook.php?cebu1=1-20" },
+        { name: "Physical Education", book: "Physical Education — Class 3", icon: "trophy", medium: "English", href: "https://ncert.nic.in/textbook.php?ceky1=0-7" }
       ]),
     classEntry(4, "Primary", "foundation",
       "Longer passages, multi-step sums and observation-based EVS activities form the core of this year.",
