@@ -41,18 +41,24 @@
     classEntry(4, "Primary", "foundation",
       "Longer passages, multi-step sums and observation-based EVS activities form the core of this year.",
       [
-        { name: "English", book: "Marigold — Book 4", icon: "languages" },
-        { name: "Hindi", book: "Rimjhim — Bhag 4", icon: "languages", lang: "Hindi" },
-        { name: "Mathematics", book: "Math-Magic — Book 4", icon: "calculator" },
-        { name: "Environmental Studies", book: "Looking Around — Book 4", icon: "leaf" }
+        { name: "English", book: "Santoor — Book 4", icon: "languages", medium: "English", href: "https://ncert.nic.in/textbook.php?desa1=0-12" },
+        { name: "Hindi", book: "Veena — Bhag 4", icon: "languages", medium: "Hindi", lang: "Hindi", href: "https://ncert.nic.in/textbook.php?dhve1=0-13" },
+        { name: "Mathematics", book: "Math-Mela — Book 4", icon: "calculator", medium: "English", href: "https://ncert.nic.in/textbook.php?demm1=0-14" },
+        { name: "Mathematics", book: "Ganit Mela — Book 4", icon: "calculator", medium: "Hindi", lang: "Hindi", href: "https://ncert.nic.in/textbook.php?dhmm1=0-14" },
+        { name: "Environmental Studies", book: "Our Wonderous World — Book 4", icon: "leaf", medium: "English", href: "https://ncert.nic.in/textbook.php?deev1=0-10" },
+        { name: "Art", book: "Bansuri — Class 4", icon: "edit", medium: "English", href: "https://ncert.nic.in/textbook.php?debu1=0-18" },
+        { name: "Physical Education", book: "Khel Yoga — Class 4", icon: "trophy", medium: "English", href: "https://ncert.nic.in/textbook.php?deky1=0-3" }
       ]),
     classEntry(5, "Primary", "foundation",
       "The final primary year consolidates the basics before subject-wise teaching begins in middle school.",
       [
-        { name: "English", book: "Marigold — Book 5", icon: "languages" },
-        { name: "Hindi", book: "Rimjhim — Bhag 5", icon: "languages", lang: "Hindi" },
-        { name: "Mathematics", book: "Math-Magic — Book 5", icon: "calculator" },
-        { name: "Environmental Studies", book: "Looking Around — Book 5", icon: "leaf" }
+        { name: "English", book: "Santoor — Book 5", icon: "languages", medium: "English", href: "https://ncert.nic.in/textbook.php?eesa1=0-10" },
+        { name: "Hindi", book: "Veena — Bhag 5", icon: "languages", medium: "Hindi", lang: "Hindi", href: "https://ncert.nic.in/textbook.php?ehve1=0-12" },
+        { name: "Mathematics", book: "Math-Mela — Book 5", icon: "calculator", medium: "English", href: "https://ncert.nic.in/textbook.php?eemm1=0-15" },
+        { name: "Mathematics", book: "Ganit-Mela — Book 5", icon: "calculator", medium: "Hindi", lang: "Hindi", href: "https://ncert.nic.in/textbook.php?ehmm1=0-15" },
+        { name: "Environmental Studies", book: "Our Wonderous World — Book 5", icon: "leaf", medium: "English", href: "https://ncert.nic.in/textbook.php?eeev1=0-10" },
+        { name: "Art", book: "Bansuri — Class 5", icon: "edit", medium: "English", href: "https://ncert.nic.in/textbook.php?eebu1=0-19" },
+        { name: "Physical Education", book: "Khel Yoga — Class 5", icon: "trophy", medium: "English", href: "https://ncert.nic.in/textbook.php?eeky1=0-3" }
       ]),
     classEntry(6, "Middle school", "foundation",
       "Science and social science split into separate books. History, geography and civics each get their own volume.",
