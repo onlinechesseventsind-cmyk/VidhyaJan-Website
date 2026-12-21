@@ -13,9 +13,13 @@
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/pages.css">
   <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/ncert-library.css">
   <script src="../js/ncert-data.js" defer></script>
   <script src="../js/components.js" defer></script>
   <script src="../js/search.js" defer></script>
+  <script src="../js/ncert-urls.js" defer></script>
+  <script src="../js/ncert-download.js" defer></script>
+  <script src="../js/ncert-library.js" defer></script>
   <script src="../js/ncert.js" defer></script>
   <script src="../js/main.js" defer></script>
 </head>
@@ -43,8 +47,8 @@
         <div class="page-hero__aside">
           <div class="page-hero__aside-item"><span data-icon="book-open"></span> <span id="ncertSubjectCount">Subjects loading…</span></div>
           <div class="page-hero__aside-item"><span data-icon="graduation-cap"></span> <span id="ncertStage">Stage</span></div>
-          <div class="page-hero__aside-item"><span data-icon="external-link"></span> Official NCERT editions</div>
-          <div class="page-hero__aside-item"><span data-icon="printer"></span> Clean print layout</div>
+          <div class="page-hero__aside-item" id="ncertAsideSource"><span data-icon="external-link"></span> <span>Official NCERT editions</span></div>
+          <div class="page-hero__aside-item" id="ncertAsideMode"><span data-icon="printer"></span> <span>Clean print layout</span></div>
         </div>
       </div>
     </section>
@@ -53,12 +57,12 @@
       <div class="container">
         <div class="notice notice--info" style="margin-bottom:1.6rem;">
           <span data-icon="info"></span>
-          <span><strong>Content note:</strong> book titles are listed for orientation. Editions and chapter numbers change between reprints, so confirm the current copy on the official NCERT textbook portal.</span>
+          <span id="ncertNoticeText"><strong>Content note:</strong> book titles are listed for orientation. Editions and chapter numbers change between reprints, so confirm the current copy on the official NCERT textbook portal.</span>
         </div>
 
         <div class="section-heading">
           <div class="section-heading__copy">
-            <p class="eyebrow">Subjects and books</p>
+            <p class="eyebrow" id="ncertGridEyebrow">Subjects and books</p>
             <h2 id="ncertGridHeading">This class at a glance</h2>
           </div>
           <div class="section-heading__action">

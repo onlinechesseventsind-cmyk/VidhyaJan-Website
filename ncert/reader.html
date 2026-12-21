@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Read NCERT PDF Online — Vidhyajan Classes</title>
+  <meta name="description" content="Read NCERT Class 1 textbook chapters online in a built-in PDF reader, or download the original PDF.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/ncert-library.css">
+  <script src="../js/ncert-data.js" defer></script>
+  <script src="../js/components.js" defer></script>
+  <script src="../js/search.js" defer></script>
+  <script src="../js/ncert-urls.js" defer></script>
+  <script src="../js/ncert-download.js" defer></script>
+  <script src="../js/ncert-reader.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</head>
+<body data-root=".." data-page="ncert" data-reader="true">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header id="site-header"></header>
+
+  <main id="main" class="reader-main">
+    <section class="reader-shell" id="readerShell" aria-label="Online PDF reader">
+      <div class="reader-toolbar" id="readerToolbar">
+        <div class="reader-toolbar__group reader-toolbar__nav">
+          <a class="reader-back" id="readerBack" href="chapters.html?class=1&amp;subject=english">
+            <span data-icon="chevron-left"></span>
+            <span class="reader-back__label">Chapters</span>
+          </a>
+          <div class="reader-title">
+            <strong id="readerTitle">Loading chapter…</strong>
+            <span id="readerSubtitle">Online PDF reader</span>
+          </div>
+        </div>
+
+        <div class="reader-toolbar__group reader-toolbar__pages" role="group" aria-label="Page navigation">
+          <button class="reader-tool" id="readerPrev" type="button" aria-label="Previous page" title="Previous page" disabled>
+            <span data-icon="chevron-left"></span>
+          </button>
+          <label class="reader-pagebox" for="readerPageInput">
+            <span class="sr-only">Page number</span>
+            <input id="readerPageInput" type="number" min="1" step="1" value="1" inputmode="numeric" autocomplete="off" aria-label="Current page" disabled>
+            <span class="reader-pagebox__total" id="readerPageTotal">/ –</span>
+          </label>
+          <button class="reader-tool" id="readerNext" type="button" aria-label="Next page" title="Next page" disabled>
+            <span data-icon="chevron-right"></span>
+          </button>
+        </div>
+
+        <div class="reader-toolbar__group reader-toolbar__zoom" role="group" aria-label="Zoom controls">
+          <button class="reader-tool" id="readerZoomOut" type="button" aria-label="Zoom out" title="Zoom out" disabled>
+            <span data-icon="zoom-out"></span>
+          </button>
+          <span class="reader-zoom-label" id="readerZoomLabel" aria-live="polite">–</span>
+          <button class="reader-tool" id="readerZoomIn" type="button" aria-label="Zoom in" title="Zoom in" disabled>
+            <span data-icon="zoom-in"></span>
+          </button>
+          <button class="reader-tool reader-tool--fit" id="readerFit" type="button" aria-label="Fit page to width" title="Fit to width" aria-pressed="true" disabled>
+            <span data-icon="fit-width"></span>
+            <span class="reader-tool__label">Fit</span>
+          </button>
+        </div>
+
+        <div class="reader-toolbar__group reader-toolbar__actions">
+          <button class="reader-tool" id="readerFullscreen" type="button" aria-label="Enter full screen" title="Full screen" aria-pressed="false" disabled>
+            <span data-icon="maximize"></span>
+          </button>
+          <a class="reader-tool reader-tool--download" id="readerDownload" href="#" aria-label="Download this PDF" title="Download PDF">
+            <span data-icon="download"></span>
+            <span class="reader-tool__label">Download</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="reader-status" id="readerStatus" role="status" aria-live="polite">
+        <span class="reader-spinner" aria-hidden="true"></span>
+        <span id="readerStatusText">Preparing the reader…</span>
+      </div>
+
+      <div class="reader-viewport" id="readerViewport" tabindex="0" role="region" aria-label="PDF pages">
+        <div class="reader-pages" id="readerPages"></div>
+
+        <div class="reader-panel" id="readerLoading">
+          <div class="reader-panel__card">
+            <span class="reader-big-spinner" aria-hidden="true"></span>
+            <h2>Opening the textbook…</h2>
+            <p>The PDF is loading directly from the textbook repository. It may take a moment on a slow connection.</p>
+          </div>
+        </div>
+
+        <div class="reader-panel" id="readerMessage" hidden></div>
+      </div>
+    </section>
+
+    <noscript>
+      <div class="container" style="padding:1.5rem 0;">
+        <div class="notice notice--info">
+          <span data-icon="info"></span>
+          <span>This PDF reader needs JavaScript. Enable JavaScript, or go back to the <a href="chapters.html?class=1&amp;subject=english">Class 1 chapters</a>.</span>
+        </div>
+      </div>
+    </noscript>
+  </main>
+</body>
+</html>

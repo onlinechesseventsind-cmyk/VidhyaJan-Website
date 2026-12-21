@@ -1,0 +1,7 @@
+{
+  "cleanUrls": ["/"],
+  "redirects": [
+    { "source": "/ncert", "destination": "/ncert/index.html", "type": 301 },
+    { "source": "/ncert/", "destination": "/ncert/index.html", "type": 301 }
+  ]
+}

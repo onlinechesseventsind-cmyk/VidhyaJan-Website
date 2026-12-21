@@ -2,7 +2,7 @@
 
 A premium, multi-page study platform for **UPSC** and **Bihar government examination** aspirants, built with **HTML5, CSS3 and vanilla JavaScript** only. There is no framework, build step, bundler, database or backend.
 
-The site is an educational demonstration. It provides original study notes, sample practice tests, curated current-affairs explainers and official-source links. It deliberately does **not** invent notifications, vacancies, cut-offs, results, testimonials, awards or downloadable PDFs.
+The site is an educational demonstration. It provides original study notes, sample practice tests, curated current-affairs explainers and official-source links. It deliberately does **not** invent notifications, vacancies, cut-offs, results, testimonials or awards. The one set of downloadable files is the NCERT Class 1 digital library, which serves the real textbook PDFs kept in the project's own `NCERT_Books` repository.
 
 ---
 
@@ -25,7 +25,9 @@ npx serve .
 npx http-server . -p 5500
 ```
 
-Then open the printed local URL. Opening `index.html` directly from the file system mostly works too, but a local server is recommended so that all relative paths, query parameters and browser storage behave consistently.
+The root `serve.json` keeps `npx serve` compatible with the site's `.html` links. By default `serve` rewrites `/ncert/class.html?class=1` to `/ncert/class`, which drops the query string, and redirects `/ncert/index.html` to `/ncert`, which makes its relative links resolve from the site root (so `class.html?class=1` becomes the 404 `/class`). The config allows clean URLs only for `/` and redirects `/ncert` and `/ncert/` to `/ncert/index.html`, so every page keeps its full `.html?query` URL. If a `serve` process was already running before this file was added, restart it.
+
+Then open the printed local URL. Use the full file URLs (for example `http://localhost:3000/ncert/index.html`) rather than extension-less addresses. Opening `index.html` directly from the file system mostly works too, but a local server is recommended so that all relative paths, query parameters and browser storage behave consistently.
 
 No install, compilation, API key or environment variable is required.
 
@@ -41,6 +43,10 @@ No install, compilation, API key or environment variable is required.
 | `upsc/prelims.html` | Prelims study loop, GS I and CSAT guidance |
 | `upsc/mains.html` | Mains answer writing, GS papers, essay and ethics |
 | `upsc/subjects.html` | Subject-wise UPSC study links |
+| `ncert/index.html` | NCERT hub: class cards for Classes 1 to 8 and 10 to 12 |
+| `ncert/class.html?class=<id>` | Class page: Class 1 is a digital library of subject cards; other classes list subject and book names |
+| `ncert/chapters.html?class=<id>&subject=<id>` | Subject chapters and files with independent read-online and download actions |
+| `ncert/reader.html?class=<id>&subject=<id>&file=<name>` | In-page PDF reader (vertical scroll, zoom, page jump, fit to width, full screen, download) |
 | `bihar-exams/index.html` | Bihar examination portal |
 | `bihar-exams/bpsc.html` | BPSC guidance |
 | `bihar-exams/bihar-police.html` | Constable and sub-inspector guidance |
@@ -74,6 +80,14 @@ No install, compilation, API key or environment variable is required.
 - Bookmarks, completion tracking and a “continue where you left off” record.
 - Print-friendly notes layout using the browser print dialog.
 - Genuine Hindi translations for selected chapters. The Hindi option is **disabled** where a complete translation does not exist; no machine placeholder text is used.
+
+### NCERT digital library
+- Class 1 opens as a digital textbook library: NCERT → Class 1 → subject cards → chapter list → online reader.
+- All 44 Class 1 PDFs that exist in the `onlinechesseventsind-cmyk/NCERT_Books` repository (English, Hindi and Mathematics, including prelims) are listed with page counts and file sizes measured from the real files. Chapter labels come from filenames only — no chapter titles are invented.
+- Files are loaded straight from the repository through jsDelivr; files above jsDelivr's 20 MB limit (for example `MATH/CHAPTER-3.pdf`) are served from `raw.githubusercontent.com` first, with the other host kept as an automatic fallback.
+- Every chapter row has two independent actions: **Read online** opens the built-in reader, **Download** saves the original PDF as `Class-1_<Folder>_<FILE>.pdf`.
+- The reader is powered by PDF.js 3.11.174, loaded from a CDN only on `ncert/reader.html` (no build step or bundler). It offers continuous vertical scrolling with lazy page rendering, zoom in/out, page navigation, jump-to-page, fit to width, full screen, download, a back link to the chapter list, and loading/error states.
+- The library is data-driven: `js/ncert-data.js` holds the repository configuration and class/subject/chapter metadata, so another class can be added without changing the UI code.
 
 ### Practice
 - 8 original sample quizzes across daily, UPSC, BPSC, Bihar Police, mathematics, reasoning, English and general knowledge.
@@ -120,12 +134,19 @@ No install, compilation, API key or environment variable is required.
 │   ├── style.css          # Tokens, reset, base typography and layout primitives
 │   ├── components.css     # Header, footer, navigation, buttons, cards, search, forms
 │   ├── pages.css          # Page-specific layouts
+│   ├── ncert-library.css  # NCERT digital library: subject cards, chapter rows, PDF reader
 │   └── responsive.css     # Breakpoint adjustments
 ├── js/
 │   ├── data.js            # Exam catalogue, notification watch, current affairs
 │   ├── notes-data.js      # All subjects, chapters and selected Hindi translations
 │   ├── assessment-data.js # Sample quizzes and PYQ practice sets
 │   ├── exam-data.js       # Generic exam detail content
+│   ├── ncert-data.js      # NCERT class/subject/book map and the digital library manifest
+│   ├── ncert-urls.js      # NCERT library URL builder (jsDelivr / raw fallback) and resolver
+│   ├── ncert-download.js  # NCERT PDF download and fallback helpers
+│   ├── ncert-library.js   # NCERT subject cards and chapter list renderer
+│   ├── ncert-reader.js    # NCERT online PDF reader (loads PDF.js on demand)
+│   ├── ncert.js           # NCERT hub, class pages and related-class cards
 │   ├── components.js      # Icons, header/footer, search markup, storage and UI helpers
 │   ├── search.js          # Global search index and interaction
 │   ├── main.js            # Homepage, exam catalogue, materials index and shared UI
@@ -139,6 +160,7 @@ No install, compilation, API key or environment variable is required.
 │   ├── contact.js         # Local correction-message builder
 │   └── exam-detail.js     # Generic exam detail renderer
 ├── exams/
+├── ncert/                 # NCERT hub, class, chapters and reader pages
 ├── upsc/
 ├── bihar-exams/
 ├── study-materials/
@@ -181,6 +203,14 @@ Edit `js/assessment-data.js`:
 
 ### Generic exam pages
 Edit `js/exam-data.js`. Each entry supplies overview, status notice, official source, eligibility, selection stages, pattern rows, syllabus areas, study links and strategy.
+
+### NCERT digital library
+Edit `js/ncert-data.js`:
+
+- `library` holds the repository coordinates (`repo`, `branch`, `jsdelivrBase`, `rawBase`, `jsdelivrMaxBytes`) and `library.classes`, keyed by class id. Each class has a `root` folder, an `id`, a `label` and `subjects`.
+- Each subject has an `id`, `name`, repository `folder`, `icon`, `accent` (blue, saffron or green) and a `chapters` list. Each chapter entry records `file` (the exact repository filename), `label` derived from that filename, `kind` (`chapter` or `prelims`) and the measured `pages` and `size` in bytes.
+- Do not add a chapter unless the file exists in the repository, and keep `pages`/`size` in step with the real file. Files larger than `jsdelivrMaxBytes` are automatically routed to the raw GitHub host first.
+- Add a new class by adding an entry under `library.classes`, and in the `classes` list above it with the same id if it should appear on the hub and search. The hub card, class page, chapter list, reader and search then pick it up without UI code changes.
 
 ### Design tokens
 Edit the CSS custom properties at the top of `css/style.css`. The palette used throughout is:
@@ -230,7 +260,7 @@ This is a static front-end demonstration, not a coaching institute, government p
 - **No backend:** login, registration, contact and password recovery are local interface demonstrations.
 - **No live notifications:** examination dates, vacancies, fees, age limits, results and admit cards must be checked on the official authority's website.
 - **No official question papers:** quizzes and PYQ sets are original sample practice material.
-- **No PDF downloads:** the reader offers browser printing only. A “PDF not available” position is preferred to a broken or invented file.
+- **PDFs only where real files exist:** the study-notes reader offers browser printing only. The NCERT Class 1 library lists and serves the 44 real PDFs from the project's `NCERT_Books` repository; other classes still list subject names for orientation and link to NCERT's own website. Outside that library nothing is presented as a downloadable PDF.
 - **No cloud sync:** bookmarks, scores and progress are tied to one browser profile.
 - **No selection guarantee:** studying on this platform does not guarantee a score, rank or appointment.
 - **Partial Hindi coverage:** only chapters with a complete prepared translation show an enabled Hindi option.
@@ -262,12 +292,13 @@ External sites control their own content, availability and privacy practices.
 - Icon names used in HTML and JavaScript were checked against the icon registry.
 - Headless-browser smoke tests covered search, quiz start/answer/submit, result storage, dashboard history, notes bookmarks/completion, Hindi switching and persistence, current-affairs article dialogs, PYQ filtering/answer reveal, contact-message preparation, demo registration/logout and exam-detail fallback states.
 - Layouts were reviewed at mobile, tablet and desktop widths.
+- The NCERT Class 1 library was checked end to end: all three subject routes, all 44 chapter rows, file filtering, reader loading from jsDelivr and from the raw GitHub fallback for `MATH/CHAPTER-3.pdf`, zoom, page navigation, fit to width, full screen, download and the not-found state. Class pages for other classes were re-checked and remain unchanged.
 
 ---
 
 ## Browser support
 
-Modern evergreen browsers: Chrome, Edge, Firefox and Safari. The site uses standard CSS custom properties, `dialog`-adjacent patterns, `localStorage`, `URLSearchParams`, `IntersectionObserver` and the Clipboard API where available. Where the Clipboard API is unavailable, the contact page falls back to selecting the message for manual copying.
+Modern evergreen browsers: Chrome, Edge, Firefox and Safari. The site uses standard CSS custom properties, `dialog`-adjacent patterns, `localStorage`, `URLSearchParams`, `IntersectionObserver` and the Clipboard API where available. Where the Clipboard API is unavailable, the contact page falls back to selecting the message for manual copying. The NCERT reader uses full screen where supported and falls back to an in-page full-window mode, and streams PDFs over the network.
 
 ---
 

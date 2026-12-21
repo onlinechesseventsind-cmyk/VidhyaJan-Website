@@ -81,6 +81,11 @@
     "x-circle": '<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>',
     "minus-circle": '<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>',
     edit: '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"/>',
+    "zoom-in": '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6M11 8v6"/>',
+    "zoom-out": '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6"/>',
+    maximize: '<path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3"/>',
+    minimize: '<path d="M8 3v3a2 2 0 0 1-2 2H3M16 3v3a2 2 0 0 0 2 2h3M21 16h-3a2 2 0 0 0-2 2v3M3 16h3a2 2 0 0 1 2 2v3"/>',
+    "fit-width": '<path d="M3 5v14M21 5v14M7 12h10M10 9l-3 3 3 3M14 9l3 3-3 3"/>',
     "more-horizontal": '<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'
   };
 
@@ -269,7 +274,7 @@
               {
                 title: "Classes 1 to 8",
                 items: [
-                  { title: "Class 1", icon: "book-open", href: "ncert/class.html?class=1", desc: "Primary · literacy, Hindi, maths" },
+                  { title: "Class 1", icon: "book-open", href: "ncert/class.html?class=1", desc: "Digital library · read online or download PDFs" },
                   { title: "Class 2", icon: "book-open", href: "ncert/class.html?class=2", desc: "Primary · literacy, Hindi, maths" },
                   { title: "Class 3", icon: "book-open", href: "ncert/class.html?class=3", desc: "Primary · language, maths, EVS" },
                   { title: "Class 4", icon: "book-open", href: "ncert/class.html?class=4", desc: "Primary · language, maths, EVS" },

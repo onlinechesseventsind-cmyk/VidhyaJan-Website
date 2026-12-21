@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NCERT Chapters and PDFs — Vidhyajan Classes</title>
+  <meta name="description" content="Class 1 NCERT chapters and PDFs: read each file online or download the original PDF.">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/ncert-library.css">
+  <script src="../js/ncert-data.js" defer></script>
+  <script src="../js/components.js" defer></script>
+  <script src="../js/search.js" defer></script>
+  <script src="../js/ncert-urls.js" defer></script>
+  <script src="../js/ncert-download.js" defer></script>
+  <script src="../js/ncert-library.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</head>
+<body data-root=".." data-page="ncert">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero__inner">
+        <div>
+          <nav class="breadcrumb" aria-label="Breadcrumb" id="chapterCrumb">
+            <a href="../index.html">Home</a>
+            <span data-icon="chevron-right"></span>
+            <a href="index.html">NCERT</a>
+            <span data-icon="chevron-right"></span>
+            <a href="class.html?class=1">Class 1</a>
+            <span data-icon="chevron-right"></span>
+            <span aria-current="page">Chapters</span>
+          </nav>
+          <p class="eyebrow" id="chapterEyebrow">Class 1 · Digital library</p>
+          <h1 id="chapterTitle">Class 1 chapters and PDFs</h1>
+          <p class="page-hero__lead" id="chapterLead">
+            Read any chapter online in the built-in PDF reader or download the original PDF.
+          </p>
+        </div>
+        <div class="page-hero__aside" id="chapterAside" hidden></div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="library-loading" id="chapterLoading" role="status">
+          <span class="library-spinner" aria-hidden="true"></span>
+          <span>Loading chapters…</span>
+        </div>
+
+        <div class="empty-state" id="chapterError" hidden></div>
+
+        <div data-chapter-ui>
+          <nav class="library-subject-tabs" id="subjectTabs" aria-label="Class subjects" hidden></nav>
+
+          <div class="chapter-toolbar" id="chapterFilterWrap" hidden>
+            <div class="chapter-toolbar__copy">
+              <p class="eyebrow">Files</p>
+              <h2 class="chapter-toolbar__title" id="chapterToolbarHeading">Chapters and PDFs</h2>
+            </div>
+            <div class="chapter-toolbar__tools">
+              <p class="chapter-count" id="chapterCount" aria-live="polite"></p>
+              <label class="chapter-filter" for="chapterFilter">
+                <span class="sr-only">Filter files</span>
+                <span class="chapter-filter__icon" data-icon="search"></span>
+                <input id="chapterFilter" type="search" placeholder="Find a file (e.g. chapter 5)" autocomplete="off">
+              </label>
+            </div>
+          </div>
+
+          <div class="chapter-list" id="chapterList"></div>
+
+          <div class="empty-state" id="chapterEmpty" hidden>
+            <span data-icon="search"></span>
+            <h3>No file matches that search</h3>
+            <p>Try a chapter number such as “5”, or type “prelims”.</p>
+          </div>
+        </div>
+
+        <noscript>
+          <div class="notice notice--info" style="margin-top:1.5rem;">
+            <span data-icon="info"></span>
+            <span>This page builds the chapter list in your browser. Enable JavaScript, or open the <a href="index.html">NCERT hub</a> to browse by class.</span>
+          </div>
+        </noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>

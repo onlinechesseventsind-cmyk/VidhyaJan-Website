@@ -17,18 +17,29 @@
     return (data.groups || []).find((group) => group.classes.includes(entry.id));
   }
 
+  function libraryClassFor(entry) {
+    return (data.library && data.library.classes && data.library.classes[String(entry.id)]) || null;
+  }
+
   function classCard(entry) {
     const isSenior = entry.group === "senior";
+    const libraryClass = libraryClassFor(entry);
+    const footLabel = libraryClass
+      ? `${libraryClass.subjects.length} subjects · ${libraryClass.subjects.reduce((sum, subject) => sum + subject.chapters.length, 0)} PDFs`
+      : `${entry.subjects.length} subject${entry.subjects.length === 1 ? "" : "s"}`;
     return `
-      <article class="hub-card">
+      <article class="hub-card${libraryClass ? " hub-card--library" : ""}">
         <div class="hub-card__top">
           <span class="icon-tile${isSenior ? " icon-tile--saffron" : ""}">${VC.icon(isSenior ? "graduation-cap" : "book-open")}</span>
-          <span class="badge badge--neutral">${html(entry.stage)}</span>
+          <span class="hub-card__badges">
+            <span class="badge badge--neutral">${html(entry.stage)}</span>
+            ${libraryClass ? '<span class="badge badge--saffron">PDF library</span>' : ""}
+          </span>
         </div>
         <h3><a href="class.html?class=${entry.id}">Class ${entry.id}</a></h3>
         <p>${html(entry.blurb)}</p>
         <div class="hub-card__foot">
-          <span>${entry.subjects.length} subject${entry.subjects.length === 1 ? "" : "s"}</span>
+          <span>${html(footLabel)}</span>
           ${VC.icon("arrow-right")}
         </div>
       </article>`;
@@ -72,6 +83,10 @@
       count: document.getElementById("ncertSubjectCount"),
       stage: document.getElementById("ncertStage"),
       heading: document.getElementById("ncertGridHeading"),
+      gridEyebrow: document.getElementById("ncertGridEyebrow"),
+      notice: document.getElementById("ncertNoticeText"),
+      asideSource: document.getElementById("ncertAsideSource"),
+      asideMode: document.getElementById("ncertAsideMode"),
       empty: document.getElementById("ncertSubjectEmpty"),
       filters: document.getElementById("ncertStreamFilters"),
       related: document.getElementById("ncertRelated"),
@@ -95,39 +110,48 @@
     }
 
     const group = groupOf(entry);
-    const total = entry.subjects.length;
-    document.title = `NCERT Class ${entry.id} Books — Vidhyajan Classes`;
+    const libraryClass = libraryClassFor(entry);
+    const library = window.VC_NCERT_LIBRARY;
+    const usesLibrary = Boolean(libraryClass && library && typeof library.renderClassPage === "function");
+    const total = usesLibrary ? libraryClass.subjects.length : entry.subjects.length;
+    document.title = usesLibrary
+      ? `NCERT Class ${entry.id} Digital Library — Vidhyajan Classes`
+      : `NCERT Class ${entry.id} Books — Vidhyajan Classes`;
 
-    if (view.crumb) view.crumb.textContent = `Class ${entry.id}`;
-    if (view.eyebrow) view.eyebrow.textContent = `${entry.stage}${group ? ` · ${group.title}` : ""}`;
-    if (view.title) view.title.textContent = `NCERT Class ${entry.id} subjects and books`;
-    if (view.lead) view.lead.textContent = entry.blurb;
-    if (view.count) view.count.textContent = `${total} subject${total === 1 ? "" : "s"} mapped`;
-    if (view.stage) view.stage.textContent = entry.stage;
-    if (view.heading) view.heading.textContent = `${total} subject${total === 1 ? "" : "s"} in Class ${entry.id}`;
+    if (usesLibrary) {
+      library.renderClassPage(entry, libraryClass, view, grid);
+    } else {
+      if (view.crumb) view.crumb.textContent = `Class ${entry.id}`;
+      if (view.eyebrow) view.eyebrow.textContent = `${entry.stage}${group ? ` · ${group.title}` : ""}`;
+      if (view.title) view.title.textContent = `NCERT Class ${entry.id} subjects and books`;
+      if (view.lead) view.lead.textContent = entry.blurb;
+      if (view.count) view.count.textContent = `${total} subject${total === 1 ? "" : "s"} mapped`;
+      if (view.stage) view.stage.textContent = entry.stage;
+      if (view.heading) view.heading.textContent = `${total} subject${total === 1 ? "" : "s"} in Class ${entry.id}`;
 
-    grid.innerHTML = entry.subjects.map((subject) => subjectCard(entry, subject)).join("");
+      grid.innerHTML = entry.subjects.map((subject) => subjectCard(entry, subject)).join("");
 
-    const streams = Array.from(new Set(entry.subjects.map((subject) => subject.stream).filter(Boolean)));
+      const streams = Array.from(new Set(entry.subjects.map((subject) => subject.stream).filter(Boolean)));
 
-    if (view.filters && streams.length > 1) {
-      const options = ["All", ...streams];
-      view.filters.hidden = false;
-      view.filters.innerHTML = options
-        .map((option, index) => `<button class="search-filter" type="button" data-stream-filter="${html(option)}" aria-pressed="${index === 0}">${html(option)}</button>`)
-        .join("");
+      if (view.filters && streams.length > 1) {
+        const options = ["All", ...streams];
+        view.filters.hidden = false;
+        view.filters.innerHTML = options
+          .map((option, index) => `<button class="search-filter" type="button" data-stream-filter="${html(option)}" aria-pressed="${index === 0}">${html(option)}</button>`)
+          .join("");
 
-      view.filters.addEventListener("click", (event) => {
-        const chip = event.target.closest("[data-stream-filter]");
-        if (!chip) return;
-        const value = chip.dataset.streamFilter;
-        view.filters.querySelectorAll("[data-stream-filter]").forEach((item) =>
-          item.setAttribute("aria-pressed", String(item === chip))
-        );
-        grid.querySelectorAll("[data-stream]").forEach((card) => {
-          card.hidden = value !== "All" && card.dataset.stream !== value;
+        view.filters.addEventListener("click", (event) => {
+          const chip = event.target.closest("[data-stream-filter]");
+          if (!chip) return;
+          const value = chip.dataset.streamFilter;
+          view.filters.querySelectorAll("[data-stream-filter]").forEach((item) =>
+            item.setAttribute("aria-pressed", String(item === chip))
+          );
+          grid.querySelectorAll("[data-stream]").forEach((card) => {
+            card.hidden = value !== "All" && card.dataset.stream !== value;
+          });
         });
-      });
+      }
     }
 
     if (view.related && view.relatedGrid && group) {

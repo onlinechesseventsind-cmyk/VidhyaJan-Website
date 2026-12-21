@@ -160,12 +160,114 @@
     }
   ];
 
+  /* -----------------------------------------------------------
+     Digital textbook library
+     Chapter entries mirror the files that exist in the source
+     repository. Labels are derived from the real filenames only
+     ("CHAPTER-1.pdf" -> "Chapter 1", "Prelims.pdf" -> "Prelims");
+     no chapter titles are invented. Page counts and byte sizes
+     were measured from the same files. Other classes can be added
+     under library.classes without changing the UI code.
+     ----------------------------------------------------------- */
+
+  const library = {
+    repo: "onlinechesseventsind-cmyk/NCERT_Books",
+    branch: "main",
+    jsdelivrBase: "https://cdn.jsdelivr.net/gh",
+    rawBase: "https://raw.githubusercontent.com",
+    jsdelivrMaxBytes: 20 * 1024 * 1024,
+    classes: {
+      1: {
+        id: 1,
+        root: "1st Class",
+        label: "Class 1",
+        subjects: [
+          {
+            id: "english",
+            name: "English",
+            folder: "English",
+            icon: "languages",
+            accent: "blue",
+            medium: "English",
+            chapters: [
+              { file: "Prelims.pdf", label: "Prelims", kind: "prelims", pages: 14, size: 6129702 },
+              { file: "CHAPTER-1.pdf", label: "Chapter 1", kind: "chapter", number: 1, pages: 14, size: 2942807 },
+              { file: "CHAPTER-2.pdf", label: "Chapter 2", kind: "chapter", number: 2, pages: 32, size: 9934479 },
+              { file: "CHAPTER-3.pdf", label: "Chapter 3", kind: "chapter", number: 3, pages: 7, size: 2657337 },
+              { file: "CHAPTER-4.pdf", label: "Chapter 4", kind: "chapter", number: 4, pages: 21, size: 5088811 },
+              { file: "CHAPTER-5.pdf", label: "Chapter 5", kind: "chapter", number: 5, pages: 9, size: 3202700 },
+              { file: "CHAPTER-6.pdf", label: "Chapter 6", kind: "chapter", number: 6, pages: 14, size: 3328443 },
+              { file: "CHAPTER-7.pdf", label: "Chapter 7", kind: "chapter", number: 7, pages: 8, size: 1469801 },
+              { file: "CHAPTER-8.pdf", label: "Chapter 8", kind: "chapter", number: 8, pages: 9, size: 2368620 },
+              { file: "CHAPTER-9.pdf", label: "Chapter 9", kind: "chapter", number: 9, pages: 8, size: 1367477 }
+            ]
+          },
+          {
+            id: "hindi",
+            name: "Hindi",
+            folder: "HINDI",
+            icon: "languages",
+            accent: "saffron",
+            medium: "Hindi",
+            chapters: [
+              { file: "PRELIMS.pdf", label: "Prelims", kind: "prelims", pages: 22, size: 6265490 },
+              { file: "CHAPTER-1.pdf", label: "Chapter 1", kind: "chapter", number: 1, pages: 7, size: 5767249 },
+              { file: "CHAPTER-2.pdf", label: "Chapter 2", kind: "chapter", number: 2, pages: 3, size: 3281634 },
+              { file: "CHAPTER-3.pdf", label: "Chapter 3", kind: "chapter", number: 3, pages: 5, size: 5480502 },
+              { file: "CHAPTER-4.pdf", label: "Chapter 4", kind: "chapter", number: 4, pages: 9, size: 6220411 },
+              { file: "CHAPTER-5.pdf", label: "Chapter 5", kind: "chapter", number: 5, pages: 9, size: 8269320 },
+              { file: "CHAPTER-6.pdf", label: "Chapter 6", kind: "chapter", number: 6, pages: 9, size: 6085914 },
+              { file: "CHAPTER-7.pdf", label: "Chapter 7", kind: "chapter", number: 7, pages: 3, size: 1997940 },
+              { file: "CHAPTER-8.pdf", label: "Chapter 8", kind: "chapter", number: 8, pages: 8, size: 3702638 },
+              { file: "CHAPTER-9.pdf", label: "Chapter 9", kind: "chapter", number: 9, pages: 6, size: 4033063 },
+              { file: "CHAPTER-10.pdf", label: "Chapter 10", kind: "chapter", number: 10, pages: 7, size: 3665534 },
+              { file: "CHAPTER-11.pdf", label: "Chapter 11", kind: "chapter", number: 11, pages: 3, size: 3536173 },
+              { file: "CHAPTER-12.pdf", label: "Chapter 12", kind: "chapter", number: 12, pages: 8, size: 4916915 },
+              { file: "CHAPTER-13.pdf", label: "Chapter 13", kind: "chapter", number: 13, pages: 7, size: 3372534 },
+              { file: "CHAPTER-14.pdf", label: "Chapter 14", kind: "chapter", number: 14, pages: 2, size: 3107331 },
+              { file: "CHAPTER-15.pdf", label: "Chapter 15", kind: "chapter", number: 15, pages: 4, size: 4337366 },
+              { file: "CHAPTER-16.pdf", label: "Chapter 16", kind: "chapter", number: 16, pages: 3, size: 2851480 },
+              { file: "CHAPTER-17.pdf", label: "Chapter 17", kind: "chapter", number: 17, pages: 4, size: 2649562 },
+              { file: "CHAPTER-18.pdf", label: "Chapter 18", kind: "chapter", number: 18, pages: 5, size: 4077700 },
+              { file: "CHAPTER-19.pdf", label: "Chapter 19", kind: "chapter", number: 19, pages: 12, size: 6131645 }
+            ]
+          },
+          {
+            id: "maths",
+            name: "Mathematics",
+            folder: "MATH",
+            icon: "calculator",
+            accent: "green",
+            medium: "English",
+            chapters: [
+              { file: "PRELIMS.pdf", label: "Prelims", kind: "prelims", pages: 14, size: 7878625 },
+              { file: "CHAPTER-1.pdf", label: "Chapter 1", kind: "chapter", number: 1, pages: 9, size: 3921503 },
+              { file: "CHAPTER-2.pdf", label: "Chapter 2", kind: "chapter", number: 2, pages: 8, size: 2909738 },
+              { file: "CHAPTER-3.pdf", label: "Chapter 3", kind: "chapter", number: 3, pages: 15, size: 24517554 },
+              { file: "CHAPTER-4.pdf", label: "Chapter 4", kind: "chapter", number: 4, pages: 15, size: 12896677 },
+              { file: "CHAPTER-5.pdf", label: "Chapter 5", kind: "chapter", number: 5, pages: 16, size: 17104368 },
+              { file: "CHAPTER-6.pdf", label: "Chapter 6", kind: "chapter", number: 6, pages: 8, size: 11463546 },
+              { file: "CHAPTER-7.pdf", label: "Chapter 7", kind: "chapter", number: 7, pages: 12, size: 12525793 },
+              { file: "CHAPTER-8.pdf", label: "Chapter 8", kind: "chapter", number: 8, pages: 14, size: 3675287 },
+              { file: "CHAPTER-9.pdf", label: "Chapter 9", kind: "chapter", number: 9, pages: 7, size: 2820781 },
+              { file: "CHAPTER-10.pdf", label: "Chapter 10", kind: "chapter", number: 10, pages: 6, size: 2782648 },
+              { file: "CHAPTER-11.pdf", label: "Chapter 11", kind: "chapter", number: 11, pages: 4, size: 1553174 },
+              { file: "CHAPTER-12.pdf", label: "Chapter 12", kind: "chapter", number: 12, pages: 5, size: 1917383 },
+              { file: "CHAPTER-13.pdf", label: "Chapter 13", kind: "chapter", number: 13, pages: 11, size: 3002330 }
+            ]
+          }
+        ]
+      }
+    }
+  };
+
   window.VC_NCERT = {
     official: {
       label: "Official NCERT textbook portal",
       url: "https://ncert.nic.in/textbook.php"
     },
     groups,
-    classes
+    classes,
+    library
   };
 })();
