@@ -248,13 +248,13 @@
         <nav class="primary-nav" aria-label="Primary navigation">
           <ul>
             <li class="nav-item${page === "home" ? " is-active" : ""}"><a class="nav-link" href="${url("index.html")}">Home</a></li>
-            ${navGroup("UPSC", "upsc", [
-              { title: "UPSC preparation hub", icon: "landmark", href: "upsc/index.html", desc: "Your complete UPSC dashboard" },
-              { title: "Syllabus and exam pattern", icon: "file-text", href: "upsc/syllabus.html", desc: "Prelims, mains and interview" },
-              { title: "Prelims preparation", icon: "book-open", href: "upsc/prelims.html", desc: "GS I, CSAT and revision" },
-              { title: "Mains preparation", icon: "edit", href: "upsc/mains.html", desc: "Answer writing and GS papers" },
-              { title: "Subject-wise notes", icon: "layers", href: "upsc/subjects.html", desc: "GS I to GS IV and optionals" }
-            ], { label: "Open the UPSC hub", href: "upsc/index.html" })}
+            ${navGroup("BPSC", "bihar", [
+              { title: "BPSC preparation hub", icon: "scale", href: "bihar-exams/bpsc.html", desc: "Prelims, mains and Bihar GK" },
+              { title: "Selection stages", icon: "target", href: "bihar-exams/bpsc.html#stages", desc: "Prelims, mains and interview" },
+              { title: "Syllabus areas", icon: "file-text", href: "bihar-exams/bpsc.html#syllabus", desc: "General studies plus Bihar-specific topics" },
+              { title: "Preparation strategy", icon: "edit", href: "bihar-exams/bpsc.html#strategy", desc: "A layered study plan" },
+              { title: "Bihar General Knowledge", icon: "map-pin", href: "study-materials/subject.html?subject=bihar-gk", desc: "History, geography and state governance" }
+            ], { label: "Open the BPSC guide", href: "bihar-exams/bpsc.html" })}
             ${navGroup("Bihar Exams", "bihar", [
               { title: "Bihar exam portal", icon: "map-pin", href: "bihar-exams/index.html", desc: "BPSC, police, BSSC and teaching" },
               { title: "BPSC", icon: "scale", href: "bihar-exams/bpsc.html", desc: "Prelims, mains and Bihar GK" },
@@ -295,13 +295,13 @@
               }
             ], { label: "Open the NCERT library", href: "ncert/index.html" })}
             <li class="nav-item${page === "current-affairs" ? " is-active" : ""}"><a class="nav-link" href="${url("current-affairs/index.html")}">Current Affairs</a></li>
-            ${navGroup("Practice Tests", "quizzes", [
-              { title: "All practice tests", icon: "target", href: "quizzes/index.html", desc: "Daily, subject and exam quizzes" },
+            ${navGroup("Test Series", "quizzes", [
+              { title: "All test series", icon: "target", href: "quizzes/index.html", desc: "Daily, subject and exam tests" },
               { title: "Daily quiz", icon: "spark", href: "quizzes/quiz.html?quiz=daily", desc: "A quick mixed warm-up" },
               { title: "UPSC prelims practice", icon: "landmark", href: "quizzes/quiz.html?quiz=upsc-prelims", desc: "Concept-based GS questions" },
               { title: "BPSC practice", icon: "scale", href: "quizzes/quiz.html?quiz=bpsc", desc: "Bihar-focused questions" },
               { title: "Reasoning practice", icon: "brain", href: "quizzes/quiz.html?quiz=reasoning", desc: "Speed and accuracy drills" }
-            ], { label: "Browse all practice tests", href: "quizzes/index.html" })}
+            ], { label: "Browse all test series", href: "quizzes/index.html" })}
             <li class="nav-item${page === "pyqs" ? " is-active" : ""}"><a class="nav-link" href="${url("pyq/index.html")}">PYQs</a></li>
             <li class="nav-item${page === "about" ? " is-active" : ""}"><a class="nav-link" href="${url("about.html")}">About Us</a></li>
           </ul>
@@ -327,13 +327,13 @@
               <li><a class="${page === "home" ? "is-active" : ""}" href="${url("index.html")}">Home</a></li>
               <li>
                 <details>
-                  <summary class="${page === "upsc" ? "is-active" : ""}">UPSC</summary>
+                  <summary class="${page === "bihar" ? "is-active" : ""}">BPSC</summary>
                   <div class="mobile-sub">
-                    <a href="${url("upsc/index.html")}">UPSC preparation hub</a>
-                    <a href="${url("upsc/syllabus.html")}">Syllabus and exam pattern</a>
-                    <a href="${url("upsc/prelims.html")}">Prelims</a>
-                    <a href="${url("upsc/mains.html")}">Mains</a>
-                    <a href="${url("upsc/subjects.html")}">Subject-wise notes</a>
+                    <a href="${url("bihar-exams/bpsc.html")}">BPSC preparation hub</a>
+                    <a href="${url("bihar-exams/bpsc.html#stages")}">Selection stages</a>
+                    <a href="${url("bihar-exams/bpsc.html#syllabus")}">Syllabus areas</a>
+                    <a href="${url("bihar-exams/bpsc.html#strategy")}">Preparation strategy</a>
+                    <a href="${url("study-materials/subject.html?subject=bihar-gk")}">Bihar General Knowledge</a>
                   </div>
                 </details>
               </li>
@@ -386,9 +386,9 @@
               <li><a class="${page === "current-affairs" ? "is-active" : ""}" href="${url("current-affairs/index.html")}">Current Affairs</a></li>
               <li>
                 <details>
-                  <summary class="${page === "quizzes" ? "is-active" : ""}">Practice Tests</summary>
+                  <summary class="${page === "quizzes" ? "is-active" : ""}">Test Series</summary>
                   <div class="mobile-sub">
-                    <a href="${url("quizzes/index.html")}">All practice tests</a>
+                    <a href="${url("quizzes/index.html")}">All test series</a>
                     <a href="${url("quizzes/quiz.html?quiz=daily")}">Daily quiz</a>
                     <a href="${url("quizzes/quiz.html?quiz=upsc-prelims")}">UPSC prelims practice</a>
                     <a href="${url("quizzes/quiz.html?quiz=bpsc")}">BPSC practice</a>
@@ -431,11 +431,11 @@
           <div class="footer-col">
             <h2>Explore</h2>
             <ul class="footer-links">
-              <li><a href="${url("upsc/index.html")}">UPSC preparation</a></li>
+              <li><a href="${url("bihar-exams/bpsc.html")}">BPSC preparation</a></li>
               <li><a href="${url("bihar-exams/index.html")}">Bihar government exams</a></li>
               <li><a href="${url("study-materials/index.html")}">Study materials</a></li>
               <li><a href="${url("current-affairs/index.html")}">Current affairs</a></li>
-              <li><a href="${url("quizzes/index.html")}">Practice tests</a></li>
+              <li><a href="${url("quizzes/index.html")}">Test series</a></li>
               <li><a href="${url("pyq/index.html")}">Previous year questions</a></li>
             </ul>
           </div>
