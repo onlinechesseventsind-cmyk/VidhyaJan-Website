@@ -386,7 +386,7 @@
         <article class="review-item">
           <div class="review-item__head">
             <h3>Q${index + 1}. ${html(question.q)}</h3>
-            <span class="badge ${selected === undefined ? "badge--neutral" : isCorrect ? "badge--green" : ""}" style="${selected !== undefined && !isCorrect ? "background:#fbe9e7;color:#a23c31;" : ""}">${selected === undefined ? "Skipped" : isCorrect ? "Correct" : "Incorrect"}</span>
+            <span class="badge ${selected === undefined ? "badge--neutral" : isCorrect ? "badge--green" : "badge--incorrect"}">${selected === undefined ? "Skipped" : isCorrect ? "Correct" : "Incorrect"}</span>
           </div>
           <p class="review-item__answer">
             Correct answer: <strong>${String.fromCharCode(65 + question.answer)}. ${html(question.options[question.answer])}</strong>

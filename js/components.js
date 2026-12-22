@@ -179,6 +179,69 @@
     }
   }
 
+  const THEME_KEY = "vcTheme";
+
+  function getTheme() {
+    return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  }
+
+  function storedTheme() {
+    try {
+      const value = window.localStorage.getItem(THEME_KEY);
+      return value === "dark" || value === "light" ? value : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function syncThemeUI() {
+    const dark = getTheme() === "dark";
+    const label = dark ? "Switch to day mode" : "Switch to night mode";
+    document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+      button.setAttribute("aria-pressed", String(dark));
+      button.setAttribute("aria-label", label);
+      button.setAttribute("title", label);
+    });
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", dark ? "#081120" : "#f7f9fc");
+  }
+
+  function applyTheme(theme, persist) {
+    const next = theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", next);
+    if (persist) {
+      try {
+        window.localStorage.setItem(THEME_KEY, next);
+      } catch (error) {
+        /* Storage can be unavailable in private or restricted contexts. */
+      }
+    }
+    syncThemeUI();
+    document.dispatchEvent(new CustomEvent("vc:themechange", { detail: { theme: next } }));
+    return next;
+  }
+
+  function toggleTheme() {
+    return applyTheme(getTheme() === "dark" ? "light" : "dark", true);
+  }
+
+  function bindTheme() {
+    document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+      if (button.dataset.themeBound === "true") return;
+      button.dataset.themeBound = "true";
+      button.addEventListener("click", toggleTheme);
+    });
+    syncThemeUI();
+    if (window.matchMedia) {
+      const query = window.matchMedia("(prefers-color-scheme: dark)");
+      const onSchemeChange = (event) => {
+        if (!storedTheme()) applyTheme(event.matches ? "dark" : "light", false);
+      };
+      if (typeof query.addEventListener === "function") query.addEventListener("change", onSchemeChange);
+      else if (typeof query.addListener === "function") query.addListener(onSchemeChange);
+    }
+  }
+
   function navGroup(label, id, items, viewAll) {
     const active = page === id;
     return `
@@ -275,7 +338,7 @@
                 title: "Classes 1 to 8",
                 items: [
                   { title: "Class 1", icon: "book-open", href: "ncert/class.html?class=1", desc: "Digital library · read online or download PDFs" },
-                  { title: "Class 2", icon: "book-open", href: "ncert/class.html?class=2", desc: "Primary · literacy, Hindi, maths" },
+                  { title: "Class 2", icon: "book-open", href: "ncert/class.html?class=2", desc: "Digital library · read online or download PDFs" },
                   { title: "Class 3", icon: "book-open", href: "ncert/class.html?class=3", desc: "Primary · language, maths, EVS" },
                   { title: "Class 4", icon: "book-open", href: "ncert/class.html?class=4", desc: "Primary · language, maths, EVS" },
                   { title: "Class 5", icon: "book-open", href: "ncert/class.html?class=5", desc: "Primary · language, maths, EVS" },
@@ -307,6 +370,14 @@
           </ul>
         </nav>
         <div class="nav-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to night mode" title="Switch to night mode">
+            <span class="theme-toggle__track" aria-hidden="true">
+              <span class="theme-toggle__thumb">
+                ${icon("sun", "theme-toggle__icon theme-toggle__icon--sun")}
+                ${icon("moon", "theme-toggle__icon theme-toggle__icon--moon")}
+              </span>
+            </span>
+          </button>
           <button class="icon-button" type="button" data-open-search aria-label="Search the website">
             ${icon("search")}
           </button>
@@ -640,6 +711,7 @@
 
   updateAuthUI();
   bindNavigation();
+  bindTheme();
   hydrateIcons();
 
   const yearEl = document.getElementById("footerYear");
@@ -658,6 +730,10 @@
     initials,
     url,
     toast,
+    getTheme,
+    applyTheme,
+    toggleTheme,
+    setTheme: (theme) => applyTheme(theme, true),
     updateAuthUI,
     hydrateIcons,
     closeMobileNav,

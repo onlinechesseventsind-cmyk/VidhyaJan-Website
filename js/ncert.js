@@ -24,8 +24,14 @@
   function classCard(entry) {
     const isSenior = entry.group === "senior";
     const libraryClass = libraryClassFor(entry);
+    const pdfCount = libraryClass
+      ? libraryClass.subjects.reduce((sum, subject) => sum + ((subject.chapters && subject.chapters.length) || 0), 0)
+      : 0;
+    const linkCount = libraryClass
+      ? libraryClass.subjects.filter((subject) => subject.href && !(subject.chapters && subject.chapters.length)).length
+      : 0;
     const footLabel = libraryClass
-      ? `${libraryClass.subjects.length} subjects · ${libraryClass.subjects.reduce((sum, subject) => sum + subject.chapters.length, 0)} PDFs`
+      ? `${libraryClass.subjects.length} subjects · ${pdfCount} PDFs${linkCount ? ` · ${linkCount} NCERT link` : ""}`
       : `${entry.subjects.length} subject${entry.subjects.length === 1 ? "" : "s"}`;
     return `
       <article class="hub-card${libraryClass ? " hub-card--library" : ""}">

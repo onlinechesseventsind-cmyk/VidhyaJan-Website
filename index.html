@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f9fc">
+  <script>(function(){try{var t=localStorage.getItem("vcTheme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="dark"?"#081120":"#f7f9fc");}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
   <title>Vidhyajan Classes — UPSC & Bihar Government Exam Preparation</title>
   <meta name="description" content="Structured, original study notes, practice tests, current-affairs explainers and official-source exam trackers for UPSC and Bihar government exam aspirants.">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
@@ -13,6 +15,7 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/theme.css">
   <script src="js/notes-data.js" defer></script>
   <script src="js/data.js" defer></script>
   <script src="js/ncert-data.js" defer></script>
@@ -75,7 +78,8 @@
           </div>
 
           <div class="hero__visual">
-            <img src="assets/images/hero-education.svg" alt="Illustration of study books, a lamp of learning and a target representing focused preparation" width="590" height="520">
+            <img class="hero__img--light" src="assets/images/hero-education.svg" alt="Illustration of study books, a lamp of learning and a target representing focused preparation" width="590" height="520">
+            <img class="hero__img--dark" src="assets/images/hero-education-dark.svg" alt="Illustration of study books, a lamp of learning and a target representing focused preparation" width="590" height="520">
             <p class="hero__micro-note">Illustration created for Vidhyajan Classes</p>
           </div>
         </div>

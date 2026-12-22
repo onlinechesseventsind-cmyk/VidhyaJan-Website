@@ -64,6 +64,13 @@
   line-height: 1.5;
 }
 
+.library-banner__actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 /* ---------- Subject cards (class page) ---------- */
 
 .library-subject-grid {
@@ -230,6 +237,77 @@
   transform: translateX(4px);
 }
 
+.library-subject-card--external {
+  border-style: dashed;
+}
+
+.library-subject-card--external:hover .library-subject-card__foot svg {
+  transform: translate(2px, -2px);
+}
+
+/* ---------- External (NCERT-hosted) subject ---------- */
+
+.library-external-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: clamp(1.7rem, 1.3rem + 2vw, 2.6rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(243, 154, 54, 0.12), transparent 46%),
+    var(--surface);
+  box-shadow: var(--shadow-xs);
+  text-align: center;
+}
+
+.library-external-card__icon {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 1rem;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--saffron-50);
+  color: var(--saffron-700);
+}
+
+.library-external-card__icon svg {
+  width: 1.9rem;
+  height: 1.9rem;
+}
+
+.library-external-card .eyebrow {
+  margin-bottom: 0.35rem;
+}
+
+.library-external-card h3 {
+  margin: 0 0 0.55rem;
+  color: var(--navy);
+  font-size: clamp(1.35rem, 1.2rem + 0.8vw, 1.75rem);
+  line-height: 1.25;
+}
+
+.library-external-card p:not(.eyebrow) {
+  max-width: 46ch;
+  margin: 0 0 1.25rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.library-external-card__cta {
+  gap: 0.45rem;
+}
+
+.library-external-card__cta svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
 /* ---------- Chapters page ---------- */
 
 .library-loading {
@@ -304,6 +382,25 @@
 
 .library-subject-tab.is-active .library-subject-tab__count {
   background: rgba(255, 255, 255, 0.16);
+}
+
+.library-subject-tab--external {
+  border-style: dashed;
+}
+
+.library-subject-tab--external.is-active {
+  border-style: solid;
+}
+
+.library-subject-tab__count--icon {
+  width: 1.4rem;
+  min-width: 1.4rem;
+  padding-inline: 0;
+}
+
+.library-subject-tab__count--icon svg {
+  width: 0.74rem;
+  height: 0.74rem;
 }
 
 .chapter-toolbar {
@@ -1026,7 +1123,12 @@ body[data-reader] .site-footer {
     flex-wrap: wrap;
   }
 
-  .library-banner .btn {
+  .library-banner__actions {
+    width: 100%;
+  }
+
+  .library-banner__actions .btn {
+    flex: 1 1 100%;
     width: 100%;
   }
 

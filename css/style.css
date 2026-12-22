@@ -580,6 +580,11 @@ hr {
   color: #126c43;
 }
 
+.badge--incorrect {
+  background: #fbe9e7;
+  color: #a23c31;
+}
+
 .badge--neutral {
   background: #f1f4f8;
   border-color: var(--border);

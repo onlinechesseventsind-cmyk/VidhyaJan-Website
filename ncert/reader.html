@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f9fc">
+  <script>(function(){try{var t=localStorage.getItem("vcTheme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="dark"?"#081120":"#f7f9fc");}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
   <title>Read NCERT PDF Online — Vidhyajan Classes</title>
-  <meta name="description" content="Read NCERT Class 1 textbook chapters online in a built-in PDF reader, or download the original PDF.">
+  <meta name="description" content="Read NCERT textbook chapters online in a built-in PDF reader, or download the original PDF.">
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,6 +16,7 @@
   <link rel="stylesheet" href="../css/pages.css">
   <link rel="stylesheet" href="../css/responsive.css">
   <link rel="stylesheet" href="../css/ncert-library.css">
+  <link rel="stylesheet" href="../css/theme.css">
   <script src="../js/ncert-data.js" defer></script>
   <script src="../js/components.js" defer></script>
   <script src="../js/search.js" defer></script>
@@ -103,7 +106,7 @@
       <div class="container" style="padding:1.5rem 0;">
         <div class="notice notice--info">
           <span data-icon="info"></span>
-          <span>This PDF reader needs JavaScript. Enable JavaScript, or go back to the <a href="chapters.html?class=1&amp;subject=english">Class 1 chapters</a>.</span>
+          <span>This PDF reader needs JavaScript. Enable JavaScript, or go back to the <a href="index.html">NCERT library</a>.</span>
         </div>
       </div>
     </noscript>

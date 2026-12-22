@@ -27,6 +27,7 @@
   }
   readerSettings.sizeStep = Math.max(-2, Math.min(3, Number(readerSettings.sizeStep) || 0));
   readerSettings.theme = readerSettings.theme === "dark" ? "dark" : "light";
+  if (VC.getTheme && VC.getTheme() === "dark") readerSettings.theme = "dark";
   readerSettings.lang = readerSettings.lang === "hi" ? "hi" : "en";
 
   const quizMap = {
@@ -352,6 +353,12 @@
     });
   }
 
+  document.addEventListener("vc:themechange", (event) => {
+    readerSettings.theme = event.detail && event.detail.theme === "dark" ? "dark" : "light";
+    VC.setStorage("vcReaderSettings", readerSettings);
+    updateThemeUI();
+  });
+
   function setLanguage(lang) {
     if (lang === "hi" && !hasTranslation()) return;
     currentLang = lang;
@@ -440,7 +447,14 @@
 
     document.querySelectorAll("[data-reader-theme].control-btn").forEach((button) => {
       button.addEventListener("click", () => {
-        readerSettings.theme = button.dataset.readerTheme;
+        const next = button.dataset.readerTheme === "dark" ? "dark" : "light";
+        /* In night mode the light reading option returns the whole site to
+           day mode so the article and its toolbar stay on one palette. */
+        if (next === "light" && VC.getTheme && VC.getTheme() === "dark" && VC.setTheme) {
+          VC.setTheme("light");
+          return;
+        }
+        readerSettings.theme = next;
         VC.setStorage("vcReaderSettings", readerSettings);
         updateThemeUI();
       });

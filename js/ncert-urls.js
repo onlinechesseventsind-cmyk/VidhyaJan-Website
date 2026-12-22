@@ -37,6 +37,10 @@
     );
   }
 
+  function isExternalSubject(subject) {
+    return Boolean(subject && subject.href && !(Array.isArray(subject.chapters) && subject.chapters.length));
+  }
+
   function getChapter(subject, file) {
     if (!subject) return null;
     const wanted = String(file || "");
@@ -112,7 +116,8 @@
     const subjects = (entry && entry.subjects) || [];
     return {
       subjects: subjects.length,
-      files: subjects.reduce((sum, subject) => sum + subject.chapters.length, 0),
+      files: subjects.reduce((sum, subject) => sum + ((subject && subject.chapters) || []).length, 0),
+      links: subjects.filter(isExternalSubject).length,
       chapters: subjects.reduce((sum, subject) => sum + subjectSummary(subject).chapters, 0)
     };
   }
@@ -140,6 +145,7 @@
     getClasses,
     getClass,
     getSubject,
+    isExternalSubject,
     getChapter,
     resolve,
     buildUrls,

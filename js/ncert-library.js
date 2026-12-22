@@ -29,8 +29,27 @@
   /* ---------- Class page: subject cards ---------- */
 
   function subjectCard(libraryClass, subject) {
-    const stats = URLs.summary.subject(subject);
     const title = subject.name;
+    if (URLs.isExternalSubject(subject)) {
+      return `
+      <a class="library-subject-card library-subject-card--external" href="${html(subject.href)}" target="_blank" rel="noopener" data-accent="${html(subject.accent || "saffron")}" data-subject="${html(subject.id)}" aria-label="${html(title)} — open on the official NCERT portal (opens in a new tab)">
+        <span class="library-subject-card__top">
+          <span class="library-subject-card__icon">${VC.icon(subject.icon || "external-link")}</span>
+          <span class="badge badge--saffron">NCERT link</span>
+        </span>
+        <h3>${html(title)}</h3>
+        <p class="library-subject-card__meta">Official NCERT textbook${subject.medium ? ` · ${html(subject.medium)} medium` : ""}</p>
+        <span class="library-subject-card__stats">
+          <span class="library-stat">${VC.icon("external-link")}ncert.nic.in</span>
+          <span class="library-stat">${VC.icon("globe")}Official textbook</span>
+        </span>
+        <span class="library-subject-card__foot">
+          <span>Open on NCERT</span>
+          ${VC.icon("external-link")}
+        </span>
+      </a>`;
+    }
+    const stats = URLs.summary.subject(subject);
     return `
       <a class="library-subject-card" href="${html(URLs.href.chapters(libraryClass.id, subject.id))}" data-accent="${html(subject.accent || "blue")}" data-subject="${html(subject.id)}">
         <span class="library-subject-card__top">
@@ -59,15 +78,17 @@
     if (view.title) view.title.textContent = `NCERT Class ${entry.id} digital library`;
     if (view.lead) {
       view.lead.textContent =
-        "Choose a subject to open its chapter list. Every file can be read in the online PDF reader or downloaded as the original PDF.";
+        "Choose a subject to open its chapter list. PDF files can be read in the online PDF reader or downloaded as the original; subjects hosted on NCERT open on the official textbook portal.";
     }
-    if (view.count) view.count.textContent = `${stats.subjects} subjects · ${stats.files} PDFs`;
+    if (view.count) {
+      view.count.textContent = `${stats.subjects} subjects · ${stats.files} PDFs${stats.links ? ` · ${stats.links} NCERT link` : ""}`;
+    }
     if (view.stage) view.stage.textContent = stage;
     if (view.heading) view.heading.textContent = `Choose a subject in Class ${entry.id}`;
     if (view.gridEyebrow) view.gridEyebrow.textContent = "Subjects";
     if (view.notice) {
       view.notice.innerHTML =
-        `<strong>Class ${html(entry.id)} digital library:</strong> files are loaded from the project’s NCERT_Books repository on GitHub. Select a subject, then use the eye icon to read online or the download icon to save the original PDF.`;
+        `<strong>Class ${html(entry.id)} digital library:</strong> files are loaded from the project’s NCERT_Books repository on GitHub. Select a subject, then use the eye icon to read online or the download icon to save the original PDF.${stats.links ? " Subjects marked <em>NCERT link</em> open on the official NCERT textbook portal." : ""}`;
     }
     if (view.asideSource) {
       view.asideSource.innerHTML = `${VC.icon("eye")}<span>Read chapters online</span>`;
@@ -181,6 +202,19 @@
     });
   }
 
+  function externalPanel(entry, subject) {
+    return `
+      <article class="library-external-card" data-external-subject="${html(subject.id)}">
+        <span class="library-external-card__icon">${VC.icon(subject.icon || "external-link")}</span>
+        <p class="eyebrow">Official NCERT portal</p>
+        <h3>${html(subject.name)} — Class ${html(entry.id)}</h3>
+        <p>${html(subject.name)} is not stored in the project PDF library. Open it on NCERT’s official textbook portal to read the current edition.</p>
+        <a class="btn btn--blue library-external-card__cta" href="${html(subject.href)}" target="_blank" rel="noopener">
+          Open ${html(subject.name)} on NCERT ${VC.icon("external-link")}
+        </a>
+      </article>`;
+  }
+
   function initChaptersPage() {
     const list = document.getElementById("chapterList");
     if (!list) return;
@@ -199,13 +233,18 @@
     }
 
     const stats = URLs.summary.subject(subject);
-    const pageTitle = `NCERT Class ${entry.id} ${subject.name} — Chapters & PDFs — Vidhyajan Classes`;
+    const external = URLs.isExternalSubject(subject);
+    const pageTitle = external
+      ? `NCERT Class ${entry.id} ${subject.name} — Official NCERT link — Vidhyajan Classes`
+      : `NCERT Class ${entry.id} ${subject.name} — Chapters & PDFs — Vidhyajan Classes`;
     document.title = pageTitle;
     const meta = document.querySelector('meta[name="description"]');
     if (meta) {
       meta.setAttribute(
         "content",
-        `Class ${entry.id} ${subject.name} chapters and PDFs: read each file online or download the original PDF.`
+        external
+          ? `Class ${entry.id} ${subject.name}: open the current textbook on the official NCERT portal.`
+          : `Class ${entry.id} ${subject.name} chapters and PDFs: read each file online or download the original PDF.`
       );
     }
 
@@ -225,16 +264,22 @@
     const eyebrow = document.getElementById("chapterEyebrow");
     if (eyebrow) eyebrow.textContent = `Class ${entry.id} · ${stageFor(entry)} · Digital library`;
     const title = document.getElementById("chapterTitle");
-    if (title) title.textContent = `${subject.name} — Class ${entry.id} chapters`;
+    if (title) title.textContent = external ? `${subject.name} — Class ${entry.id} on NCERT` : `${subject.name} — Class ${entry.id} chapters`;
     const lead = document.getElementById("chapterLead");
     if (lead) {
-      lead.textContent =
-        "Choose the eye icon to read a file in the built-in PDF reader, or the download icon to save the original PDF. Both actions open the same file.";
+      lead.textContent = external
+        ? `${subject.name} is hosted on the official NCERT textbook portal rather than in the project PDF library. Open the link below for the current edition.`
+        : "Choose the eye icon to read a file in the built-in PDF reader, or the download icon to save the original PDF. Both actions open the same file.";
     }
 
     const aside = document.getElementById("chapterAside");
     if (aside) {
-      aside.innerHTML = `
+      aside.innerHTML = external
+        ? `
+        <div class="page-hero__aside-item">${VC.icon("book-open")}<span>Official NCERT textbook</span></div>
+        <div class="page-hero__aside-item">${VC.icon("languages")}<span>${html(subject.medium || "English")} medium</span></div>
+        <div class="page-hero__aside-item">${VC.icon("external-link")}<span>Opens on ncert.nic.in</span></div>`
+        : `
         <div class="page-hero__aside-item">${VC.icon("book-open")}<span>${html(URLs.summaryLine(subject))}</span></div>
         <div class="page-hero__aside-item">${VC.icon("file-text")}<span>${html(URLs.plural(stats.total, "PDF"))} · ${html(URLs.plural(stats.pages, "page"))}</span></div>
         <div class="page-hero__aside-item">${VC.icon("eye")}<span>Read online or download</span></div>`;
@@ -246,19 +291,43 @@
       tabs.innerHTML = entry.subjects
         .map((item) => {
           const active = item.id === subject.id;
-          return `<a class="library-subject-tab${active ? " is-active" : ""}" href="${html(URLs.href.chapters(entry.id, item.id))}"${active ? ' aria-current="page"' : ""}>
+          const itemExternal = URLs.isExternalSubject(item);
+          const count = itemExternal
+            ? `<span class="library-subject-tab__count library-subject-tab__count--icon" aria-hidden="true">${VC.icon("external-link")}</span>`
+            : `<span class="library-subject-tab__count">${html(item.chapters.length)}</span>`;
+          const href = itemExternal ? item.href : URLs.href.chapters(entry.id, item.id);
+          const linkAttrs = itemExternal
+            ? ` target="_blank" rel="noopener" title="Opens on the official NCERT portal in a new tab"`
+            : active
+              ? ' aria-current="page"'
+              : "";
+          return `<a class="library-subject-tab${active ? " is-active" : ""}${itemExternal ? " library-subject-tab--external" : ""}" href="${html(href)}"${linkAttrs}>
             <span>${html(item.name)}</span>
-            <span class="library-subject-tab__count">${html(item.chapters.length)}</span>
+            ${count}
           </a>`;
         })
         .join("");
       tabs.hidden = false;
     }
 
-    list.innerHTML = subject.chapters.map((chapter) => chapterRow(entry, subject, chapter)).join("");
+    list.innerHTML = external
+      ? externalPanel(entry, subject)
+      : subject.chapters.map((chapter) => chapterRow(entry, subject, chapter)).join("");
 
     const toolbarHeading = document.getElementById("chapterToolbarHeading");
-    if (toolbarHeading) toolbarHeading.textContent = `${subject.name} chapters and PDFs`;
+    if (toolbarHeading) toolbarHeading.textContent = external ? `${subject.name} on NCERT` : `${subject.name} chapters and PDFs`;
+
+    const loading = document.getElementById("chapterLoading");
+    if (loading) loading.hidden = true;
+
+    if (external) {
+      const filterWrap = document.getElementById("chapterFilterWrap");
+      if (filterWrap) filterWrap.hidden = true;
+      const empty = document.getElementById("chapterEmpty");
+      if (empty) empty.hidden = true;
+      hydrate(list);
+      return;
+    }
 
     const count = document.getElementById("chapterCount");
     const filterWrap = document.getElementById("chapterFilterWrap");
@@ -290,9 +359,6 @@
       filterInput.addEventListener("input", applyFilter);
     }
     if (count) count.textContent = `${rows.length} files in ${subject.name}`;
-
-    const loading = document.getElementById("chapterLoading");
-    if (loading) loading.hidden = true;
 
     bindDownload(list);
   }

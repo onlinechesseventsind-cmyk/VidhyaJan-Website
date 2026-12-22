@@ -86,6 +86,17 @@
       });
       if (libraryClass) {
         libraryClass.subjects.forEach((subject) => {
+          if (subject.href && !(subject.chapters && subject.chapters.length)) {
+            items.push({
+              type: "note",
+              title: `NCERT Class ${entry.id} ${subject.name}`,
+              description: "Official NCERT textbook · opens on the official NCERT portal",
+              href: subject.href,
+              external: true,
+              tags: `ncert class ${entry.id} ${subject.name} ncert link official textbook`
+            });
+            return;
+          }
           items.push({
             type: "note",
             title: `NCERT Class ${entry.id} ${subject.name} chapters`,
@@ -135,7 +146,7 @@
       ["UPSC syllabus and pattern", "Prelims, mains, optional and interview structure.", "upsc/syllabus.html", "upsc syllabus exam pattern"],
       ["Bihar government exam portal", "BPSC, Bihar Police, BSSC, teaching and other exams.", "bihar-exams/index.html", "bihar bpsc police bssc teaching"],
       ["Study materials library", "All subjects and chapter-wise notes.", "study-materials/index.html", "notes subjects study materials"],
-      ["NCERT books by class", "Class 1 to 8 and Class 10 to 12 subject and book map, with a Class 1 digital PDF library.", "ncert/index.html", "ncert class 1 2 3 4 5 6 7 8 10 11 12 books school pdf read online download"],
+      ["NCERT books by class", "Class 1 to 8 and Class 10 to 12 subject and book map, with Class 1, Class 2 and Class 3 digital PDF libraries.", "ncert/index.html", "ncert class 1 2 3 4 5 6 7 8 10 11 12 books school pdf read online download"],
       ["Current affairs library", "Curated explainers for UPSC and BPSC.", "current-affairs/index.html", "current affairs daily news"],
       ["Previous year questions", "Sample practice sets and official source links.", "pyq/index.html", "pyq previous year papers"],
       ["Practice tests", "Daily, subject and exam-wise quizzes.", "quizzes/index.html", "quiz mock test practice"],
@@ -255,7 +266,7 @@
         <span>${activeType === "all" ? "All content" : typeLabels[activeType]}</span>
       </div>
       ${filtered.map((entry) => `
-        <a class="search-result" href="${window.VC.url(entry.href)}">
+        <a class="search-result" href="${window.VC.url(entry.href)}"${entry.external ? ' target="_blank" rel="noopener"' : ""}>
           <span class="search-result__icon">${window.VC.icon(typeIcons[entry.type] || "layers")}</span>
           <span class="search-result__body">
             <span class="search-result__top">

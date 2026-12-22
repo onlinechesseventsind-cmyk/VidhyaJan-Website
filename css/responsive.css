@@ -930,6 +930,12 @@
 }
 
 @media (max-width: 430px) {
+  .theme-toggle {
+    --tw-w: 50px;
+    --tw-h: 28px;
+    --tw-icon: 14px;
+  }
+
   .subject-grid {
     grid-template-columns: 1fr;
   }
