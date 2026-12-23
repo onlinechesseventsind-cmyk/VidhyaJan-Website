@@ -2,7 +2,7 @@
 
 A premium, multi-page study platform for **UPSC** and **Bihar government examination** aspirants, built with **HTML5, CSS3 and vanilla JavaScript** only. There is no framework, build step, bundler, database or backend.
 
-The site is an educational demonstration. It provides original study notes, sample practice tests, curated current-affairs explainers and official-source links. It deliberately does **not** invent notifications, vacancies, cut-offs, results, testimonials or awards. The one set of downloadable files is the NCERT Class 1, Class 2 and Class 3 digital libraries, which serve the real textbook PDFs kept in the project's own `NCERT_Books` repository.
+The site is an educational demonstration. It provides original study notes, sample practice tests, curated current-affairs explainers and official-source links. It deliberately does **not** invent notifications, vacancies, cut-offs, results, testimonials or awards. The one set of downloadable files is the NCERT Class 1 to Class 5 digital libraries, which serve the real textbook PDFs kept in the project's own `NCERT_Books` repository.
 
 ---
 
@@ -44,7 +44,7 @@ No install, compilation, API key or environment variable is required.
 | `upsc/mains.html` | Mains answer writing, GS papers, essay and ethics |
 | `upsc/subjects.html` | Subject-wise UPSC study links |
 | `ncert/index.html` | NCERT hub: class cards for Classes 1 to 8 and 10 to 12 |
-| `ncert/class.html?class=<id>` | Class page: Class 1, Class 2 and Class 3 are digital libraries of subject cards (Class 3 Yoga links to NCERT); other classes list subject and book names |
+| `ncert/class.html?class=<id>` | Class page: Classes 1 to 5 are digital libraries of subject cards; other classes list subject and book names |
 | `ncert/chapters.html?class=<id>&subject=<id>` | Subject chapters and files with independent read-online and download actions |
 | `ncert/reader.html?class=<id>&subject=<id>&file=<name>` | In-page PDF reader (vertical scroll, zoom, page jump, fit to width, full screen, download) |
 | `bihar-exams/index.html` | Bihar examination portal |
@@ -83,10 +83,10 @@ No install, compilation, API key or environment variable is required.
 - Genuine Hindi translations for selected chapters. The Hindi option is **disabled** where a complete translation does not exist; no machine placeholder text is used.
 
 ### NCERT digital library
-- Class 1, Class 2 and Class 3 open as digital textbook libraries: NCERT → Class → subject cards → chapter list → online reader.
-- All 44 Class 1 PDFs, all 53 Class 2 PDFs and all 81 Class 3 PDFs that exist in the `onlinechesseventsind-cmyk/NCERT_Books` repository (English, Hindi, Mathematics, Environmental Studies / The World Around Us and Art, including prelims — 178 files in total) are listed with page counts and file sizes measured from the real files. Chapter labels come from filenames only — no chapter titles are invented.
-- Class 3 Yoga is not copied from the repository: its subject card, class tab and chapter page link to the official NCERT textbook page (`https://ncert.nic.in/textbook.php?ceky1=0-7`).
-- Files are loaded straight from the repository through jsDelivr; files above jsDelivr's 20 MB limit (for example `1st Class/MATH/CHAPTER-3.pdf`, `2ND CLASS/MATH/CHAPTER-06.pdf` and `2ND CLASS/MATH/CHAPTER-09.pdf`) are served from `raw.githubusercontent.com` first, with the other host kept as an automatic fallback.
+- Classes 1 to 5 open as digital textbook libraries: NCERT → Class → subject cards → chapter list → online reader.
+- All 44 Class 1 PDFs, all 53 Class 2 PDFs, all 76 Class 3 PDFs, all 77 Class 4 PDFs and all 76 Class 5 PDFs that exist in the `onlinechesseventsind-cmyk/NCERT_Books` repository (English, Hindi and Mathematics in Classes 1 and 2; English, Hindi, Mathematics, Art and Yoga in Class 3; English, Hindi, Mathematics, Environmental Studies / The World Around Us, Art and Physical Education in Classes 4 and 5 — 326 files in total, including prelims and warm-up files) are listed with page counts and file sizes measured from the real files. Chapter labels come from filenames only — no chapter titles are invented.
+- The repository no longer contains the former `3RD CLASS/THE WORLD AROUND US` folder, so Class 3 lists only the five subjects whose files are present in the repository.
+- Files are loaded straight from the repository through jsDelivr; files above jsDelivr's 20 MB limit (for example `1st Class/MATH/CHAPTER-3.pdf`, `2ND CLASS/MATH/CHAPTER-06.pdf`, `2ND CLASS/MATH/CHAPTER-09.pdf`, `3RD CLASS/YOGA/CHAPTER-1.pdf` and `4TH CLASS/ART/CHAPTER-16.pdf`) are served from `raw.githubusercontent.com` first, with the other host kept as an automatic fallback.
 - Every chapter row has two independent actions: **Read online** opens the built-in reader, **Download** saves the original PDF as `Class-<id>_<Folder>_<FILE>.pdf`.
 - The reader is powered by PDF.js 3.11.174, loaded from a CDN only on `ncert/reader.html` (no build step or bundler). It offers continuous vertical scrolling with lazy page rendering, zoom in/out, page navigation, jump-to-page, fit to width, full screen, download, a back link to the chapter list, and loading/error states.
 - The library is data-driven: `js/ncert-data.js` holds the repository configuration and class/subject/chapter metadata, so another class can be added without changing the UI code.
@@ -211,9 +211,9 @@ Edit `js/exam-data.js`. Each entry supplies overview, status notice, official so
 ### NCERT digital library
 Edit `js/ncert-data.js`:
 
-- `library` holds the repository coordinates (`repo`, `branch`, `jsdelivrBase`, `rawBase`, `jsdelivrMaxBytes`) and `library.classes`, keyed by class id. Each class has a `root` folder, an `id`, a `label` and `subjects`.
-- Each subject has an `id`, `name`, repository `folder`, `icon`, `accent` (blue, saffron or green) and a `chapters` list. Each chapter entry records `file` (the exact repository filename), `label` derived from that filename, `kind` (`chapter` or `prelims`) and the measured `pages` and `size` in bytes.
-- A subject that is hosted externally instead of in the repository carries an `href` and an empty `chapters` list (Class 3 `yoga`), and is rendered as an NCERT link card and link panel with no reader or download actions.
+- `library` holds the repository coordinates (`repo`, `branch`, `jsdelivrBase`, `rawBase`, `jsdelivrMaxBytes`) and `library.classes`, keyed by class id. Classes 1 to 5 are present; each class has a `root` folder, an `id`, a `label` and `subjects`.
+- Each subject has an `id`, `name`, repository `folder`, `icon`, `accent` (blue, saffron or green) and a `chapters` list. Each chapter entry records `file` (the exact repository filename), `label` derived from that filename, `kind` (`chapter`, `prelims`, or `warmup` for the Physical Education warm-up file) and the measured `pages` and `size` in bytes. `PRELIMS.pdf`, `PRELIM.pdf` and the repository's misspelled `PRELISM.pdf` are all labelled `Prelims`.
+- A subject that is hosted externally instead of in the repository would carry an `href` and an empty `chapters` list and would be rendered as an NCERT link card and link panel with no reader or download actions; no current class uses this.
 - Do not add a chapter unless the file exists in the repository, and keep `pages`/`size` in step with the real file. Files larger than `jsdelivrMaxBytes` are automatically routed to the raw GitHub host first.
 - Add a new class by adding an entry under `library.classes`, and in the `classes` list above it with the same id if it should appear on the hub and search. The hub card, class page, chapter list, reader and search then pick it up without UI code changes.
 
@@ -268,7 +268,7 @@ This is a static front-end demonstration, not a coaching institute, government p
 - **No backend:** login, registration, contact and password recovery are local interface demonstrations.
 - **No live notifications:** examination dates, vacancies, fees, age limits, results and admit cards must be checked on the official authority's website.
 - **No official question papers:** quizzes and PYQ sets are original sample practice material.
-- **PDFs only where real files exist:** the study-notes reader offers browser printing only. The NCERT Class 1, Class 2 and Class 3 libraries list and serve the 178 real PDFs from the project's `NCERT_Books` repository (Class 3 Yoga links to NCERT's own website); other classes still list subject names for orientation and link to NCERT's own website. Outside those libraries nothing is presented as a downloadable PDF.
+- **PDFs only where real files exist:** the study-notes reader offers browser printing only. The NCERT Class 1 to Class 5 libraries list and serve the 326 real PDFs from the project's `NCERT_Books` repository; other classes still list subject names for orientation and link to NCERT's own website. Outside those libraries nothing is presented as a downloadable PDF.
 - **No cloud sync:** bookmarks, scores and progress are tied to one browser profile.
 - **No selection guarantee:** studying on this platform does not guarantee a score, rank or appointment.
 - **Partial Hindi coverage:** only chapters with a complete prepared translation show an enabled Hindi option.
@@ -300,7 +300,7 @@ External sites control their own content, availability and privacy practices.
 - Icon names used in HTML and JavaScript were checked against the icon registry.
 - Headless-browser smoke tests covered search, quiz start/answer/submit, result storage, dashboard history, notes bookmarks/completion, Hindi switching and persistence, current-affairs article dialogs, PYQ filtering/answer reveal, contact-message preparation, demo registration/logout and exam-detail fallback states.
 - Layouts were reviewed at mobile, tablet and desktop widths.
-- The NCERT Class 1, Class 2 and Class 3 libraries were checked end to end: every subject route per class, every chapter row, file filtering, the Class 3 Yoga external link card/panel, reader loading from jsDelivr and from the raw GitHub fallback for files above 20 MB (`1st Class/MATH/CHAPTER-3.pdf`, `2ND CLASS/MATH/CHAPTER-06.pdf`, `2ND CLASS/MATH/CHAPTER-09.pdf`), zoom, page navigation, fit to width, full screen, download and the not-found state. Class pages for other classes were re-checked and remain unchanged.
+- The NCERT Class 1 to Class 5 libraries were checked end to end: every subject route per class, every chapter row, file filtering, reader loading from jsDelivr and from the raw GitHub fallback for files above 20 MB (`1st Class/MATH/CHAPTER-3.pdf`, `2ND CLASS/MATH/CHAPTER-06.pdf`, `2ND CLASS/MATH/CHAPTER-09.pdf`, `3RD CLASS/YOGA/CHAPTER-1.pdf`, `4TH CLASS/ART/CHAPTER-16.pdf`), the `PRELISM.pdf` and `WARM-UP.pdf` entries, zoom, page navigation, fit to width, full screen, download and the not-found state. Class pages for other classes were re-checked and remain unchanged.
 
 ---
 

@@ -339,9 +339,9 @@
                 items: [
                   { title: "Class 1", icon: "book-open", href: "ncert/class.html?class=1", desc: "Digital library · read online or download PDFs" },
                   { title: "Class 2", icon: "book-open", href: "ncert/class.html?class=2", desc: "Digital library · read online or download PDFs" },
-                  { title: "Class 3", icon: "book-open", href: "ncert/class.html?class=3", desc: "Primary · language, maths, EVS" },
-                  { title: "Class 4", icon: "book-open", href: "ncert/class.html?class=4", desc: "Primary · language, maths, EVS" },
-                  { title: "Class 5", icon: "book-open", href: "ncert/class.html?class=5", desc: "Primary · language, maths, EVS" },
+                  { title: "Class 3", icon: "book-open", href: "ncert/class.html?class=3", desc: "Digital library · read online or download PDFs" },
+                  { title: "Class 4", icon: "book-open", href: "ncert/class.html?class=4", desc: "Digital library · read online or download PDFs" },
+                  { title: "Class 5", icon: "book-open", href: "ncert/class.html?class=5", desc: "Digital library · read online or download PDFs" },
                   { title: "Class 6", icon: "layers", href: "ncert/class.html?class=6", desc: "Middle school · core subjects" },
                   { title: "Class 7", icon: "layers", href: "ncert/class.html?class=7", desc: "Middle school · core subjects" },
                   { title: "Class 8", icon: "layers", href: "ncert/class.html?class=8", desc: "Middle school · core subjects" }

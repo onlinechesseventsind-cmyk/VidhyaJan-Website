@@ -1,9 +1,9 @@
 /* =========================================================
    Vidhyajan Classes — NCERT digital library UI
-   Renders the Class 1 subject cards inside the existing class
-   page and the chapter list (with independent read and
-   download actions) on the chapters page. All content comes
-   from window.VC_NCERT.library through window.VC_NCERT_URLS.
+   Renders the subject cards inside the existing class page
+   and the chapter list (with independent read and download
+   actions) on the chapters page. All content comes from
+   window.VC_NCERT.library through window.VC_NCERT_URLS.
    ========================================================= */
 
 (function () {
@@ -77,8 +77,9 @@
     if (view.eyebrow) view.eyebrow.textContent = `${stage} · Digital textbook library`;
     if (view.title) view.title.textContent = `NCERT Class ${entry.id} digital library`;
     if (view.lead) {
-      view.lead.textContent =
-        "Choose a subject to open its chapter list. PDF files can be read in the online PDF reader or downloaded as the original; subjects hosted on NCERT open on the official textbook portal.";
+      view.lead.textContent = stats.links
+        ? "Choose a subject to open its chapter list. PDF files can be read in the online PDF reader or downloaded as the original; subjects hosted on NCERT open on the official textbook portal."
+        : "Choose a subject to open its chapter list. Every file can be read in the online PDF reader or downloaded as the original PDF.";
     }
     if (view.count) {
       view.count.textContent = `${stats.subjects} subjects · ${stats.files} PDFs${stats.links ? ` · ${stats.links} NCERT link` : ""}`;
@@ -129,6 +130,7 @@
     const resolved = URLs.resolve(entry.id, subject.id, chapter.file);
     if (!resolved) return "";
     const isPrelims = chapter.kind === "prelims";
+    const isWarmup = chapter.kind === "warmup";
     const rowClass = isPrelims ? "chapter-row chapter-row--prelims" : "chapter-row";
     const metaParts = [
       chapter.file,
@@ -140,7 +142,7 @@
 
     return `
       <article class="${rowClass}" data-chapter-row data-file="${html(chapter.file)}" data-search="${html(search)}">
-        <span class="chapter-row__icon">${VC.icon(isPrelims ? "file-text" : "book-open")}</span>
+        <span class="chapter-row__icon">${VC.icon(isPrelims ? "file-text" : isWarmup ? "spark" : "book-open")}</span>
         <div class="chapter-row__body">
           <h3><a class="chapter-row__title" href="${html(resolved.readerHref)}">${html(chapter.label)}</a></h3>
           <p class="chapter-row__meta">${meta}</p>

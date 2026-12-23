@@ -80,7 +80,7 @@
       items.push({
         type: "note",
         title: `NCERT Class ${entry.id}${libraryClass ? " digital library" : ""}`,
-        description: `${entry.stage} · ${subjects.length} subjects${libraryClass ? ` · ${pdfCount} PDFs` : ""} · ${subjects.slice(0, 3).map((subject) => subject.name).join(", ")}`,
+        description: `${entry.stage} · ${subjects.length} subjects${libraryClass ? ` · ${pdfCount} PDFs` : ""} · ${(libraryClass ? subjects : subjects.slice(0, 3)).map((subject) => subject.name).join(", ")}`,
         href: `ncert/class.html?class=${entry.id}`,
         tags: `ncert class ${entry.id} ${entry.stage} ${subjects.map((subject) => `${subject.name} ${subject.book || (subject.folder ? "pdf chapters" : "")}`).join(" ")}${libraryClass ? " read online download pdf" : ""}`
       });
@@ -146,7 +146,7 @@
       ["UPSC syllabus and pattern", "Prelims, mains, optional and interview structure.", "upsc/syllabus.html", "upsc syllabus exam pattern"],
       ["Bihar government exam portal", "BPSC, Bihar Police, BSSC, teaching and other exams.", "bihar-exams/index.html", "bihar bpsc police bssc teaching"],
       ["Study materials library", "All subjects and chapter-wise notes.", "study-materials/index.html", "notes subjects study materials"],
-      ["NCERT books by class", "Class 1 to 8 and Class 10 to 12 subject and book map, with Class 1, Class 2 and Class 3 digital PDF libraries.", "ncert/index.html", "ncert class 1 2 3 4 5 6 7 8 10 11 12 books school pdf read online download"],
+      ["NCERT books by class", "Class 1 to 8 and Class 10 to 12 subject and book map, with Class 1 to Class 5 digital PDF libraries.", "ncert/index.html", "ncert class 1 2 3 4 5 6 7 8 10 11 12 books school pdf read online download"],
       ["Current affairs library", "Curated explainers for UPSC and BPSC.", "current-affairs/index.html", "current affairs daily news"],
       ["Previous year questions", "Sample practice sets and official source links.", "pyq/index.html", "pyq previous year papers"],
       ["Practice tests", "Daily, subject and exam-wise quizzes.", "quizzes/index.html", "quiz mock test practice"],

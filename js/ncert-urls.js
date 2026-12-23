@@ -106,8 +106,9 @@
     const list = (subject && subject.chapters) || [];
     return {
       total: list.length,
-      chapters: list.filter((chapter) => chapter.kind !== "prelims").length,
+      chapters: list.filter((chapter) => !chapter.kind || chapter.kind === "chapter").length,
       prelims: list.filter((chapter) => chapter.kind === "prelims").length,
+      extras: list.filter((chapter) => chapter.kind && chapter.kind !== "prelims" && chapter.kind !== "chapter").length,
       pages: list.reduce((sum, chapter) => sum + (Number(chapter.pages) || 0), 0)
     };
   }
@@ -135,7 +136,11 @@
 
   function summaryLine(subject) {
     const summary = subjectSummary(subject);
+    const extras = ((subject && subject.chapters) || []).filter(
+      (chapter) => chapter.kind && chapter.kind !== "prelims" && chapter.kind !== "chapter"
+    );
     const parts = [plural(summary.chapters, "chapter")];
+    extras.forEach((chapter) => parts.push(chapter.label.toLowerCase()));
     if (summary.prelims) parts.push("prelims");
     return parts.join(" + ");
   }
