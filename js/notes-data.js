@@ -13,7 +13,7 @@
       title: "General Studies",
       hindi: "सामान्य अध्ययन",
       icon: "book-open",
-      description: "A practical framework for building an integrated GS foundation across UPSC and state examinations.",
+      description: "A practical framework for building an integrated GS foundation across BPSC and other state examinations.",
       chapters: [
         {
           id: "gs-foundation",
@@ -28,7 +28,6 @@
             "Connect static concepts with current events and maps.",
             "Plan revision before adding new material."
           ],
-          source: { label: "UPSC official website", url: "https://upsc.gov.in/" },
           sections: [
             {
               heading: "Start with the syllabus, not the newspaper",
@@ -957,7 +956,7 @@
       title: "English",
       hindi: "अंग्रेज़ी",
       icon: "languages",
-      description: "Grammar, comprehension, vocabulary and writing accuracy for SSC, banking, teaching and civil services exams.",
+      description: "Grammar, comprehension, vocabulary and writing accuracy for SSC, banking, teaching and other competitive exams.",
       chapters: [
         {
           id: "grammar-tenses",
@@ -1021,29 +1020,29 @@
       title: "Hindi Language",
       hindi: "हिंदी भाषा",
       icon: "languages",
-      description: "हिंदी व्याकरण, संधि, समास, उपसर्ग-प्रत्यय, मुहावरे और लेखन कौशल।",
+      description: "Hindi grammar, sandhi, samas, prefixes-suffixes, idioms and writing skills.",
       chapters: [
         {
           id: "hindi-vyakaran",
-          title: "हिंदी व्याकरण: संधि और समास",
+          title: "Hindi Grammar: Sandhi and Samas",
           titleHi: "हिंदी व्याकरण: संधि और समास",
           time: "10 min",
           level: "Foundation",
-          summary: "संधि दो ध्वनियों या वर्णों के मेल से नए रूप की प्रक्रिया है, जबकि समास में दो या अधिक शब्दों के मेल से एक संक्षिप्त पद बनता है। परीक्षा में पहचान, उदाहरण और विच्छेद महत्वपूर्ण हैं।",
+          summary: "Sandhi is the process of forming a new sound or form by joining two sounds or letters, while Samas forms a compact word by combining two or more words. Identification, examples and splitting are important for exams.",
           summaryHi: "संधि दो ध्वनियों या वर्णों के मेल से नए रूप की प्रक्रिया है, जबकि समास में दो या अधिक शब्दों के मेल से एक संक्षिप्त पद बनता है। परीक्षा में पहचान, उदाहरण और विच्छेद महत्वपूर्ण हैं।",
           points: [
-            "स्वर संधि, व्यंजन संधि और विसर्ग संधि संधि के तीन प्रमुख भेद हैं।",
-            "तत्पुरुष, कर्मधारय, द्विगु, द्वंद्व, बहुव्रीहि और अव्ययीभाव समास के प्रमुख भेद हैं।",
-            "संधि-विच्छेद में शब्दों को मूल रूप में अलग करना होता है।",
-            "समास-विग्रह में समस्त पद का वाक्यांश में विस्तार किया जाता है।",
-            "उदाहरण के साथ नियम याद करना अधिक उपयोगी है।"
+            "Vowel sandhi, consonant sandhi and visarga sandhi are the three main types of sandhi.",
+            "Tatpurusha, Karmadharaya, Dvigu, Dvandva, Bahuvrihi and Avyayibhava are the main types of samas.",
+            "In sandhi-viccheda, words are separated into their original forms.",
+            "In samas-vigraha, a compound word is expanded into a phrase.",
+            "Learning rules with examples is more useful."
           ],
           pointsHi: [
             "स्वर, व्यंजन और विसर्ग संधि के तीन प्रमुख भेद हैं।",
             "तत्पुरुष, कर्मधारय, द्विगु, द्वंद्व, बहुव्रीहि और अव्ययीभाव समास के भेद हैं।",
             "संधि-विच्छेद और समास-विग्रह परीक्षा में महत्वपूर्ण हैं।"
           ],
-          source: { label: "केंद्रीय हिंदी संस्थान", url: "https://khsindia.org/" },
+          source: { label: "Central Hindi Institute", url: "https://khsindia.org/" },
           hi: {
             title: "हिंदी व्याकरण: संधि और समास",
             summary: "संधि दो ध्वनियों या वर्णों के मेल से नए रूप की प्रक्रिया है, जबकि समास में दो या अधिक शब्दों के मेल से एक संक्षिप्त पद बनता है। परीक्षा में पहचान, उदाहरण और विच्छेद महत्वपूर्ण हैं।",
@@ -1248,7 +1247,7 @@
       title: "Indian Society",
       hindi: "भारतीय समाज",
       icon: "users",
-      description: "Social structure, diversity, family change, urbanisation and contemporary social issues for UPSC GS I.",
+      description: "Social structure, diversity, family change, urbanisation and contemporary social issues for general studies and state examinations.",
       chapters: [
         {
           id: "indian-society",
@@ -1284,7 +1283,7 @@
       title: "Ethics & Integrity",
       hindi: "नैतिकता और सत्यनिष्ठा",
       icon: "compass",
-      description: "Ethical concepts, human values, emotional intelligence, aptitude and case-study approaches for UPSC GS IV.",
+      description: "Ethical concepts, human values, emotional intelligence, aptitude and case-study approaches for general studies and state examinations.",
       chapters: [
         {
           id: "ethics-basics",
@@ -1367,9 +1366,9 @@
               <p>Empathy does not mean agreeing with every demand. It means understanding another person's perspective before making a decision within the legal and ethical framework. Emotional self-control is particularly important during emergencies and public criticism.</p>`
             },
             {
-              heading: "Developing EI for civil services",
+              heading: "Developing EI for public-service roles",
               html: `<p>Practise active listening, reflect on emotional triggers, seek feedback and separate facts from assumptions. In stressful situations, pause before responding and consider the likely impact on individuals and public trust.</p>
-              <p>Aptitude refers to a capacity to learn or perform in a domain. For civil services, it includes problem-solving, decision-making and the ability to apply values consistently. Emotional intelligence is a supporting capability, not a justification for arbitrary action.</p>`
+              <p>Aptitude refers to a capacity to learn or perform in a domain. For administrative and public-service roles, it includes problem-solving, decision-making and the ability to apply values consistently. Emotional intelligence is a supporting capability, not a justification for arbitrary action.</p>`
             }
           ]
         },

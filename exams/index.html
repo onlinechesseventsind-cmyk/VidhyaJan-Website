@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f7f9fc">
   <script>(function(){try{var t=localStorage.getItem("vcTheme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="dark"?"#081120":"#f7f9fc");}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+  <script>(function(){try{var l=localStorage.getItem("vcLang");l=l==="hi"||l==="en"?l:"en";document.documentElement.setAttribute("lang",l);document.documentElement.setAttribute("data-lang",l);}catch(e){document.documentElement.setAttribute("lang","en");document.documentElement.setAttribute("data-lang","en");}})();</script>
   <title>Exam Catalogue — Vidhyajan Classes</title>
-  <meta name="description" content="Browse UPSC, BPSC, Bihar Police, BSSC, SSC, railway, banking and teaching exam preparation guides, with official verification links.">
+  <meta name="description" content="Browse BPSC, Bihar Police, BSSC, SSC, railway, banking, teaching and other exam preparation guides, with official verification links.">
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,8 +21,21 @@
   <script src="../js/data.js" defer></script>
   <script src="../js/ncert-data.js" defer></script>
   <script src="../js/assessment-data.js" defer></script>
+  <script src="../data/pyq/index.js" defer></script>
+  <script src="../data/pyq/bpsc/index.js" defer></script>
   <script src="../js/exam-data.js" defer></script>
-  <script src="../js/components.js" defer></script>
+    <script src="../js/i18n/index.js" defer></script>
+  <script src="../js/i18n/locales/hi/common.js" defer></script>
+  <script src="../js/i18n/locales/hi/home.js" defer></script>
+  <script src="../js/i18n/locales/hi/exams.js" defer></script>
+  <script src="../js/i18n/locales/hi/notes.js" defer></script>
+  <script src="../js/i18n/locales/hi/ncert.js" defer></script>
+  <script src="../js/i18n/locales/hi/practice.js" defer></script>
+  <script src="../js/i18n/locales/hi/affairs.js" defer></script>
+  <script src="../js/i18n/locales/hi/account.js" defer></script>
+  <script src="../js/i18n/locales/hi/rules.js" defer></script>
+  <script src="../js/i18n/locales/hi/notes-content.js" defer></script>
+<script src="../js/components.js" defer></script>
   <script src="../js/search.js" defer></script>
   <script src="../js/main.js" defer></script>
 </head>
@@ -41,12 +55,12 @@
           <p class="eyebrow">Find your examination</p>
           <h1>Exam catalogue</h1>
           <p class="page-hero__lead">
-            Preparation hubs for UPSC, Bihar state examinations, central government recruitment, banking and
+            Preparation hubs for Bihar state examinations, central government recruitment, railways, banking and
             teaching pathways. Each entry connects to study material and, where relevant, an official portal.
           </p>
         </div>
         <div class="page-hero__aside">
-          <div class="page-hero__aside-item"><span data-icon="landmark"></span> UPSC and BPSC</div>
+          <div class="page-hero__aside-item"><span data-icon="landmark"></span> BPSC and state examinations</div>
           <div class="page-hero__aside-item"><span data-icon="shield"></span> Police and defence pathways</div>
           <div class="page-hero__aside-item"><span data-icon="building"></span> SSC, railways and banking</div>
           <div class="page-hero__aside-item"><span data-icon="graduation-cap"></span> Teaching examinations</div>
@@ -64,7 +78,6 @@
         <div class="exam-filter-bar">
           <div class="chip-row" id="examCatalogFilters" role="group" aria-label="Filter exams by category">
             <button class="chip is-active" type="button" data-exam-filter="all" aria-pressed="true">All exams</button>
-            <button class="chip" type="button" data-exam-filter="UPSC" aria-pressed="false">UPSC</button>
             <button class="chip" type="button" data-exam-filter="Bihar" aria-pressed="false">Bihar</button>
             <button class="chip" type="button" data-exam-filter="Central" aria-pressed="false">Central</button>
             <button class="chip" type="button" data-exam-filter="Railway" aria-pressed="false">Railways</button>
@@ -72,7 +85,7 @@
             <button class="chip" type="button" data-exam-filter="Teaching" aria-pressed="false">Teaching</button>
             <button class="chip" type="button" data-exam-filter="Other" aria-pressed="false">Other states</button>
           </div>
-          <span class="muted-count" id="examCatalogCount">15 exams</span>
+          <span class="muted-count" id="examCatalogCount">14 exams</span>
         </div>
 
         <div class="exam-grid" id="examCatalogGrid"></div>

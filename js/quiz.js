@@ -289,7 +289,15 @@
   function requestSubmit() {
     const unanswered = quiz.questions.length - answeredCount();
     if (unanswered > 0) {
-      const confirmed = window.confirm(`You still have ${unanswered} unanswered question${unanswered === 1 ? "" : "s"}. Submit the test anyway?`);
+      const message = VC.t
+        ? VC.t(
+            unanswered === 1
+              ? "You still have {count} unanswered question. Submit the test anyway?"
+              : "You still have {count} unanswered questions. Submit the test anyway?",
+            { count: unanswered }
+          )
+        : `You still have ${unanswered} unanswered question${unanswered === 1 ? "" : "s"}. Submit the test anyway?`;
+      const confirmed = window.confirm(message);
       if (!confirmed) return;
     }
     finishQuiz();
@@ -406,7 +414,7 @@
             <div class="result-copy">
               <span class="badge badge--sample">Sample test result</span>
               <h1>${percent >= 80 ? "Strong attempt" : percent >= 50 ? "A useful attempt" : "A clear place to begin"}</h1>
-              <p>You answered <strong>${correct}</strong> of <strong>${quiz.questions.length}</strong> questions correctly in ${formatTime(spent)}. Review the explanations before your next attempt.</p>
+              <p>${html(VC.t ? VC.t("You answered {correct} of {total} questions correctly in {time}. Review the explanations before your next attempt.", { correct, total: quiz.questions.length, time: formatTime(spent) }) : `You answered ${correct} of ${quiz.questions.length} questions correctly in ${formatTime(spent)}. Review the explanations before your next attempt.`)}</p>
               <div class="result-stats">
                 <div class="result-stat"><strong>${quiz.questions.length}</strong><span>Total</span></div>
                 <div class="result-stat result-stat--correct"><strong>${correct}</strong><span>Correct</span></div>

@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f7f9fc">
   <script>(function(){try{var t=localStorage.getItem("vcTheme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="dark"?"#081120":"#f7f9fc");}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
-  <title>Vidhyajan Classes — UPSC & Bihar Government Exam Preparation</title>
-  <meta name="description" content="Structured, original study notes, practice tests, current-affairs explainers and official-source exam trackers for UPSC and Bihar government exam aspirants.">
+  <script>(function(){try{var l=localStorage.getItem("vcLang");l=l==="hi"||l==="en"?l:"en";document.documentElement.setAttribute("lang",l);document.documentElement.setAttribute("data-lang",l);}catch(e){document.documentElement.setAttribute("lang","en");document.documentElement.setAttribute("data-lang","en");}})();</script>
+  <title>Vidhyajan Classes — Bihar & Competitive Exam Preparation</title>
+  <meta name="description" content="Structured, original study notes, practice tests, current-affairs explainers and official-source exam trackers for BPSC, Bihar government and other competitive examinations.">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,8 +21,21 @@
   <script src="js/data.js" defer></script>
   <script src="js/ncert-data.js" defer></script>
   <script src="js/assessment-data.js" defer></script>
+  <script src="data/pyq/index.js" defer></script>
+  <script src="data/pyq/bpsc/index.js" defer></script>
   <script src="js/exam-data.js" defer></script>
-  <script src="js/components.js" defer></script>
+    <script src="js/i18n/index.js" defer></script>
+  <script src="js/i18n/locales/hi/common.js" defer></script>
+  <script src="js/i18n/locales/hi/home.js" defer></script>
+  <script src="js/i18n/locales/hi/exams.js" defer></script>
+  <script src="js/i18n/locales/hi/notes.js" defer></script>
+  <script src="js/i18n/locales/hi/ncert.js" defer></script>
+  <script src="js/i18n/locales/hi/practice.js" defer></script>
+  <script src="js/i18n/locales/hi/affairs.js" defer></script>
+  <script src="js/i18n/locales/hi/account.js" defer></script>
+  <script src="js/i18n/locales/hi/rules.js" defer></script>
+  <script src="js/i18n/locales/hi/notes-content.js" defer></script>
+<script src="js/components.js" defer></script>
   <script src="js/search.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
@@ -36,7 +50,7 @@
           <div>
             <span class="hero__badge">
               <span class="hero__badge-icon" data-icon="graduation-cap"></span>
-              Built for UPSC & Bihar government exam aspirants
+              Built for Bihar government & competitive exam aspirants
             </span>
             <h1>Preparation that is <span class="accent">clear, honest</span> and built for serious learners.</h1>
             <p class="hero__lead">
@@ -68,7 +82,6 @@
               </form>
               <div class="hero-search__popular">
                 <span>Popular</span>
-                <button type="button" data-popular-search="UPSC">UPSC</button>
                 <button type="button" data-popular-search="BPSC">BPSC</button>
                 <button type="button" data-popular-search="polity">Polity</button>
                 <button type="button" data-popular-search="percentage">Percentage</button>
@@ -102,7 +115,6 @@
         <div class="exam-filter-bar reveal">
           <div class="chip-row" role="group" aria-label="Filter examinations by category">
             <button class="chip is-active" type="button" data-exam-filter="all" aria-pressed="true">All exams</button>
-            <button class="chip" type="button" data-exam-filter="UPSC" aria-pressed="false">UPSC</button>
             <button class="chip" type="button" data-exam-filter="Bihar" aria-pressed="false">Bihar</button>
             <button class="chip" type="button" data-exam-filter="Teaching" aria-pressed="false">Teaching</button>
             <button class="chip" type="button" data-exam-filter="Central" aria-pressed="false">Central</button>
@@ -110,7 +122,7 @@
             <button class="chip" type="button" data-exam-filter="Banking" aria-pressed="false">Banking</button>
             <button class="chip" type="button" data-exam-filter="Other" aria-pressed="false">Other states</button>
           </div>
-          <span class="muted-count" id="examCount">15 exams</span>
+          <span class="muted-count" id="examCount">14 exams</span>
         </div>
 
         <div class="exam-grid" id="examGrid"></div>
@@ -123,7 +135,7 @@
           <div class="section-heading__copy">
             <p class="eyebrow">Study materials</p>
             <h2>Chapter-wise notes that respect your time</h2>
-            <p>Read online, switch text size and reading theme, bookmark a chapter, or print a clean copy. Selected chapters include a complete Hindi version.</p>
+            <p>Read online, switch text size and reading theme, bookmark a chapter, or print a clean copy. Every page is also available in Hindi from the language switch in the header.</p>
           </div>
           <div class="section-heading__action">
             <a class="btn btn--outline" href="study-materials/index.html">Browse all materials <span data-icon="arrow-right"></span></a>
@@ -131,7 +143,7 @@
         </div>
         <div class="subject-grid" id="homeSubjectGrid"></div>
         <div class="home-materials-cta reveal">
-          <p><strong>Bilingual where it matters.</strong> Hindi notes are shown only where a genuine translation exists — never machine-filled for appearance.</p>
+          <p><strong>Fully bilingual, end to end.</strong> Switch the entire site between English and Hindi — navigation, notes, practice questions, explanations and current affairs — from the header.</p>
           <a class="link-arrow" href="about.html#content-standards">Read our content standards <span data-icon="arrow-right"></span></a>
         </div>
       </div>
@@ -193,11 +205,13 @@
             <p class="eyebrow">Previous year questions</p>
             <h2>Practise the pattern. Verify the source.</h2>
             <p>
-              Use our original sample sets to practise exam-style questions, then open the official
-              commission website for genuine previous papers. We never label a sample set as an official paper.
+              Choose your exam, pick any years and subjects, then attempt a practice test. Submit to review
+              every answer with an explanation, year and subject labels, in fully English or Hindi mode.
+              Samples stay labelled as samples and previous-year questions carry their exam and year;
+              use the official commission website for complete genuine papers.
             </p>
             <div class="hero__actions">
-              <a class="btn btn--blue" href="pyq/index.html">Open the PYQ library <span data-icon="arrow-right"></span></a>
+              <a class="btn btn--blue" href="pyq/index.html">Build a PYQ practice test <span data-icon="arrow-right"></span></a>
               <a class="btn btn--outline" href="pyq/index.html#official-sources">Official paper sources <span data-icon="external-link"></span></a>
             </div>
           </div>

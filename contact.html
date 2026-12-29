@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f7f9fc">
   <script>(function(){try{var t=localStorage.getItem("vcTheme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="dark"?"#081120":"#f7f9fc");}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+  <script>(function(){try{var l=localStorage.getItem("vcLang");l=l==="hi"||l==="en"?l:"en";document.documentElement.setAttribute("lang",l);document.documentElement.setAttribute("data-lang",l);}catch(e){document.documentElement.setAttribute("lang","en");document.documentElement.setAttribute("data-lang","en");}})();</script>
   <title>Contact and Corrections — Vidhyajan Classes</title>
   <meta name="description" content="Report a content correction or prepare a message. This demo form validates locally and clearly explains that no backend inbox exists.">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
@@ -20,8 +21,21 @@
   <script src="js/data.js" defer></script>
   <script src="js/ncert-data.js" defer></script>
   <script src="js/assessment-data.js" defer></script>
+  <script src="data/pyq/index.js" defer></script>
+  <script src="data/pyq/bpsc/index.js" defer></script>
   <script src="js/exam-data.js" defer></script>
-  <script src="js/components.js" defer></script>
+    <script src="js/i18n/index.js" defer></script>
+  <script src="js/i18n/locales/hi/common.js" defer></script>
+  <script src="js/i18n/locales/hi/home.js" defer></script>
+  <script src="js/i18n/locales/hi/exams.js" defer></script>
+  <script src="js/i18n/locales/hi/notes.js" defer></script>
+  <script src="js/i18n/locales/hi/ncert.js" defer></script>
+  <script src="js/i18n/locales/hi/practice.js" defer></script>
+  <script src="js/i18n/locales/hi/affairs.js" defer></script>
+  <script src="js/i18n/locales/hi/account.js" defer></script>
+  <script src="js/i18n/locales/hi/rules.js" defer></script>
+  <script src="js/i18n/locales/hi/notes-content.js" defer></script>
+<script src="js/components.js" defer></script>
   <script src="js/search.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/contact.js" defer></script>
@@ -151,15 +165,15 @@
         <div class="faq-list">
           <details class="contact-info-card">
             <summary><strong>Where are the official exam notifications?</strong></summary>
-            <p style="margin-top:0.6rem;">They are published by the recruiting authority. The exam catalogue and notification-watch sections link to UPSC, BPSC, CSBC, BSSC, SSC, railway boards and CTET portals. This platform does not mirror or invent them.</p>
+            <p style="margin-top:0.6rem;">They are published by the recruiting authority. The exam catalogue and notification-watch sections link to BPSC, CSBC, BSSC, SSC, railway boards, CTET and other official portals. This platform does not mirror or invent them.</p>
           </details>
           <details class="contact-info-card">
             <summary><strong>Can I download notes as a PDF?</strong></summary>
             <p style="margin-top:0.6rem;">No — study notes are not bundled as PDFs. The notes reader offers a print option so you can save a clean page through your browser's print dialog. (The NCERT Class 1 to Class 5 libraries are separate: they offer the real textbook PDFs from the project's NCERT_Books repository for online reading and download.)</p>
           </details>
           <details class="contact-info-card">
-            <summary><strong>Why is the Hindi button sometimes disabled?</strong></summary>
-            <p style="margin-top:0.6rem;">Only chapters with a genuine Hindi translation show the option. We do not use machine-filled placeholder text merely to appear bilingual.</p>
+            <summary><strong>How do I switch the website to Hindi?</strong></summary>
+            <p style="margin-top:0.6rem;">Use the EN/HI switch in the header. Your choice is saved on this device and applies across every page — navigation, notes, questions, explanations and current affairs.</p>
           </details>
           <details class="contact-info-card">
             <summary><strong>Is my quiz history uploaded anywhere?</strong></summary>

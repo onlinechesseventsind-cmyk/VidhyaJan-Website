@@ -26,7 +26,7 @@
           explanation: "Article 32 provides the right to constitutional remedies and empowers the Supreme Court to issue writs. Dr B. R. Ambedkar called it the heart and soul of the Constitution.",
           subject: "Polity",
           topic: "Fundamental Rights",
-          exam: "UPSC / BPSC",
+          exam: "General Studies / BPSC",
           difficulty: "Easy"
         },
         {
@@ -159,85 +159,85 @@
           explanation: "The words 'socialist', 'secular' and 'integrity' were added by the 42nd Constitutional Amendment Act in 1976.",
           subject: "Polity",
           topic: "Preamble",
-          exam: "UPSC / BPSC",
+          exam: "General Studies / BPSC",
           difficulty: "Medium"
         }
       ]
     },
     {
-      id: "upsc-prelims",
-      title: "UPSC Prelims Practice",
-      subtitle: "Concept-checking questions modelled on the GS Paper I syllabus.",
-      category: "UPSC",
+      id: "general-studies",
+      title: "General Studies Practice",
+      subtitle: "Concept-checking questions across polity, geography, economy and environment.",
+      category: "General Studies",
       icon: "landmark",
       duration: 420,
       level: "Intermediate",
-      description: "A six-question sample set covering polity, geography, economy and environment.",
+      description: "A six-question general studies sample set covering polity, geography, economy and environment.",
       questions: [
         {
-          id: "upsc-1",
+          id: "gs-1",
           q: "The basic structure doctrine was laid down by the Supreme Court in which case?",
           options: ["Golaknath case", "Kesavananda Bharati case", "Minerva Mills case", "Maneka Gandhi case"],
           answer: 1,
           explanation: "The basic structure doctrine was laid down in Kesavananda Bharati v. State of Kerala (1973). It holds that Parliament cannot amend the essential features of the Constitution.",
           subject: "Polity",
           topic: "Constitutional law",
-          exam: "UPSC",
+          exam: "General Studies",
           difficulty: "Medium"
         },
         {
-          id: "upsc-2",
+          id: "gs-2",
           q: "President's rule in a state is primarily associated with which Article of the Constitution?",
           options: ["Article 352", "Article 356", "Article 360", "Article 365"],
           answer: 1,
           explanation: "Article 356 deals with President's rule when the constitutional machinery in a state fails. Article 352 concerns a national emergency and Article 360 a financial emergency.",
           subject: "Polity",
           topic: "Emergency provisions",
-          exam: "UPSC",
+          exam: "General Studies",
           difficulty: "Medium"
         },
         {
-          id: "upsc-3",
+          id: "gs-3",
           q: "Black soil in India is particularly suitable for which crop?",
           options: ["Cotton", "Tea", "Jute", "Saffron"],
           answer: 0,
           explanation: "Black soil, also called regur, has good moisture retention and is well suited to cotton. It is common in parts of the Deccan plateau.",
           subject: "Geography",
           topic: "Soils",
-          exam: "UPSC",
+          exam: "General Studies",
           difficulty: "Easy"
         },
         {
-          id: "upsc-4",
+          id: "gs-4",
           q: "The International Monetary Fund was established at the Bretton Woods Conference of:",
           options: ["1919", "1944", "1950", "1971"],
           answer: 1,
           explanation: "The IMF and the International Bank for Reconstruction and Development were established through the Bretton Woods Conference of 1944.",
           subject: "Economy",
           topic: "International institutions",
-          exam: "UPSC",
+          exam: "General Studies",
           difficulty: "Medium"
         },
         {
-          id: "upsc-5",
+          id: "gs-5",
           q: "Which one of the following is a Directive Principle of State Policy?",
           options: ["Right to equality before law", "Right to constitutional remedies", "Promotion of international peace and security", "Protection of life and personal liberty"],
           answer: 2,
           explanation: "Article 51 directs the state to promote international peace and security. It is a Directive Principle, while the other options are fundamental rights.",
           subject: "Polity",
           topic: "Directive Principles",
-          exam: "UPSC",
+          exam: "General Studies",
           difficulty: "Medium"
         },
         {
-          id: "upsc-6",
+          id: "gs-6",
           q: "Which of the following is a cold ocean current?",
           options: ["Gulf Stream", "Kuroshio Current", "Labrador Current", "Agulhas Current"],
           answer: 2,
           explanation: "The Labrador Current is a cold current in the North Atlantic. The Gulf Stream, Kuroshio and Agulhas are warm currents.",
           subject: "Geography",
           topic: "Ocean currents",
-          exam: "UPSC",
+          exam: "General Studies",
           difficulty: "Medium"
         }
       ]
@@ -624,104 +624,6 @@
   ];
 
   const pyqs = [
-    {
-      id: "upsc-prelims-2024-sample",
-      exam: "UPSC",
-      examLabel: "UPSC Civil Services (Prelims)",
-      year: 2024,
-      subject: "Polity",
-      paper: "Prelims",
-      type: "MCQ",
-      title: "Polity concept practice set",
-      note: "Original sample questions written for practice. This is not an official UPSC paper.",
-      sourceUrl: "https://upsc.gov.in/examinations/previous-question-papers",
-      sourceName: "UPSC previous question papers",
-      pdfAvailable: false,
-      questions: [
-        {
-          q: "The writ of habeas corpus is primarily used to:",
-          options: ["Quash a lower court order", "Produce a detained person before the court", "Compel a public authority to perform a duty", "Prevent a court from exceeding jurisdiction"],
-          answer: 1,
-          explanation: "Habeas corpus literally means 'you may have the body'. It is used to challenge unlawful detention and requires the detaining authority to produce the person before the court."
-        },
-        {
-          q: "Which Article of the Constitution deals with the procedure for amendment?",
-          options: ["Article 356", "Article 368", "Article 32", "Article 44"],
-          answer: 1,
-          explanation: "Article 368 provides the procedure for amendment of the Constitution. Different amendments require different majorities and, in some cases, state ratification."
-        },
-        {
-          q: "The distribution of legislative subjects between the Union and states is given in which Schedule?",
-          options: ["Fifth Schedule", "Sixth Schedule", "Seventh Schedule", "Eighth Schedule"],
-          answer: 2,
-          explanation: "The Seventh Schedule contains the Union List, State List and Concurrent List. The Fifth and Sixth Schedules deal with scheduled areas and tribal areas, while the Eighth Schedule lists languages."
-        }
-      ]
-    },
-    {
-      id: "upsc-mains-2023-sample",
-      exam: "UPSC",
-      examLabel: "UPSC Civil Services (Mains)",
-      year: 2023,
-      subject: "General Studies",
-      paper: "Mains",
-      type: "Descriptive",
-      title: "GS Paper II answer-writing prompts",
-      note: "Original descriptive prompts and model answer outlines for practice. Not an official question paper.",
-      sourceUrl: "https://upsc.gov.in/examinations/previous-question-papers",
-      sourceName: "UPSC previous question papers",
-      pdfAvailable: false,
-      questions: [
-        {
-          q: "Discuss the significance of the basic structure doctrine in protecting constitutional democracy in India. (250 words)",
-          answerOutline: "Define the doctrine and its origin in Kesavananda Bharati. Explain its role in limiting destructive amendments and protecting rights, federalism and judicial review. Mention criticisms of judicial discretion. Conclude with the need for a balanced relationship between Parliament and the judiciary."
-        },
-        {
-          q: "Cooperative federalism is essential for effective disaster management in India. Examine with examples. (250 words)",
-          answerOutline: "Explain cooperative federalism and the constitutional division of responsibilities. Discuss the Disaster Management Act, NDMA, state authorities and inter-agency coordination. Use examples such as cyclone preparedness or flood response without inventing statistics. Note challenges of finance, capacity and data sharing. Suggest a way forward."
-        }
-      ]
-    },
-    {
-      id: "bpsc-2024-sample",
-      exam: "BPSC",
-      examLabel: "BPSC Combined Competitive Exam",
-      year: 2024,
-      subject: "Bihar GK",
-      paper: "Prelims",
-      type: "MCQ",
-      title: "Bihar awareness practice set",
-      note: "Original sample questions for practice. This is not an official BPSC paper.",
-      sourceUrl: "https://bpsc.bihar.gov.in/",
-      sourceName: "Bihar Public Service Commission",
-      pdfAvailable: false,
-      questions: [
-        {
-          q: "Who was the first woman Chief Minister of Bihar?",
-          options: ["Rabri Devi", "Sucheta Kriplani", "Sarojini Naidu", "Vijaya Raje Scindia"],
-          answer: 0,
-          explanation: "Rabri Devi became the first woman Chief Minister of Bihar in 1997. Sucheta Kriplani was the first woman Chief Minister of Uttar Pradesh."
-        },
-        {
-          q: "Which of the following states does not share a border with Bihar?",
-          options: ["Uttar Pradesh", "Jharkhand", "West Bengal", "Odisha"],
-          answer: 3,
-          explanation: "Bihar shares domestic borders with Uttar Pradesh, Jharkhand and West Bengal. Odisha does not border Bihar."
-        },
-        {
-          q: "Which river is a major northern tributary of the Ganga in Bihar?",
-          options: ["Son", "Punpun", "Falgu", "Gandak"],
-          answer: 3,
-          explanation: "The Gandak is a major northern tributary of the Ganga. The Son, Punpun and Falgu are southern tributaries or associated with the southern side of the Ganga."
-        },
-        {
-          q: "Bihar Diwas commemorates the separation of Bihar from:",
-          options: ["Bengal", "Odisha", "Jharkhand", "Uttar Pradesh"],
-          answer: 0,
-          explanation: "Bihar was separated from Bengal in 1912. Bihar Diwas is observed on 22 March."
-        }
-      ]
-    },
     {
       id: "bihar-police-2023-sample",
       exam: "Bihar Police",

@@ -1,6 +1,6 @@
 # Vidhyajan Classes
 
-A premium, multi-page study platform for **UPSC** and **Bihar government examination** aspirants, built with **HTML5, CSS3 and vanilla JavaScript** only. There is no framework, build step, bundler, database or backend.
+A premium, multi-page study platform for **Bihar government and other competitive examination** aspirants, built with **HTML5, CSS3 and vanilla JavaScript** only. There is no framework, build step, bundler, database or backend.
 
 The site is an educational demonstration. It provides original study notes, sample practice tests, curated current-affairs explainers and official-source links. It deliberately does **not** invent notifications, vacancies, cut-offs, results, testimonials or awards. The one set of downloadable files is the NCERT Class 1 to Class 5 digital libraries, which serve the real textbook PDFs kept in the project's own `NCERT_Books` repository.
 
@@ -38,11 +38,6 @@ No install, compilation, API key or environment variable is required.
 | Page | Purpose |
 | --- | --- |
 | `index.html` | Homepage: hero search, exam filters, subject library, notification watch, current affairs, quiz spotlight and PYQ preview |
-| `upsc/index.html` | UPSC preparation hub |
-| `upsc/syllabus.html` | UPSC stages, papers and indicative pattern |
-| `upsc/prelims.html` | Prelims study loop, GS I and CSAT guidance |
-| `upsc/mains.html` | Mains answer writing, GS papers, essay and ethics |
-| `upsc/subjects.html` | Subject-wise UPSC study links |
 | `ncert/index.html` | NCERT hub: class cards for Classes 1 to 8 and 10 to 12 |
 | `ncert/class.html?class=<id>` | Class page: Classes 1 to 5 are digital libraries of subject cards; other classes list subject and book names |
 | `ncert/chapters.html?class=<id>&subject=<id>` | Subject chapters and files with independent read-online and download actions |
@@ -52,13 +47,13 @@ No install, compilation, API key or environment variable is required.
 | `bihar-exams/bihar-police.html` | Constable and sub-inspector guidance |
 | `bihar-exams/bihar-ssc.html` | BSSC Inter Level and Graduate Level guidance |
 | `bihar-exams/teaching-exams.html` | TRE, STET and CTET guidance |
-| `exams/index.html` | Filterable catalogue of 15 examination pathways |
+| `exams/index.html` | Filterable catalogue of 14 examination pathways |
 | `exams/detail.html?exam=<id>` | Generic exam detail page for SSC, railway, banking and other-state entries |
 | `study-materials/index.html` | Searchable subject library |
 | `study-materials/subject.html?subject=<id>&chapter=<id>` | Full notes reader |
 | `quizzes/index.html` | Filterable practice-test catalogue |
 | `quizzes/quiz.html?quiz=<id>` | Quiz runner with practice/exam modes, timer, palette and results |
-| `pyq/index.html?paper=<id>` | PYQ practice library with filters and answer reveal |
+| `pyq/index.html?paper=<id>` | Guided PYQ test builder: choose an exam, multi-select years and subjects, attempt the test, submit and review answers with explanations |
 | `current-affairs/index.html?article=<id>` | Current-affairs archive and article dialog |
 | `dashboard/index.html` | Local dashboard for progress, bookmarks, quiz history and daily targets |
 | `login.html` | Local demo login |
@@ -80,7 +75,7 @@ No install, compilation, API key or environment variable is required.
 - Site-wide day/night mode from the animated sun/moon switch in the header. The choice is saved locally; until one is made the site follows the device's `prefers-color-scheme`, and printing always uses the light palette.
 - Bookmarks, completion tracking and a “continue where you left off” record.
 - Print-friendly notes layout using the browser print dialog.
-- Genuine Hindi translations for selected chapters. The Hindi option is **disabled** where a complete translation does not exist; no machine placeholder text is used.
+- Site-wide English/Hindi language switch in the header, mirroring the day/night toggle. The choice is saved locally (`vcLang`) and converts every page, including notes, practice questions, explanations, current affairs and interface copy.
 
 ### NCERT digital library
 - Classes 1 to 5 open as digital textbook libraries: NCERT → Class → subject cards → chapter list → online reader.
@@ -92,16 +87,17 @@ No install, compilation, API key or environment variable is required.
 - The library is data-driven: `js/ncert-data.js` holds the repository configuration and class/subject/chapter metadata, so another class can be added without changing the UI code.
 
 ### Practice
-- 8 original sample quizzes across daily, UPSC, BPSC, Bihar Police, mathematics, reasoning, English and general knowledge.
+- 8 original sample quizzes across daily, general knowledge, general studies, BPSC, Bihar Police, mathematics, reasoning and English.
 - Practice mode shows the answer and explanation immediately; exam mode withholds feedback until submission.
 - Countdown timer, question palette, answered/unanswered state and submission confirmation.
 - Result screen with score, correct/wrong/skipped counts, time taken and a full review.
-- 7 sample PYQ practice sets with exam, year, subject and type filters, expandable questions and answer reveal.
+- Guided PYQ test builder: an exam chooser (BPSC, Bihar Police, Bihar SI, Railway, SSC and an upcoming UPSC bank), exam-specific multi-select year/subject/format filters, an attempt runner with a question palette, submission confirmation, and a scored review. Every review question shows its exam, year and subject, an explanation with an icon, the correct answer and the user's answer.
+- 4 original sample PYQ practice sets plus the exam-wise previous-year question bank under `data/pyq/bpsc/`, starting with the 64th BPSC (Pre) 2018 Ancient History question (original paper Q81). Questions follow the site-wide language mode (English or Hindi) during the test and in the review.
 - Official previous-paper and source links rather than fabricated files.
 
 ### Discovery and personalisation
 - Global search overlay with type filters across exams, notes, current affairs, PYQs, quizzes and pages.
-- Exam catalogue filters: UPSC, Bihar, Central, Railways, Banking, Teaching and other states.
+- Exam catalogue filters: Bihar, Central, Railways, Banking, Teaching and other states.
 - Current-affairs category filters, date sorting and deep-linkable article dialogs.
 - Local dashboards for guest users and demo accounts.
 - Daily target checklist, weekly study-day goal and subject progress bars.
@@ -140,10 +136,15 @@ No install, compilation, API key or environment variable is required.
 │   ├── ncert-library.css  # NCERT digital library: subject cards, chapter rows, PDF reader
 │   ├── responsive.css     # Breakpoint adjustments
 │   └── theme.css          # Day/night theme tokens and dark-mode overrides (screen media only)
+├── data/
+│   └── pyq/
+│       ├── index.js       # PYQ bank registry: combines sample sets with exam-wise banks
+│       └── bpsc/
+│           └── index.js   # BPSC previous-year paper & question bank (Hindi + English)
 ├── js/
 │   ├── data.js            # Exam catalogue, notification watch, current affairs
-│   ├── notes-data.js      # All subjects, chapters and selected Hindi translations
-│   ├── assessment-data.js # Sample quizzes and PYQ practice sets
+│   ├── notes-data.js      # All subjects and chapters (English source; Hindi lives in js/i18n)
+│   ├── assessment-data.js # Sample quizzes and original PYQ practice sets
 │   ├── exam-data.js       # Generic exam detail content
 │   ├── ncert-data.js      # NCERT class/subject/book map and the digital library manifest
 │   ├── ncert-urls.js      # NCERT library URL builder (jsDelivr / raw fallback) and resolver
@@ -157,7 +158,7 @@ No install, compilation, API key or environment variable is required.
 │   ├── notes.js           # Notes reader
 │   ├── quizzes.js         # Practice-test catalogue
 │   ├── quiz.js            # Quiz runner and local result history
-│   ├── pyq.js             # PYQ filters and answer reveal
+│   ├── pyq.js             # PYQ exam chooser, test builder, runner, palette and bilingual review
 │   ├── affairs.js         # Current-affairs filters and article dialog
 │   ├── dashboard.js       # Local progress dashboard
 │   ├── auth.js            # Demo login/register behaviour
@@ -165,7 +166,6 @@ No install, compilation, API key or environment variable is required.
 │   └── exam-detail.js     # Generic exam detail renderer
 ├── exams/
 ├── ncert/                 # NCERT hub, class, chapters and reader pages
-├── upsc/
 ├── bihar-exams/
 ├── study-materials/
 ├── current-affairs/
@@ -196,14 +196,22 @@ Edit `js/data.js`:
 ### Notes
 Edit `js/notes-data.js`. Each subject has an `id`, title, description, icon and chapters. A chapter may include a `hi` object with `title`, `summary`, `sections` and `points`.
 
-If you add a partial Hindi translation, do not leave the Hindi button enabled. The reader enables it only when `chapter.hi.sections` exists and is non-empty.
+Additional Hindi chapter translations live in `js/i18n/locales/hi/notes-content.js` under `window.VC_NOTES_HI`, keyed as `"<subjectId>:<chapterId>"`, and take precedence over `chapter.hi`. The notes reader follows the global English/Hindi switch; there is no per-reader language button.
 
 ### Quizzes and PYQs
-Edit `js/assessment-data.js`:
+Edit `js/assessment-data.js` for sample material:
 
 - Each quiz needs `id`, `title`, `subtitle`, `category`, `icon`, `duration` (seconds), `level`, `description` and `questions`.
-- Each question needs a unique `id`, `q`, four `options`, a zero-based `answer`, `explanation`, `subject`, `topic`, `exam` and `difficulty`.
+- Each sample question needs a unique `id`, `q`, four `options`, a zero-based `answer`, `explanation`, `subject`, `topic`, `exam` and `difficulty`.
 - Keep all sample material clearly labelled as original practice, never as an official paper.
+
+Previous-year questions live in separate exam folders under `data/pyq/<exam>/` and register through `data/pyq/index.js`:
+
+- A paper entry has `id`, `exam`, `examLabel`, `year`, `subject`, `paper`, `type`, `kind: "previous-year"`, `title`, `note`, `sourceUrl`, `sourceName`, `keywords` and `questions`.
+- A bilingual question stores `q`, `options` and `explanation` as `{ hi, en }` objects, plus a zero-based `answer` and an optional `originalNumber` from the source paper. The PYQ runner follows the site-wide English/Hindi switch in both the attempt and the review; there is no per-question flip button.
+- Add a new BPSC paper (or more questions to an existing paper) in `data/pyq/bpsc/index.js`: append an object to the `papers` array, or append a question to an existing paper's `questions` array. The file calls `registry.addPaper("bpsc", paper)` for each entry, so every page that already loads it picks up the addition automatically. A new exam gets its own `data/pyq/<exam>/index.js` file, which must also be included on the pages that need it.
+- Collections, filters, search and the PYQ test builder pick up the new entries through the registry. Questions are never shown on initial page load: the PYQ page starts with the exam chooser, then exam-specific filters, and only opens the runner when the user starts the test. An exam with no papers (currently UPSC) is listed as coming soon.
+- Keep previous-year entries labelled as individual questions with their exam and year; never present them as a complete official paper or official answer key.
 
 ### Generic exam pages
 Edit `js/exam-data.js`. Each entry supplies overview, status notice, official source, eligibility, selection stages, pattern rows, syllabus areas, study links and strategy.
@@ -267,15 +275,14 @@ This is a static front-end demonstration, not a coaching institute, government p
 
 - **No backend:** login, registration, contact and password recovery are local interface demonstrations.
 - **No live notifications:** examination dates, vacancies, fees, age limits, results and admit cards must be checked on the official authority's website.
-- **No official question papers:** quizzes and PYQ sets are original sample practice material.
+- **No fabricated official papers:** quizzes and sample PYQ sets are original practice material. Previous-year questions are labelled with their exam and year as individual questions, not complete official papers or answer keys.
 - **PDFs only where real files exist:** the study-notes reader offers browser printing only. The NCERT Class 1 to Class 5 libraries list and serve the 326 real PDFs from the project's `NCERT_Books` repository; other classes still list subject names for orientation and link to NCERT's own website. Outside those libraries nothing is presented as a downloadable PDF.
 - **No cloud sync:** bookmarks, scores and progress are tied to one browser profile.
 - **No selection guarantee:** studying on this platform does not guarantee a score, rank or appointment.
-- **Partial Hindi coverage:** only chapters with a complete prepared translation show an enabled Hindi option.
+- **Bilingual dictionaries:** English is the source language; Hindi strings live by domain in `js/i18n/locales/hi/`, with chapter translations in `notes-content.js` and dynamic patterns in `rules.js`. When adding new UI copy, add its Hindi entry to the matching domain file.
 
 ### Official verification links used
 
-- UPSC — <https://upsc.gov.in/>
 - BPSC — <https://bpsc.bihar.gov.in/>
 - CSBC (Bihar Police constable) — <https://csbc.bihar.gov.in/>
 - BPSSC (Bihar Police sub-inspector) — <https://bpssc.bihar.gov.in/>
@@ -298,7 +305,7 @@ External sites control their own content, availability and privacy practices.
 - All internal HTML links and hash anchors were checked against the project files.
 - All subject, chapter, quiz and PYQ query parameters were checked against their data files.
 - Icon names used in HTML and JavaScript were checked against the icon registry.
-- Headless-browser smoke tests covered search, quiz start/answer/submit, result storage, dashboard history, notes bookmarks/completion, Hindi switching and persistence, current-affairs article dialogs, PYQ filtering/answer reveal, contact-message preparation, demo registration/logout and exam-detail fallback states.
+- Headless-browser smoke tests covered search, quiz start/answer/submit, result storage, dashboard history, notes bookmarks/completion, global English/Hindi switching and persistence, current-affairs article dialogs, the guided PYQ exam chooser → exam-specific year/subject filters → test runner → submit → scored review with explanations and global-language questions, contact-message preparation, demo registration/logout and exam-detail fallback states.
 - Layouts were reviewed at mobile, tablet and desktop widths.
 - The NCERT Class 1 to Class 5 libraries were checked end to end: every subject route per class, every chapter row, file filtering, reader loading from jsDelivr and from the raw GitHub fallback for files above 20 MB (`1st Class/MATH/CHAPTER-3.pdf`, `2ND CLASS/MATH/CHAPTER-06.pdf`, `2ND CLASS/MATH/CHAPTER-09.pdf`, `3RD CLASS/YOGA/CHAPTER-1.pdf`, `4TH CLASS/ART/CHAPTER-16.pdf`), the `PRELISM.pdf` and `WARM-UP.pdf` entries, zoom, page navigation, fit to width, full screen, download and the not-found state. Class pages for other classes were re-checked and remain unchanged.
 

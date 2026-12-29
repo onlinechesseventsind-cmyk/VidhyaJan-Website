@@ -460,6 +460,14 @@
     color: #a9cdbb;
   }
 
+  html[data-theme="dark"] .pyq-flip__toggle {
+    background: var(--surface-2);
+  }
+
+  html[data-theme="dark"] .pyq-flip__toggle:hover {
+    background: var(--surface);
+  }
+
   /* ---------- Quiz runner ---------- */
 
   html[data-theme="dark"] .quiz-timer.is-warning {
@@ -704,5 +712,37 @@
   html[data-theme="dark"] .reader-panel__card {
     border-color: var(--border);
     background: var(--surface);
+  }
+
+  /* ---------- PYQ test builder ---------- */
+
+  html[data-theme="dark"] .pyq-steps li.is-active .pyq-steps__num,
+  html[data-theme="dark"] .pyq-chip.is-active .pyq-chip__tick,
+  html[data-theme="dark"] .pyq-option.is-selected .pyq-option__letter {
+    border-color: #2f6bc4;
+    background: #2f6bc4;
+    color: #fff;
+  }
+
+  html[data-theme="dark"] .pyq-option.is-correct .pyq-option__letter {
+    border-color: #1a7a52;
+    background: #1a7a52;
+    color: #fff;
+  }
+
+  html[data-theme="dark"] .pyq-option.is-wrong .pyq-option__letter {
+    border-color: #b9453a;
+    background: #b9453a;
+    color: #fff;
+  }
+
+  html[data-theme="dark"] .pyq-option.is-correct .pyq-option__tag {
+    color: #7fe0b3;
+    border-color: #26523f;
+  }
+
+  html[data-theme="dark"] .pyq-option.is-wrong .pyq-option__tag {
+    color: #f0b3aa;
+    border-color: #5b2c28;
   }
 }

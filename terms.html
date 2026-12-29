@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f7f9fc">
   <script>(function(){try{var t=localStorage.getItem("vcTheme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="dark"?"#081120":"#f7f9fc");}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+  <script>(function(){try{var l=localStorage.getItem("vcLang");l=l==="hi"||l==="en"?l:"en";document.documentElement.setAttribute("lang",l);document.documentElement.setAttribute("data-lang",l);}catch(e){document.documentElement.setAttribute("lang","en");document.documentElement.setAttribute("data-lang","en");}})();</script>
   <title>Terms and Conditions — Vidhyajan Classes</title>
   <meta name="description" content="Terms of use for the Vidhyajan Classes educational demonstration website, including content limitations and acceptable use.">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
@@ -20,8 +21,21 @@
   <script src="js/data.js" defer></script>
   <script src="js/ncert-data.js" defer></script>
   <script src="js/assessment-data.js" defer></script>
+  <script src="data/pyq/index.js" defer></script>
+  <script src="data/pyq/bpsc/index.js" defer></script>
   <script src="js/exam-data.js" defer></script>
-  <script src="js/components.js" defer></script>
+    <script src="js/i18n/index.js" defer></script>
+  <script src="js/i18n/locales/hi/common.js" defer></script>
+  <script src="js/i18n/locales/hi/home.js" defer></script>
+  <script src="js/i18n/locales/hi/exams.js" defer></script>
+  <script src="js/i18n/locales/hi/notes.js" defer></script>
+  <script src="js/i18n/locales/hi/ncert.js" defer></script>
+  <script src="js/i18n/locales/hi/practice.js" defer></script>
+  <script src="js/i18n/locales/hi/affairs.js" defer></script>
+  <script src="js/i18n/locales/hi/account.js" defer></script>
+  <script src="js/i18n/locales/hi/rules.js" defer></script>
+  <script src="js/i18n/locales/hi/notes-content.js" defer></script>
+<script src="js/components.js" defer></script>
   <script src="js/search.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
@@ -68,7 +82,7 @@
 
           <h2>No official affiliation</h2>
           <p>
-            The platform is not affiliated with, endorsed by or acting on behalf of UPSC, BPSC, CSBC, BSSC, SSC,
+            The platform is not affiliated with, endorsed by or acting on behalf of BPSC, CSBC, BSSC, SSC,
             Indian Railways, CTET, any state government or any other examining authority. Names of examinations
             and institutions are used for identification and educational reference only.
           </p>
@@ -83,9 +97,11 @@
 
           <h2>Sample tests and practice material</h2>
           <p>
-            Practice questions are original sample items written for this platform. They are not official
-            question papers, leaked papers or predictions of an actual examination. A score on this site does
-            not indicate readiness, rank or selection probability.
+            Practice questions are original sample items written for this platform unless they are
+            explicitly labelled as previous-year questions with an exam and year. Previous-year questions
+            are individual questions reproduced for practice and do not represent a complete official
+            question paper. Nothing here is a leaked paper or a prediction of an actual examination. A
+            score on this site does not indicate readiness, rank or selection probability.
           </p>
 
           <h2>No professional advice</h2>

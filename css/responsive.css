@@ -936,6 +936,19 @@
     --tw-icon: 14px;
   }
 
+  .lang-toggle {
+    --lw-w: 58px;
+    --lw-h: 28px;
+  }
+
+  .lang-toggle__opt {
+    font-size: 0.57rem;
+  }
+
+  .lang-toggle__opt--hi {
+    font-size: 0.64rem;
+  }
+
   .subject-grid {
     grid-template-columns: 1fr;
   }
@@ -1075,5 +1088,103 @@
 
   .notes-hero__meta {
     font-size: 0.7rem;
+  }
+}
+
+/* =========================================================
+   PYQ test builder — responsive rules
+   ========================================================= */
+
+@media (max-width: 1024px) {
+  .pyq-exam-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .pyq-test__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .pyq-side {
+    position: static;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .pyq-pick {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .pyq-side {
+    grid-template-columns: 1fr;
+  }
+
+  .pyq-config__bar {
+    align-items: flex-start;
+  }
+
+  .pyq-steps li {
+    padding-right: 0.55rem;
+    font-size: 0.66rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .pyq-exam-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pyq-run-card__meta-right {
+    margin-left: 0;
+  }
+
+  .pyq-test__actions-left,
+  .pyq-test__actions-right,
+  .pyq-config__actions {
+    width: 100%;
+  }
+
+  .pyq-test__actions-left .btn,
+  .pyq-test__actions-right .btn,
+  .pyq-config__actions .btn {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .pyq-config__actions .btn {
+    flex-basis: 100%;
+  }
+
+  .pyq-option {
+    padding: 0.65rem 0.7rem;
+    font-size: 0.8rem;
+  }
+
+  .pyq-option__tag {
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 430px) {
+  .pyq-steps {
+    gap: 0.3rem;
+  }
+
+  .pyq-steps li {
+    padding: 0.3rem 0.5rem 0.3rem 0.3rem;
+    font-size: 0.62rem;
+  }
+
+  .pyq-steps__num {
+    width: 19px;
+    height: 19px;
+    font-size: 0.6rem;
+  }
+
+  .pyq-palette-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

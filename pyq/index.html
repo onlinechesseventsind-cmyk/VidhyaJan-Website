@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f7f9fc">
   <script>(function(){try{var t=localStorage.getItem("vcTheme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="dark"?"#081120":"#f7f9fc");}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+  <script>(function(){try{var l=localStorage.getItem("vcLang");l=l==="hi"||l==="en"?l:"en";document.documentElement.setAttribute("lang",l);document.documentElement.setAttribute("data-lang",l);}catch(e){document.documentElement.setAttribute("lang","en");document.documentElement.setAttribute("data-lang","en");}})();</script>
   <title>Previous Year Questions — Vidhyajan Classes</title>
-  <meta name="description" content="Filter original practice sets modelled on UPSC, BPSC, Bihar Police, SSC, Railway and other exams. Official previous-paper source links included.">
+  <meta name="description" content="Build an exam-wise PYQ practice test: choose an exam, pick any years and subjects, attempt the test, then review answers with explanations, year and subject labels in English or Hindi.">
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,8 +21,21 @@
   <script src="../js/data.js" defer></script>
   <script src="../js/ncert-data.js" defer></script>
   <script src="../js/assessment-data.js" defer></script>
+  <script src="../data/pyq/index.js" defer></script>
+  <script src="../data/pyq/bpsc/index.js" defer></script>
   <script src="../js/exam-data.js" defer></script>
-  <script src="../js/components.js" defer></script>
+    <script src="../js/i18n/index.js" defer></script>
+  <script src="../js/i18n/locales/hi/common.js" defer></script>
+  <script src="../js/i18n/locales/hi/home.js" defer></script>
+  <script src="../js/i18n/locales/hi/exams.js" defer></script>
+  <script src="../js/i18n/locales/hi/notes.js" defer></script>
+  <script src="../js/i18n/locales/hi/ncert.js" defer></script>
+  <script src="../js/i18n/locales/hi/practice.js" defer></script>
+  <script src="../js/i18n/locales/hi/affairs.js" defer></script>
+  <script src="../js/i18n/locales/hi/account.js" defer></script>
+  <script src="../js/i18n/locales/hi/rules.js" defer></script>
+  <script src="../js/i18n/locales/hi/notes-content.js" defer></script>
+<script src="../js/components.js" defer></script>
   <script src="../js/search.js" defer></script>
   <script src="../js/main.js" defer></script>
   <script src="../js/pyq.js" defer></script>
@@ -39,73 +53,34 @@
             <span data-icon="chevron-right"></span>
             <span aria-current="page">Previous year questions</span>
           </nav>
-          <p class="eyebrow">Practise the pattern, verify the paper</p>
+          <p class="eyebrow">Choose exam · Pick years &amp; subjects · Start test</p>
           <h1>Previous year question practice</h1>
           <p class="page-hero__lead">
-            Use the practice sets below to test concepts in an exam-like format. Each set is original
-            sample material written for this platform. To read an actual official paper, use the
-            commission's own previous-paper page linked with every set.
+            Choose your exam, pick any years and subjects you want, then start a practice test.
+            After you submit, every question shows its correct answer, a clear explanation with an
+            icon, its year and subject. Use the language switch in the header to read the whole test
+            in English or Hindi. Practice sets are original samples; previous-year questions are
+            individually labelled with their exam and year.
           </p>
         </div>
         <div class="page-hero__aside">
-          <div class="page-hero__aside-item"><span data-icon="file-text"></span> Exam and year filters</div>
-          <div class="page-hero__aside-item"><span data-icon="check-circle"></span> Answer explanations included</div>
+          <div class="page-hero__aside-item"><span data-icon="filter"></span> Exam-wise year &amp; subject filters</div>
+          <div class="page-hero__aside-item"><span data-icon="check-circle"></span> Answer explanations after submit</div>
+          <div class="page-hero__aside-item"><span data-icon="languages"></span> Full English and Hindi test mode</div>
           <div class="page-hero__aside-item"><span data-icon="external-link"></span> Official source links</div>
-          <div class="page-hero__aside-item"><span data-icon="info"></span> No fake official PDFs</div>
         </div>
       </div>
     </section>
 
-    <section class="section section--tight">
+    <section class="section section--tight" aria-label="Build a previous year question test">
       <div class="container">
         <div class="notice" style="margin-bottom:1.3rem;">
           <span data-icon="alert-circle"></span>
-          <span><strong>Important:</strong> the question sets here are practice material, not official question papers. They are clearly labelled as samples. Use the official link for the authentic previous paper.</span>
+          <span><strong>Important:</strong> practice sets are original sample material, and previous-year questions are labelled with their exam and year. Neither is a complete official question paper. Use the official link for the authentic paper.</span>
         </div>
 
-        <form class="pyq-filters" id="pyqFilters" aria-label="Filter previous year question sets">
-          <div class="field">
-            <label class="field-label" for="pyqExam">Exam</label>
-            <select id="pyqExam">
-              <option value="all">All exams</option>
-            </select>
-          </div>
-          <div class="field">
-            <label class="field-label" for="pyqYear">Year</label>
-            <select id="pyqYear">
-              <option value="all">All years</option>
-            </select>
-          </div>
-          <div class="field">
-            <label class="field-label" for="pyqSubject">Subject</label>
-            <select id="pyqSubject">
-              <option value="all">All subjects</option>
-            </select>
-          </div>
-          <div class="field">
-            <label class="field-label" for="pyqType">Format</label>
-            <select id="pyqType">
-              <option value="all">All formats</option>
-              <option value="MCQ">MCQ practice</option>
-              <option value="Descriptive">Descriptive practice</option>
-            </select>
-          </div>
-          <div class="pyq-filter-actions">
-            <button class="btn btn--outline btn--sm" type="reset" id="pyqReset">Reset</button>
-          </div>
-        </form>
-
-        <div class="pyq-results-head">
-          <p><strong id="pyqCount">0</strong> practice set(s) shown</p>
-          <p>Newest first · Original sample questions</p>
-        </div>
-
-        <div class="pyq-list" id="pyqList"></div>
-
-        <div class="empty-state pyq-empty" id="pyqEmpty" hidden>
-          <span data-icon="file-text"></span>
-          <h3>No practice set matches those filters</h3>
-          <p>Reset the filters or choose a broader subject. You can also search the site for a chapter to revise first.</p>
+        <div class="pyq-app" id="pyqApp">
+          <div class="loading-state"><span class="spinner" aria-hidden="true"></span> Loading the PYQ test builder.</div>
         </div>
       </div>
     </section>
@@ -120,12 +95,6 @@
           </div>
         </div>
         <div class="hub-grid">
-          <a class="hub-card" href="https://upsc.gov.in/examinations/previous-question-papers" target="_blank" rel="noopener">
-            <div class="hub-card__top"><span class="icon-tile"><span data-icon="landmark"></span></span><span class="badge badge--neutral">UPSC</span></div>
-            <h3>UPSC previous question papers</h3>
-            <p>Official preliminary and main examination papers published by the Union Public Service Commission.</p>
-            <div class="hub-card__foot"><span>Official portal</span><span data-icon="external-link"></span></div>
-          </a>
           <a class="hub-card" href="https://bpsc.bihar.gov.in/" target="_blank" rel="noopener">
             <div class="hub-card__top"><span class="icon-tile"><span data-icon="scale"></span></span><span class="badge badge--neutral">BPSC</span></div>
             <h3>Bihar Public Service Commission</h3>

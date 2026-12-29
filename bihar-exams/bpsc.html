@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f7f9fc">
   <script>(function(){try{var t=localStorage.getItem("vcTheme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="dark"?"#081120":"#f7f9fc");}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+  <script>(function(){try{var l=localStorage.getItem("vcLang");l=l==="hi"||l==="en"?l:"en";document.documentElement.setAttribute("lang",l);document.documentElement.setAttribute("data-lang",l);}catch(e){document.documentElement.setAttribute("lang","en");document.documentElement.setAttribute("data-lang","en");}})();</script>
   <title>BPSC Preparation Guide — Vidhyajan Classes</title>
   <meta name="description" content="An indicative BPSC Combined Competitive Examination guide: selection stages, syllabus areas, preparation strategy, practice tests and official source links.">
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
@@ -20,8 +21,21 @@
   <script src="../js/data.js" defer></script>
   <script src="../js/ncert-data.js" defer></script>
   <script src="../js/assessment-data.js" defer></script>
+  <script src="../data/pyq/index.js" defer></script>
+  <script src="../data/pyq/bpsc/index.js" defer></script>
   <script src="../js/exam-data.js" defer></script>
-  <script src="../js/components.js" defer></script>
+    <script src="../js/i18n/index.js" defer></script>
+  <script src="../js/i18n/locales/hi/common.js" defer></script>
+  <script src="../js/i18n/locales/hi/home.js" defer></script>
+  <script src="../js/i18n/locales/hi/exams.js" defer></script>
+  <script src="../js/i18n/locales/hi/notes.js" defer></script>
+  <script src="../js/i18n/locales/hi/ncert.js" defer></script>
+  <script src="../js/i18n/locales/hi/practice.js" defer></script>
+  <script src="../js/i18n/locales/hi/affairs.js" defer></script>
+  <script src="../js/i18n/locales/hi/account.js" defer></script>
+  <script src="../js/i18n/locales/hi/rules.js" defer></script>
+  <script src="../js/i18n/locales/hi/notes-content.js" defer></script>
+<script src="../js/components.js" defer></script>
   <script src="../js/search.js" defer></script>
   <script src="../js/main.js" defer></script>
 </head>
@@ -43,7 +57,7 @@
           <p class="eyebrow">Bihar Public Service Commission</p>
           <h1>BPSC Combined Competitive Examination</h1>
           <p class="page-hero__lead">
-            An indicative guide to Bihar's civil services examination: the preliminary screening, the main
+            An indicative guide to Bihar's state public service examination: the preliminary screening, the main
             written examination and the interview. Always confirm the current scheme, eligibility and dates on
             the official BPSC notification.
           </p>
@@ -77,16 +91,16 @@
         <div class="about-intro">
           <div>
             <p class="eyebrow">What this examination is</p>
-            <h2>A state civil services examination with a broad general-studies core</h2>
+            <h2>A state public service examination with a broad general-studies core</h2>
             <p>
               The BPSC Combined Competitive Examination is conducted by the Bihar Public Service Commission for
               recruitment to various state government posts. The exact post list, vacancy count, reservation
               position and eligibility conditions are specified in each cycle's official advertisement.
             </p>
             <p>
-              Preparation overlaps substantially with UPSC general studies, but the BPSC paper structure and the
-              weight given to Bihar-specific topics differ. Read the current official syllabus rather than assuming
-              that a UPSC plan transfers unchanged.
+              The examination has a broad general-studies core, while the BPSC paper structure and the
+              weight given to Bihar-specific topics differ from other examinations. Read the current
+              official syllabus and prepare a plan specific to BPSC.
             </p>
             <ul class="standards-list">
               <li>Start with the official advertisement for your cycle.</li>
@@ -238,7 +252,7 @@
           </div>
           <div class="detail-card">
             <h2><span data-icon="file-text"></span> Previous-year practice</h2>
-            <p>Our PYQ library contains sample practice sets modelled on examination patterns. Use official papers where available for the real standard.</p>
+            <p>Our PYQ library includes original sample sets and a bilingual previous-year question from the 64th BPSC (Pre) 2018 exam. Use the complete official paper where available for the real standard.</p>
             <p><a class="btn btn--outline btn--sm" href="../pyq/index.html">Open PYQ practice <span data-icon="arrow-right"></span></a></p>
           </div>
         </div>

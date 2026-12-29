@@ -62,16 +62,17 @@
       return;
     }
 
+    const tr = (value) => (VC && typeof VC.t === "function" ? VC.t(value) : value);
     const composed = [
-      "Vidhyajan Classes — content correction / feedback",
+      tr("Vidhyajan Classes — content correction / feedback"),
       "",
-      `From: ${name} <${email}>`,
-      `Topic: ${topic}`,
+      `${tr("From:")} ${name} <${email}>`,
+      `${tr("Topic:")} ${tr(topic)}`,
       "",
       message,
       "",
-      "Prepared with the Vidhyajan Classes demo contact form.",
-      "Note: this message was not transmitted by the website."
+      tr("Prepared with the Vidhyajan Classes demo contact form."),
+      tr("Note: this message was not transmitted by the website.")
     ].join("\n");
 
     if (preview) preview.value = composed;

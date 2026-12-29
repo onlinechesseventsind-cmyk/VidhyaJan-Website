@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f7f9fc">
   <script>(function(){try{var t=localStorage.getItem("vcTheme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="dark"?"#081120":"#f7f9fc");}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+  <script>(function(){try{var l=localStorage.getItem("vcLang");l=l==="hi"||l==="en"?l:"en";document.documentElement.setAttribute("lang",l);document.documentElement.setAttribute("data-lang",l);}catch(e){document.documentElement.setAttribute("lang","en");document.documentElement.setAttribute("data-lang","en");}})();</script>
   <title>Exam Guide — Vidhyajan Classes</title>
   <meta name="description" content="Indicative examination guide covering eligibility, selection stages, pattern, syllabus and preparation strategy, with official verification links.">
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
@@ -20,8 +21,21 @@
   <script src="../js/data.js" defer></script>
   <script src="../js/ncert-data.js" defer></script>
   <script src="../js/assessment-data.js" defer></script>
+  <script src="../data/pyq/index.js" defer></script>
+  <script src="../data/pyq/bpsc/index.js" defer></script>
   <script src="../js/exam-data.js" defer></script>
-  <script src="../js/components.js" defer></script>
+    <script src="../js/i18n/index.js" defer></script>
+  <script src="../js/i18n/locales/hi/common.js" defer></script>
+  <script src="../js/i18n/locales/hi/home.js" defer></script>
+  <script src="../js/i18n/locales/hi/exams.js" defer></script>
+  <script src="../js/i18n/locales/hi/notes.js" defer></script>
+  <script src="../js/i18n/locales/hi/ncert.js" defer></script>
+  <script src="../js/i18n/locales/hi/practice.js" defer></script>
+  <script src="../js/i18n/locales/hi/affairs.js" defer></script>
+  <script src="../js/i18n/locales/hi/account.js" defer></script>
+  <script src="../js/i18n/locales/hi/rules.js" defer></script>
+  <script src="../js/i18n/locales/hi/notes-content.js" defer></script>
+<script src="../js/components.js" defer></script>
   <script src="../js/search.js" defer></script>
   <script src="../js/main.js" defer></script>
   <script src="../js/exam-detail.js" defer></script>

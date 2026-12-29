@@ -71,6 +71,7 @@
     list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
     quote: '<path d="M10 11H6a4 4 0 0 1 4-4v8a4 4 0 0 1-4 4M20 11h-4a4 4 0 0 1 4-4v8a4 4 0 0 1-4 4"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+lightbulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3Z"/>',
     "alert-circle": '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 17h.01"/>',
     "external-link": '<path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/>',
     home: '<path d="m3 11 9-8 9 8"/><path d="M5 10v11h14V10M9 21v-6h6v6"/>',
@@ -361,7 +362,7 @@
             ${navGroup("Test Series", "quizzes", [
               { title: "All test series", icon: "target", href: "quizzes/index.html", desc: "Daily, subject and exam tests" },
               { title: "Daily quiz", icon: "spark", href: "quizzes/quiz.html?quiz=daily", desc: "A quick mixed warm-up" },
-              { title: "UPSC prelims practice", icon: "landmark", href: "quizzes/quiz.html?quiz=upsc-prelims", desc: "Concept-based GS questions" },
+              { title: "General Studies practice", icon: "landmark", href: "quizzes/quiz.html?quiz=general-studies", desc: "Polity, geography, economy and environment" },
               { title: "BPSC practice", icon: "scale", href: "quizzes/quiz.html?quiz=bpsc", desc: "Bihar-focused questions" },
               { title: "Reasoning practice", icon: "brain", href: "quizzes/quiz.html?quiz=reasoning", desc: "Speed and accuracy drills" }
             ], { label: "Browse all test series", href: "quizzes/index.html" })}
@@ -370,6 +371,13 @@
           </ul>
         </nav>
         <div class="nav-actions">
+          <button class="lang-toggle" type="button" data-lang-toggle aria-pressed="false" aria-label="Switch to Hindi" title="Switch to Hindi" data-no-i18n>
+            <span class="lang-toggle__track" aria-hidden="true">
+              <span class="lang-toggle__thumb"></span>
+              <span class="lang-toggle__opt lang-toggle__opt--en" lang="en">EN</span>
+              <span class="lang-toggle__opt lang-toggle__opt--hi" lang="hi">हिं</span>
+            </span>
+          </button>
           <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to night mode" title="Switch to night mode">
             <span class="theme-toggle__track" aria-hidden="true">
               <span class="theme-toggle__thumb">
@@ -461,7 +469,7 @@
                   <div class="mobile-sub">
                     <a href="${url("quizzes/index.html")}">All test series</a>
                     <a href="${url("quizzes/quiz.html?quiz=daily")}">Daily quiz</a>
-                    <a href="${url("quizzes/quiz.html?quiz=upsc-prelims")}">UPSC prelims practice</a>
+                    <a href="${url("quizzes/quiz.html?quiz=general-studies")}">General Studies practice</a>
                     <a href="${url("quizzes/quiz.html?quiz=bpsc")}">BPSC practice</a>
                     <a href="${url("pyq/index.html")}">Previous year questions</a>
                   </div>
@@ -489,7 +497,7 @@
                 <span class="brand__sub">Classes</span>
               </span>
             </a>
-            <p>Structured, original study resources for UPSC and Bihar government examination aspirants. Learn with clear notes, deliberate practice and official-source verification.</p>
+            <p>Structured, original study resources for Bihar government and other competitive examination aspirants. Learn with clear notes, deliberate practice and official-source verification.</p>
             <a class="footer-official" href="https://www.india.gov.in/" target="_blank" rel="noopener">${icon("external-link")} National Portal of India</a>
             <div class="footer-social" aria-label="Social profiles not yet published">
               <span title="YouTube profile will be added after verification">YT</span>
@@ -575,7 +583,7 @@
           <div class="search-empty">
             ${icon("search")}
             <h3>What are you preparing for?</h3>
-            <p>Try “polity”, “BPSC”, “current affairs”, “percentage” or “UPSC”.</p>
+            <p>Try “polity”, “BPSC”, “current affairs”, “percentage” or “Bihar Police”.</p>
           </div>
         </div>
         <div class="search-foot">
@@ -712,6 +720,9 @@
   updateAuthUI();
   bindNavigation();
   bindTheme();
+  if (window.VC && window.VC.i18n && typeof window.VC.i18n.bindToggle === "function") {
+    window.VC.i18n.bindToggle();
+  }
   hydrateIcons();
 
   const yearEl = document.getElementById("footerYear");

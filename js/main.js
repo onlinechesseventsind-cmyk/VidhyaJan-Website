@@ -15,7 +15,6 @@
   const html = VC.escapeHtml;
 
   function groupBadgeClass(group) {
-    if (group === "UPSC") return "badge--saffron";
     if (group === "Bihar") return "badge--green";
     if (group === "Central") return "";
     return "badge--neutral";
@@ -144,7 +143,7 @@
 
     const quizChoices = document.getElementById("quizChoices");
     if (quizChoices && assessment.quizzes) {
-      const ids = ["daily", "upsc-prelims", "bpsc", "bihar-police"];
+      const ids = ["daily", "general-studies", "bpsc", "bihar-police"];
       quizChoices.innerHTML = ids
         .map((id) => assessment.quizzes.find((quiz) => quiz.id === id))
         .filter(Boolean)
@@ -160,13 +159,16 @@
     }
 
     const pyqPreview = document.getElementById("pyqPreview");
-    if (pyqPreview && assessment.pyqs) {
-      pyqPreview.innerHTML = assessment.pyqs.slice(0, 4).map((paper) => `
+    const pyqPapers = window.VC_PYQ_BANK && typeof window.VC_PYQ_BANK.all === "function"
+      ? window.VC_PYQ_BANK.all()
+      : assessment.pyqs;
+    if (pyqPreview && pyqPapers) {
+      pyqPreview.innerHTML = pyqPapers.slice(0, 4).map((paper) => `
         <a class="pyq-preview__row" href="${VC.url(`pyq/index.html?paper=${paper.id}`)}">
           <span class="pyq-preview__year">${paper.year}</span>
           <span>
             <strong>${html(paper.examLabel)}</strong>
-            <span>${html(paper.subject)} · ${html(paper.paper)} · Sample practice</span>
+            <span>${html(paper.subject)} · ${html(paper.paper)} · ${paper.kind === "previous-year" ? "Previous-year question · Hindi + English" : "Sample practice"}</span>
           </span>
           ${VC.icon("arrow-right")}
         </a>`).join("");
@@ -204,7 +206,7 @@
             : subject.chapters.slice(0, 3).map((chapter) => `<span>${html(chapter.title)}</span>`).join("")}
         </div>
         <div class="material-card__foot">
-          <span>${subject.hindi ? html(subject.hindi) : "Official-source aligned"}</span>
+          <span${subject.hindi ? ' lang="hi"' : ""}>${subject.hindi ? html(subject.hindi) : "Official-source aligned"}</span>
           <a href="${VC.url(subject.href || `study-materials/subject.html?subject=${subject.id}`)}">Open ${VC.icon("arrow-right")}</a>
         </div>
       </article>`;

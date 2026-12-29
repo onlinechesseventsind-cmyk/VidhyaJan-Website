@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f7f9fc">
   <script>(function(){try{var t=localStorage.getItem("vcTheme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="dark"?"#081120":"#f7f9fc");}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+  <script>(function(){try{var l=localStorage.getItem("vcLang");l=l==="hi"||l==="en"?l:"en";document.documentElement.setAttribute("lang",l);document.documentElement.setAttribute("data-lang",l);}catch(e){document.documentElement.setAttribute("lang","en");document.documentElement.setAttribute("data-lang","en");}})();</script>
   <title>Disclaimer — Vidhyajan Classes</title>
   <meta name="description" content="Important disclaimer about official verification, sample content and the limitations of the Vidhyajan Classes educational demonstration.">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
@@ -20,8 +21,21 @@
   <script src="js/data.js" defer></script>
   <script src="js/ncert-data.js" defer></script>
   <script src="js/assessment-data.js" defer></script>
+  <script src="data/pyq/index.js" defer></script>
+  <script src="data/pyq/bpsc/index.js" defer></script>
   <script src="js/exam-data.js" defer></script>
-  <script src="js/components.js" defer></script>
+    <script src="js/i18n/index.js" defer></script>
+  <script src="js/i18n/locales/hi/common.js" defer></script>
+  <script src="js/i18n/locales/hi/home.js" defer></script>
+  <script src="js/i18n/locales/hi/exams.js" defer></script>
+  <script src="js/i18n/locales/hi/notes.js" defer></script>
+  <script src="js/i18n/locales/hi/ncert.js" defer></script>
+  <script src="js/i18n/locales/hi/practice.js" defer></script>
+  <script src="js/i18n/locales/hi/affairs.js" defer></script>
+  <script src="js/i18n/locales/hi/account.js" defer></script>
+  <script src="js/i18n/locales/hi/rules.js" defer></script>
+  <script src="js/i18n/locales/hi/notes-content.js" defer></script>
+<script src="js/components.js" defer></script>
   <script src="js/search.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
@@ -74,11 +88,13 @@
             instructions. A notice can change without this site being updated. Always open the linked official portal.
           </p>
 
-          <h2>Sample questions and answer keys</h2>
+          <h2>Sample and previous-year questions</h2>
           <p>
-            Practice tests and PYQ practice sets are original sample material. They are clearly marked as samples.
-            They are not official papers, leaked papers or answer keys. Explanations are educational and may not
-            reflect the official marking scheme.
+            Practice-test questions are original sample material and are clearly marked as samples.
+            Previous-year questions in the PYQ library are labelled with their exam and year, and are
+            individual questions rather than complete official papers. Neither category is an official
+            answer key or a leaked paper. Explanations are educational and may not reflect the official
+            marking scheme.
           </p>
 
           <h2>Current affairs archive</h2>
@@ -88,11 +104,11 @@
             official source linked in each article for the latest position.
           </p>
 
-          <h2>Hindi translations</h2>
+          <h2>Hindi mode</h2>
           <p>
-            Hindi content is provided only for chapters with a genuine prepared translation. If the Hindi option is
-            disabled, no translation is available for that chapter. We do not present automatic placeholder
-            translation as a finished study resource.
+            The EN/HI switch in the header converts the whole website — navigation, notes, practice questions,
+            explanations and current-affairs explainers — between English and Hindi. Hindi wording is prepared for
+            this project, and the choice is remembered on your device.
           </p>
 
           <h2>Downloads</h2>
@@ -111,7 +127,7 @@
 
           <h2>External links</h2>
           <p>
-            Links to UPSC, BPSC, CSBC, BSSC, SSC, Indian Railways, CTET, RBI, NCERT, PIB and other institutions are
+            Links to BPSC, CSBC, BSSC, SSC, Indian Railways, CTET, RBI, NCERT, PIB and other institutions are
             provided for verification and further reading. This project does not control those sites and is not
             responsible for their content or availability.
           </p>

@@ -9,17 +9,6 @@
 
   const exams = [
     {
-      id: "upsc-cse",
-      title: "UPSC Civil Services Examination",
-      shortTitle: "UPSC CSE",
-      group: "UPSC",
-      icon: "landmark",
-      description: "Civil Services preparation hub covering the syllabus, prelims, mains, optional subjects, notes, PYQs and current affairs.",
-      href: "upsc/index.html",
-      mode: "All India",
-      eligibility: "Graduate"
-    },
-    {
       id: "bpsc",
       title: "BPSC Combined Competitive Examination",
       shortTitle: "BPSC",
@@ -178,16 +167,6 @@
   const updates = [
     {
       type: "Notification watch",
-      title: "UPSC Civil Services Examination",
-      description: "Use the UPSC notification and annual calendar for the current cycle. Eligibility, vacancies and dates are published by UPSC.",
-      date: "Reviewed 12 Dec 2026",
-      source: "UPSC",
-      sourceUrl: "https://upsc.gov.in/",
-      href: "upsc/index.html",
-      status: "Verify on official portal"
-    },
-    {
-      type: "Notification watch",
       title: "BPSC Combined Competitive Examination",
       description: "Check the Bihar Public Service Commission for the latest examination cycle, corrigenda and admit-card notices.",
       date: "Reviewed 12 Dec 2026",
@@ -312,7 +291,7 @@
       sortDate: "2025-11-15",
       title: "Bihar's flood calendar: why preparedness matters",
       summary: "Bihar's northern plains are exposed to riverine flooding, drainage congestion and embankment-related risks during the monsoon.",
-      why: "Flood management connects geography, disaster management, agriculture and public administration—core themes for BPSC and UPSC.",
+      why: "Flood management connects geography, disaster management, agriculture and public administration—core themes for BPSC and other state examinations.",
       syllabus: "Bihar Geography, Disaster Management, GS III.",
       source: { name: "Bihar State Disaster Management Authority", url: "https://bsdma.bihar.gov.in/" },
       lastVerified: "15 Nov 2025",

@@ -43,6 +43,21 @@
   --transition: 180ms ease;
 }
 
+/* Hindi mode uses the Devanagari-first stack everywhere and gives matras
+   enough vertical room inside large display headings. */
+html[data-lang="hi"] {
+  --font-sans: "Noto Sans Devanagari", "Inter", "Segoe UI", Arial, sans-serif;
+  --font-display: "Noto Sans Devanagari", "Poppins", "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+html[data-lang="hi"] body {
+  line-height: 1.72;
+}
+
+html[data-lang="hi"] body :is(h1, h2, h3, h4) {
+  line-height: 1.36;
+}
+
 *,
 *::before,
 *::after {

@@ -8,6 +8,7 @@
   const data = window.VC_DATA || {};
   const notes = window.VC_NOTES || [];
   const assessment = window.VC_ASSESSMENT || { quizzes: [], pyqs: [] };
+  const pyqBank = window.VC_PYQ_BANK;
   const overlay = document.getElementById("searchOverlay");
   const input = document.getElementById("globalSearchInput");
   const resultsEl = document.getElementById("searchResults");
@@ -36,6 +37,20 @@
 
   let activeType = "all";
   let index = [];
+
+  function currentLang() {
+    return window.VC && window.VC.lang ? window.VC.lang() : "en";
+  }
+
+  function translate(value, lang) {
+    const target = lang || currentLang();
+    if (target === "en") return value;
+    return window.VC && window.VC.translateText ? window.VC.translateText(value, target) : value;
+  }
+
+  function t(value, vars) {
+    return window.VC && window.VC.t ? window.VC.t(value, vars) : value;
+  }
 
   function buildIndex() {
     const items = [];
@@ -128,13 +143,17 @@
       });
     });
 
-    (assessment.pyqs || []).forEach((paper) => {
+    const pyqs = pyqBank && typeof pyqBank.all === "function" ? pyqBank.all() : (assessment.pyqs || []);
+    pyqs.forEach((paper) => {
+      const isPreviousYear = paper.kind === "previous-year";
       items.push({
         type: "pyq",
         title: paper.title,
-        description: `${paper.examLabel} ${paper.year} · ${paper.subject} · ${paper.type === "MCQ" ? "Sample questions" : "Descriptive practice"}`,
+        description: isPreviousYear
+          ? `Practice test: ${paper.examLabel} · ${paper.subject} · Previous-year question · Hindi + English`
+          : `Practice test: ${paper.examLabel} ${paper.year} · ${paper.subject} · ${paper.type === "MCQ" ? "Sample questions" : "Descriptive practice"}`,
         href: `pyq/index.html?paper=${paper.id}`,
-        tags: `${paper.exam} ${paper.year} ${paper.subject} ${paper.paper} previous year questions`
+        tags: `${paper.exam} ${paper.year} ${paper.subject} ${paper.paper} ${paper.keywords || ""} previous year questions`
       });
     });
 
@@ -142,13 +161,11 @@
       ["Student dashboard", "Track bookmarks, quiz scores and local study progress.", "dashboard/index.html", "dashboard progress bookmarks"],
       ["About Vidhyajan Classes", "Our mission, educational approach and content standards.", "about.html", "about mission vision standards"],
       ["Contact and corrections", "Send a content correction or platform message.", "contact.html", "contact corrections help"],
-      ["UPSC preparation hub", "Syllabus, prelims, mains, subjects and resources.", "upsc/index.html", "upsc civil services ias"],
-      ["UPSC syllabus and pattern", "Prelims, mains, optional and interview structure.", "upsc/syllabus.html", "upsc syllabus exam pattern"],
       ["Bihar government exam portal", "BPSC, Bihar Police, BSSC, teaching and other exams.", "bihar-exams/index.html", "bihar bpsc police bssc teaching"],
       ["Study materials library", "All subjects and chapter-wise notes.", "study-materials/index.html", "notes subjects study materials"],
       ["NCERT books by class", "Class 1 to 8 and Class 10 to 12 subject and book map, with Class 1 to Class 5 digital PDF libraries.", "ncert/index.html", "ncert class 1 2 3 4 5 6 7 8 10 11 12 books school pdf read online download"],
-      ["Current affairs library", "Curated explainers for UPSC and BPSC.", "current-affairs/index.html", "current affairs daily news"],
-      ["Previous year questions", "Sample practice sets and official source links.", "pyq/index.html", "pyq previous year papers"],
+      ["Current affairs library", "Curated explainers for BPSC, Bihar and other competitive exams.", "current-affairs/index.html", "current affairs daily news"],
+      ["Previous year questions", "Choose an exam, pick years and subjects, attempt a practice test and review answers with explanations.", "pyq/index.html", "pyq previous year papers bpsc 64th 2018 ancient history hindi english"],
       ["Practice tests", "Daily, subject and exam-wise quizzes.", "quizzes/index.html", "quiz mock test practice"],
       ["Privacy policy", "How local demo data is stored.", "privacy.html", "privacy data localstorage"],
       ["Terms and conditions", "Platform use and educational limitations.", "terms.html", "terms conditions"],
@@ -157,10 +174,17 @@
       items.push({ type: "page", title, description, href, tags });
     });
 
-    return items.map((item) => ({
-      ...item,
-      haystack: `${item.title} ${item.description} ${item.tags}`.toLowerCase()
-    }));
+    return items.map((item) => {
+      const titleHi = translate(item.title, "hi");
+      const descriptionHi = translate(item.description, "hi");
+      const tagsHi = translate(item.tags, "hi");
+      return {
+        ...item,
+        titleHi,
+        descriptionHi,
+        haystack: `${item.title} ${item.description} ${item.tags} ${titleHi} ${descriptionHi} ${tagsHi}`.toLowerCase()
+      };
+    });
   }
 
   function escapeRegex(value) {
@@ -203,13 +227,23 @@
     return score + (order[entry.type] || 0);
   }
 
+  function localizeEntry(entry) {
+    const isHindi = currentLang() === "hi";
+    return {
+      ...entry,
+      title: isHindi ? entry.titleHi : entry.title,
+      description: isHindi ? entry.descriptionHi : entry.description
+    };
+  }
+
   function renderEmpty(query) {
+    const heading = t('No results for "{query}"', { query });
     resultsEl.innerHTML = `
       <div class="search-empty">
         ${window.VC.icon("search")}
-        <h3>No results for “${window.VC.escapeHtml(query)}”</h3>
-        <p>Try a shorter phrase, check the spelling, or browse the study materials library.</p>
-        <p><a class="link-arrow" href="${window.VC.url("study-materials/index.html")}">Browse study materials ${window.VC.icon("arrow-right")}</a></p>
+        <h3>${window.VC.escapeHtml(heading)}</h3>
+        <p>${window.VC.escapeHtml(t("Try a shorter phrase, check the spelling, or browse the study materials library."))}</p>
+        <p><a class="link-arrow" href="${window.VC.url("study-materials/index.html")}">${window.VC.escapeHtml(t("Browse study materials"))} ${window.VC.icon("arrow-right")}</a></p>
       </div>`;
     clearBtn.hidden = false;
   }
@@ -220,22 +254,34 @@
       ["Indian Polity notes", "Constitution and rights", "study-materials/subject.html?subject=polity", "scale"],
       ["BPSC preparation", "Bihar PSC portal", "bihar-exams/bpsc.html", "scale"],
       ["Current affairs", "Curated exam explainers", "current-affairs/index.html", "newspaper"],
-      ["PYQ library", "Filter by exam and year", "pyq/index.html", "file-text"]
+      ["PYQ library", "Choose exam, years and subjects", "pyq/index.html", "file-text"]
     ];
     resultsEl.innerHTML = `
-      <div class="search-results__meta"><span><strong>Quick links</strong> to start with</span></div>
+      <div class="search-results__meta"><span>${window.VC.escapeHtml(t("Quick links"))} ${window.VC.escapeHtml(t("to start with"))}</span></div>
       ${shortcuts.map(([title, description, href, iconName]) => `
         <a class="search-result" href="${window.VC.url(href)}">
           <span class="search-result__icon">${window.VC.icon(iconName)}</span>
           <span class="search-result__body">
             <span class="search-result__top">
-              <span class="search-result__title">${window.VC.escapeHtml(title)}</span>
-              <span class="search-result__type">Shortcut</span>
+              <span class="search-result__title">${window.VC.escapeHtml(translate(title))}</span>
+              <span class="search-result__type">${window.VC.escapeHtml(t("Shortcut"))}</span>
             </span>
-            <span class="search-result__desc">${window.VC.escapeHtml(description)}</span>
+            <span class="search-result__desc">${window.VC.escapeHtml(translate(description))}</span>
           </span>
         </a>`).join("")}`;
     clearBtn.hidden = true;
+  }
+
+  function localizeFilters() {
+    filters.forEach((filter) => {
+      const key = filter.dataset.searchType;
+      if (key === "all") filter.textContent = t("All");
+      else if (key === "exam") filter.textContent = t("Exams");
+      else if (key === "note") filter.textContent = t("Notes");
+      else if (key === "affairs") filter.textContent = t("Current affairs");
+      else if (key === "pyq") filter.textContent = t("PYQs");
+      else if (key === "quiz") filter.textContent = t("Quizzes");
+    });
   }
 
   function render(query) {
@@ -251,7 +297,7 @@
       .filter((item) => item.score > 0)
       .sort((a, b) => b.score - a.score)
       .slice(0, 14)
-      .map((item) => item.entry);
+      .map((item) => localizeEntry(item.entry));
 
     clearBtn.hidden = false;
 
@@ -260,10 +306,15 @@
       return;
     }
 
+    const resultMeta = t("{count} result for “{query}”", { count: filtered.length, query: trimmed });
+    const resultMetaLabel = currentLang() === "hi" && filtered.length !== 1
+      ? t("{count} results for “{query}”", { count: filtered.length, query: trimmed })
+      : resultMeta;
+
     resultsEl.innerHTML = `
       <div class="search-results__meta">
-        <span><strong>${filtered.length}</strong> result${filtered.length === 1 ? "" : "s"} for “${window.VC.escapeHtml(trimmed)}”</span>
-        <span>${activeType === "all" ? "All content" : typeLabels[activeType]}</span>
+        <span>${window.VC.escapeHtml(resultMetaLabel)}</span>
+        <span>${window.VC.escapeHtml(activeType === "all" ? t("All content") : t(typeLabels[activeType]))}</span>
       </div>
       ${filtered.map((entry) => `
         <a class="search-result" href="${window.VC.url(entry.href)}"${entry.external ? ' target="_blank" rel="noopener"' : ""}>
@@ -271,7 +322,7 @@
           <span class="search-result__body">
             <span class="search-result__top">
               <span class="search-result__title">${highlight(entry.title, trimmed)}</span>
-              <span class="search-result__type">${typeLabels[entry.type] || "Content"}</span>
+              <span class="search-result__type">${window.VC.escapeHtml(t(typeLabels[entry.type] || "Content"))}</span>
             </span>
             <span class="search-result__desc">${highlight(entry.description, trimmed)}</span>
           </span>
@@ -300,6 +351,16 @@
   }
 
   index = buildIndex();
+  localizeFilters();
+  window.VC.searchIndex = index;
+
+  document.addEventListener("vc:languagechange", () => {
+    index = buildIndex();
+    localizeFilters();
+    window.VC.searchIndex = index;
+    if (!overlay.hidden) render(input.value);
+    else renderSuggestions();
+  });
 
   document.addEventListener("click", (event) => {
     const openTrigger = event.target.closest("[data-open-search]");
@@ -359,5 +420,4 @@
 
   window.VC.openSearch = openSearch;
   window.VC.closeSearch = closeSearch;
-  window.VC.searchIndex = index;
 })();

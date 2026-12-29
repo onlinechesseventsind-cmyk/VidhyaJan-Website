@@ -1,187 +1,948 @@
 /* =========================================================
-   Vidhyajan Classes — previous year question practice library
+   Vidhyajan Classes — PYQ test builder
+   Step 1: choose an exam
+   Step 2: pick any years / subjects / format for that exam
+   Step 3: attempt the test, submit, and review answers
    ========================================================= */
 
 (function () {
   "use strict";
 
-  const list = document.getElementById("pyqList");
-  if (!list) return;
+  const app = document.getElementById("pyqApp");
+  if (!app || !window.VC) return;
 
   const VC = window.VC;
   const html = VC.escapeHtml;
-  const assessment = window.VC_ASSESSMENT || { pyqs: [] };
-  const papers = Array.isArray(assessment.pyqs) ? assessment.pyqs.slice() : [];
+  const icon = VC.icon;
 
-  const examSelect = document.getElementById("pyqExam");
-  const yearSelect = document.getElementById("pyqYear");
-  const subjectSelect = document.getElementById("pyqSubject");
-  const typeSelect = document.getElementById("pyqType");
-  const resetButton = document.getElementById("pyqReset");
-  const countEl = document.getElementById("pyqCount");
-  const empty = document.getElementById("pyqEmpty");
+  const assessment = window.VC_ASSESSMENT || { pyqs: [] };
+  const bank = window.VC_PYQ_BANK;
+  const allPapers = bank && typeof bank.all === "function" ? bank.all() : assessment.pyqs;
+  const papers = Array.isArray(allPapers) ? allPapers.slice() : [];
+
+  const EXAM_CATALOG = [
+    {
+      id: "BPSC",
+      name: "BPSC",
+      full: "Bihar Public Service Commission",
+      icon: "landmark",
+      theme: "blue",
+      description: "State public service practice with previous-year questions and detailed bilingual solutions."
+    },
+    {
+      id: "Bihar Police",
+      name: "Bihar Police",
+      full: "Constable recruitment",
+      icon: "shield",
+      theme: "green",
+      description: "Bihar Police constable practice focused on Bihar-specific and general awareness."
+    },
+    {
+      id: "Bihar SI",
+      name: "Bihar SI",
+      full: "Bihar Police Sub Inspector",
+      icon: "award",
+      theme: "saffron",
+      description: "Sub Inspector recruitment practice covering reasoning and general studies."
+    },
+    {
+      id: "Railway",
+      name: "Railway",
+      full: "RRB NTPC & railway recruitment",
+      icon: "train",
+      theme: "blue",
+      description: "Railway recruitment practice with general awareness and core concepts."
+    },
+    {
+      id: "SSC",
+      name: "SSC",
+      full: "Staff Selection Commission",
+      icon: "building",
+      theme: "green",
+      description: "SSC CGL and other SSC practice with quantitative aptitude and general awareness."
+    },
+    {
+      id: "UPSC",
+      name: "UPSC",
+      full: "Union Public Service Commission",
+      icon: "landmark",
+      theme: "saffron",
+      description: "A dedicated UPSC practice bank is coming soon.",
+      comingSoon: true
+    }
+  ];
+
+  const questions = [];
+  papers.forEach((paper) => {
+    const bankQuestions = Array.isArray(paper.questions) ? paper.questions : [];
+    bankQuestions.forEach((question, questionIndex) => {
+      questions.push({
+        key: `${paper.id}::${questionIndex}`,
+        paper,
+        question,
+        paperQuestionNumber: questionIndex + 1
+      });
+    });
+  });
+
+  const knownExams = new Set(EXAM_CATALOG.map((exam) => exam.id));
+  papers.forEach((paper) => {
+    if (knownExams.has(paper.exam)) return;
+    knownExams.add(paper.exam);
+    EXAM_CATALOG.push({
+      id: paper.exam,
+      name: paper.exam,
+      full: paper.examLabel || "Exam practice",
+      icon: "file-text",
+      theme: "blue",
+      description: "Practice questions for this examination."
+    });
+  });
 
   const state = {
-    exam: "all",
-    year: "all",
-    subject: "all",
-    type: "all"
+    stage: "exams",
+    exam: null,
+    availableYears: [],
+    availableSubjects: [],
+    availableFormats: [],
+    years: new Set(),
+    subjects: new Set(),
+    format: "all",
+    questions: [],
+    current: 0,
+    answers: {},
+    startedAt: 0,
+    finishedAt: 0,
+    result: null
   };
 
   function unique(values) {
     return Array.from(new Set(values));
   }
 
-  function fillSelect(select, options, placeholder) {
-    if (!select) return;
-    select.innerHTML = `<option value="all">${placeholder}</option>` +
-      options.map((value) => `<option value="${html(value)}">${html(value)}</option>`).join("");
+  function examById(id) {
+    return EXAM_CATALOG.find((exam) => exam.id === id) || {
+      id: id || "Exam",
+      name: id || "Exam",
+      full: "Exam practice",
+      icon: "file-text",
+      theme: "blue",
+      description: "Practice questions for this examination."
+    };
   }
 
-  fillSelect(examSelect, unique(papers.map((paper) => paper.exam)).sort(), "All exams");
-  fillSelect(yearSelect, unique(papers.map((paper) => String(paper.year))).sort((a, b) => b.localeCompare(a)), "All years");
-  fillSelect(subjectSelect, unique(papers.map((paper) => paper.subject)).sort(), "All subjects");
-
-  function matches(paper) {
-    if (state.exam !== "all" && paper.exam !== state.exam) return false;
-    if (state.year !== "all" && String(paper.year) !== state.year) return false;
-    if (state.subject !== "all" && paper.subject !== state.subject) return false;
-    if (state.type !== "all" && paper.type !== state.type) return false;
-    return true;
+  function papersForExam(examId) {
+    return papers.filter((paper) => paper.exam === examId);
   }
 
-  function questionHtml(question, paper, index) {
-    if (paper.type === "MCQ") {
-      const options = question.options.map((option, optionIndex) =>
-        `<li><strong>${String.fromCharCode(65 + optionIndex)}.</strong> ${html(option)}</li>`
-      ).join("");
-      const answerText = question.options[question.answer];
-      return `
-        <div class="pyq-question">
-          <p class="pyq-question__q">Q${index + 1}. ${html(question.q)}</p>
-          <ul class="pyq-options">${options}</ul>
-          <div class="pyq-answer" data-answer hidden>
-            <strong>Answer: ${html(answerText)}</strong>
-            <p>${html(question.explanation)}</p>
-          </div>
-        </div>`;
+  function questionsInPapers(paperList) {
+    return paperList.reduce((total, paper) => total + (Array.isArray(paper.questions) ? paper.questions.length : 0), 0);
+  }
+
+  function countFor(field, value) {
+    return papersForExam(state.exam)
+      .filter((paper) => String(paper[field]) === String(value))
+      .reduce((total, paper) => total + (Array.isArray(paper.questions) ? paper.questions.length : 0), 0);
+  }
+
+  function selectedQuestions() {
+    return questions
+      .filter((item) => {
+        const paper = item.paper;
+        if (paper.exam !== state.exam) return false;
+        if (!state.years.has(String(paper.year))) return false;
+        if (!state.subjects.has(paper.subject)) return false;
+        if (state.format !== "all" && paper.type !== state.format) return false;
+        return true;
+      })
+      .sort((a, b) => {
+        const yearDiff = Number(b.paper.year) - Number(a.paper.year);
+        if (yearDiff) return yearDiff;
+        const titleDiff = String(a.paper.title).localeCompare(String(b.paper.title));
+        if (titleDiff) return titleDiff;
+        return a.paperQuestionNumber - b.paperQuestionNumber;
+      });
+  }
+
+  function selectedSummaryText() {
+    const years = state.years.size === state.availableYears.length
+      ? "All years"
+      : Array.from(state.years).sort((a, b) => b.localeCompare(a)).join(", ");
+    const subjects = state.subjects.size === state.availableSubjects.length
+      ? "All subjects"
+      : Array.from(state.subjects).join(", ");
+    const format = state.format === "all" ? "All formats" : state.format;
+    return `${years} · ${subjects} · ${format}`;
+  }
+
+  function initExamFilters(examId) {
+    const examPapers = papersForExam(examId);
+    state.exam = examId;
+    state.availableYears = unique(examPapers.map((paper) => String(paper.year)))
+      .sort((a, b) => Number(b) - Number(a) || b.localeCompare(a));
+    state.availableSubjects = unique(examPapers.map((paper) => paper.subject))
+      .sort((a, b) => a.localeCompare(b));
+    state.availableFormats = unique(examPapers.map((paper) => paper.type))
+      .filter(Boolean)
+      .sort();
+    state.years = new Set(state.availableYears);
+    state.subjects = new Set(state.availableSubjects);
+    state.format = "all";
+    state.result = null;
+    state.current = 0;
+    state.answers = {};
+  }
+
+  function isBilingual(question) {
+    if (!question) return false;
+    return !!(
+      (question.q && typeof question.q === "object") ||
+      (question.options && !Array.isArray(question.options) && typeof question.options === "object") ||
+      (question.explanation && typeof question.explanation === "object")
+    );
+  }
+
+  function localized(value, lang) {
+    if (value && typeof value === "object" && !Array.isArray(value)) {
+      if (value[lang] != null) return String(value[lang]);
+      if (value.hi != null) return String(value.hi);
+      return value.en != null ? String(value.en) : "";
     }
+    return value == null ? "" : String(value);
+  }
+
+  function optionsFor(question, lang) {
+    const options = question && question.options;
+    if (Array.isArray(options)) return options.map((option) => localized(option, lang));
+    if (options && typeof options === "object") {
+      const source = options[lang] || options.en || options.hi || [];
+      return Array.isArray(source) ? source.map((option) => localized(option, lang)) : [];
+    }
+    return [];
+  }
+
+  function activeLang() {
+    return VC.lang && VC.lang() === "hi" ? "hi" : "en";
+  }
+
+  function tr(value, vars) {
+    return VC.t ? VC.t(value, vars) : value;
+  }
+
+  function langFor() {
+    return activeLang();
+  }
+
+  function answeredCount() {
+    return state.questions.reduce((total, item) => total + (state.answers[item.key] !== undefined ? 1 : 0), 0);
+  }
+
+  function formatTime(seconds) {
+    const safe = Math.max(0, Math.round(seconds));
+    const mins = Math.floor(safe / 60);
+    const secs = safe % 60;
+    return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  }
+
+  function stepsHtml(activeStep) {
+    const steps = [
+      { number: 1, label: "Choose exam" },
+      { number: 2, label: "Pick years & subjects" },
+      { number: 3, label: "Attempt & review" }
+    ];
     return `
-      <div class="pyq-question">
-        <p class="pyq-question__q">Q${index + 1}. ${html(question.q)}</p>
-        <div class="pyq-answer" data-answer hidden>
-          <strong>Answer outline</strong>
-          <p>${html(question.answerOutline || "Write a structured answer with a clear introduction, body and conclusion.")}</p>
+      <ol class="pyq-steps" aria-label="Practice test steps">
+        ${steps.map((step) => {
+          const cls = step.number === activeStep ? "is-active" : step.number < activeStep ? "is-done" : "";
+          return `<li class="${cls}"${step.number === activeStep ? ' aria-current="step"' : ""}>
+            <span class="pyq-steps__num">${step.number < activeStep ? icon("check") : step.number}</span>
+            <span>${step.label}</span>
+          </li>`;
+        }).join("")}
+      </ol>`;
+  }
+
+  function examCardHtml(exam) {
+    const examPapers = papersForExam(exam.id);
+    const qCount = questionsInPapers(examPapers);
+    const years = unique(examPapers.map((paper) => String(paper.year))).sort((a, b) => Number(b) - Number(a));
+    const subjects = unique(examPapers.map((paper) => paper.subject)).sort((a, b) => a.localeCompare(b));
+    const isComing = exam.comingSoon || examPapers.length === 0;
+
+    return `
+      <button class="pyq-exam-card pyq-exam-card--${exam.theme}${isComing ? " pyq-exam-card--coming" : ""}" type="button" data-select-exam="${html(exam.id)}">
+        <span class="pyq-exam-card__top">
+          <span class="pyq-exam-card__icon">${icon(exam.icon)}</span>
+          ${isComing ? '<span class="badge badge--sample">Coming soon</span>' : `<span class="badge badge--neutral">${qCount} Q</span>`}
+        </span>
+        <span class="pyq-exam-card__title">${html(exam.name)}</span>
+        <span class="pyq-exam-card__sub">${html(exam.full)}</span>
+        <span class="pyq-exam-card__desc">${html(exam.description)}</span>
+        <span class="pyq-exam-card__meta">
+          ${isComing
+            ? `<span>${icon("spark")} Question bank coming soon</span>`
+            : `<span>${icon("calendar")} ${html(years.join(" · "))}</span><span>${icon("layers")} ${html(subjects.slice(0, 3).join(" · "))}${subjects.length > 3 ? " +" + (subjects.length - 3) : ""}</span>`}
+        </span>
+        <span class="pyq-exam-card__cta">
+          <span>${isComing ? "Preview exam path" : "Choose exam"}</span>
+          ${icon("arrow-right")}
+        </span>
+      </button>`;
+  }
+
+  function renderExams() {
+    app.innerHTML = `
+      <section class="pyq-stage" aria-labelledby="pyqExamsTitle">
+        ${stepsHtml(1)}
+        <div class="pyq-stage__head">
+          <div>
+            <p class="eyebrow">Step 1 · Choose exam</p>
+            <h2 id="pyqExamsTitle">Which exam are you preparing for?</h2>
+            <p>Pick an exam to see only its own years and subjects. Then choose as many years and subjects as you like, or keep everything selected.</p>
+          </div>
+          <div class="pyq-stage__stats" aria-label="Question bank summary">
+            <span class="pyq-stat-pill"><strong>${questions.length}</strong><span>questions</span></span>
+            <span class="pyq-stat-pill"><strong>${papers.length}</strong><span>practice sets</span></span>
+          </div>
+        </div>
+        <div class="pyq-exam-grid">
+          ${EXAM_CATALOG.map(examCardHtml).join("")}
+        </div>
+      </section>`;
+  }
+
+  function chipHtml(kind, value, label, count, active) {
+    return `
+      <button class="pyq-chip${active ? " is-active" : ""}" type="button" data-pick="${kind}" data-value="${html(value)}" aria-pressed="${active}">
+        <span class="pyq-chip__tick" aria-hidden="true">${icon("check")}</span>
+        <span>${html(label)}</span>
+        ${count !== null ? `<small>${html(count)} Q</small>` : ""}
+      </button>`;
+  }
+
+  function pickRowHtml(options) {
+    return `
+      <div class="pyq-pick">
+        <div class="pyq-pick__head">
+          <span class="pyq-pick__icon">${icon(options.icon)}</span>
+          <div>
+            <h3>${html(options.title)}</h3>
+            <p>${html(options.help)}</p>
+          </div>
+        </div>
+        <div class="pyq-chips" role="group" aria-label="${html(options.title)}">
+          ${options.chips.join("")}
         </div>
       </div>`;
   }
 
-  function paperHtml(paper) {
-    const body = paper.questions.map((question, index) => questionHtml(question, paper, index)).join("");
-    return `
-      <article class="pyq-paper" id="paper-${html(paper.id)}" data-paper-id="${html(paper.id)}">
-        <div class="pyq-paper__summary">
-          <span class="pyq-paper__year">${html(paper.year)}</span>
-          <div class="pyq-paper__info">
-            <h3>${html(paper.title)}</h3>
-            <p>${html(paper.examLabel)} · ${html(paper.paper)} · ${html(paper.subject)}</p>
-            <div class="pyq-paper__meta">
-              <span class="badge badge--sample">Sample questions</span>
-              <span class="badge badge--neutral">${html(paper.type)}</span>
-              <span class="badge badge--neutral">${paper.questions.length} question${paper.questions.length === 1 ? "" : "s"}</span>
+  function renderConfig() {
+    const exam = examById(state.exam);
+    const examPapers = papersForExam(state.exam);
+    const examQuestions = questionsInPapers(examPapers);
+
+    if (!examPapers.length) {
+      app.innerHTML = `
+        <section class="pyq-stage" aria-labelledby="pyqComingTitle">
+          <div class="pyq-config__bar">
+            <button class="btn btn--ghost btn--sm" type="button" data-back-exams>${icon("chevron-left")} All exams</button>
+            ${stepsHtml(2)}
+          </div>
+          <div class="pyq-config-card">
+            <div class="pyq-coming">
+              <span class="pyq-exam-card__icon pyq-exam-card--${exam.theme}">${icon(exam.icon)}</span>
+              <span class="badge badge--sample">Coming soon</span>
+              <h2 id="pyqComingTitle">${html(exam.name)} question bank is coming soon</h2>
+              <p>${html(exam.name)} practice questions are not published yet. Choose another exam to build a test right now, or come back when new questions are added.</p>
+              <button class="btn btn--blue" type="button" data-back-exams>${icon("arrow-right")} Browse available exams</button>
             </div>
           </div>
-          <div class="pyq-paper__actions">
-            <button class="btn btn--blue btn--sm" type="button" data-toggle-paper aria-expanded="false">View questions</button>
-            <a class="btn btn--outline btn--sm" href="${html(paper.sourceUrl)}" target="_blank" rel="noopener">Official source ${VC.icon("external-link")}</a>
+        </section>`;
+      return;
+    }
+
+    const allYearsActive = state.availableYears.length > 0 && state.years.size === state.availableYears.length;
+    const yearChips = [
+      chipHtml("years", "all", "All years", examQuestions, allYearsActive),
+      ...state.availableYears.map((year) =>
+        chipHtml("years", year, year, countFor("year", year), state.years.has(year))
+      )
+    ];
+
+    const allSubjectsActive = state.availableSubjects.length > 0 && state.subjects.size === state.availableSubjects.length;
+    const subjectChips = [
+      chipHtml("subjects", "all", "All subjects", examQuestions, allSubjectsActive),
+      ...state.availableSubjects.map((subject) =>
+        chipHtml("subjects", subject, subject, countFor("subject", subject), state.subjects.has(subject))
+      )
+    ];
+
+    const formatChips = [
+      chipHtml("format", "all", "All formats", examQuestions, state.format === "all"),
+      ...state.availableFormats.map((format) =>
+        chipHtml("format", format, format, countFor("type", format), state.format === format)
+      )
+    ];
+
+    const selected = selectedQuestions();
+    const summaryLine = selected.length
+      ? `${selectedSummaryText()} · ${selected.length} question${selected.length === 1 ? "" : "s"} ready`
+      : "No question matches this combination. Try All years or All subjects.";
+
+    app.innerHTML = `
+      <section class="pyq-stage" aria-labelledby="pyqConfigTitle">
+        <div class="pyq-config__bar">
+          <button class="btn btn--ghost btn--sm" type="button" data-back-exams>${icon("chevron-left")} All exams</button>
+          ${stepsHtml(2)}
+        </div>
+        <div class="pyq-config-card">
+          <div class="pyq-config__hero">
+            <span class="pyq-exam-card__icon pyq-exam-card--${exam.theme}">${icon(exam.icon)}</span>
+            <div>
+              <p class="eyebrow">Step 2 · Build your test</p>
+              <h2 id="pyqConfigTitle">${html(exam.name)} practice test</h2>
+              <p><span>${html(exam.description)}</span> <span>${html(tr("Only the years, subjects and formats available for {exam} are shown below.", { exam: exam.name }))}</span></p>
+            </div>
+            <span class="badge badge--neutral pyq-config__badge">${examPapers.length} set${examPapers.length === 1 ? "" : "s"} · ${examQuestions} Q</span>
+          </div>
+
+          <div class="pyq-pick-grid">
+            ${pickRowHtml({
+              icon: "calendar",
+              title: "Years",
+              help: "Pick one year, several years, or all years.",
+              chips: yearChips
+            })}
+            ${pickRowHtml({
+              icon: "layers",
+              title: "Subjects",
+              help: "Pick one subject, several subjects, or all subjects.",
+              chips: subjectChips
+            })}
+            ${pickRowHtml({
+              icon: "file-text",
+              title: "Format",
+              help: "Choose the question format for your test.",
+              chips: formatChips
+            })}
+          </div>
+
+          <div class="pyq-config__cta">
+            <div class="pyq-config__summary" aria-live="polite">
+              <strong>${selected.length} question${selected.length === 1 ? "" : "s"} selected</strong>
+              <span>${html(summaryLine)}</span>
+            </div>
+            <div class="pyq-config__actions">
+              <button class="btn btn--outline" type="button" data-reset-selection>${icon("refresh")} Reset choices</button>
+              <button class="btn btn--accent btn--lg" type="button" data-start-test ${selected.length ? "" : "disabled"}>Start the test ${icon("play")}</button>
+            </div>
           </div>
         </div>
-        <div class="pyq-paper__body" hidden>
-          <div class="pyq-note">
-            ${VC.icon("info")}
-            <span><strong>Practice disclaimer:</strong> ${html(paper.note)} For the genuine paper, use ${html(paper.sourceName)}.</span>
+      </section>`;
+  }
+
+  function promptHtml(item, lang, displayNumber) {
+    const prefix = lang === "hi" ? `प्रश्न ${displayNumber}.` : `Q${displayNumber}.`;
+    return `<p class="pyq-run-card__q">${html(prefix)} ${html(localized(item.question.q, lang))}</p>`;
+  }
+
+  function testOptionsHtml(item, lang) {
+    const options = optionsFor(item.question, lang);
+    if (!options.length) {
+      return `<p class="pyq-descriptive-note">${icon("file-text")} This is a descriptive practice question. Write your answer, then submit to compare the answer outline.</p>`;
+    }
+    const selected = state.answers[item.key];
+    return `
+      <div class="pyq-option-list" role="group" aria-label="Answer options">
+        ${options.map((option, optionIndex) => {
+          const active = selected === optionIndex;
+          return `<button class="pyq-option${active ? " is-selected" : ""}" type="button" data-option-index="${optionIndex}" aria-pressed="${active}">
+            <span class="pyq-option__letter">${String.fromCharCode(65 + optionIndex)}</span>
+            <span class="pyq-option__text">${html(option)}</span>
+          </button>`;
+        }).join("")}
+      </div>`;
+  }
+
+  function questionMetaHtml(item) {
+    const paper = item.paper;
+    const kindBadge = paper.kind === "previous-year"
+      ? '<span class="badge badge--green">Previous-year question</span>'
+      : '<span class="badge badge--sample">Sample practice</span>';
+    return `
+      <span class="pyq-info-chip">${icon("calendar")} ${html(paper.year)}</span>
+      <span class="pyq-info-chip">${icon("layers")} ${html(paper.subject)}</span>
+      <span class="pyq-info-chip">${icon("book-open")} ${html(paper.examLabel)}</span>
+      ${kindBadge}`;
+  }
+
+  function runnerCardHtml(item, index, lang) {
+    return `
+      <article class="pyq-run-card" data-question-key="${html(item.key)}" data-lang="${lang}">
+        <div class="pyq-run-card__meta">
+          <div class="pyq-run-card__meta-left">${questionMetaHtml(item)}</div>
+        </div>
+        ${promptHtml(item, lang, index + 1)}
+        ${testOptionsHtml(item, lang)}
+        <div class="pyq-test__actions">
+          <div class="pyq-test__actions-left">
+            <button class="btn btn--outline btn--sm" type="button" data-prev-question ${index === 0 ? "disabled" : ""}>${icon("chevron-left")} Previous</button>
+            <button class="btn btn--ghost btn--sm" type="button" data-clear-answer ${state.answers[item.key] === undefined ? "disabled" : ""}>Clear answer</button>
           </div>
-          <div style="display:flex;justify-content:flex-end;margin-bottom:0.4rem;">
-            <button class="btn btn--ghost btn--sm" type="button" data-show-answers>Show all answers</button>
+          <div class="pyq-test__actions-right">
+            ${index === state.questions.length - 1
+              ? `<button class="btn btn--accent btn--sm" type="button" data-submit-test>Submit test ${icon("check")}</button>`
+              : `<button class="btn btn--blue btn--sm" type="button" data-next-question>Next ${icon("chevron-right")}</button>`}
           </div>
-          ${body}
         </div>
       </article>`;
   }
 
-  let current = [];
+  function renderTest() {
+    const exam = examById(state.exam);
+    const total = state.questions.length;
+    if (!total) {
+      state.stage = "configure";
+      renderConfig();
+      return;
+    }
+    const index = Math.min(Math.max(0, state.current), total - 1);
+    state.current = index;
+    const item = state.questions[index];
+    const lang = activeLang();
+    const answered = answeredCount();
+    const percent = total ? Math.round((answered / total) * 100) : 0;
 
-  function render() {
-    current = papers
-      .filter(matches)
-      .sort((a, b) => b.year - a.year || a.title.localeCompare(b.title));
-    list.innerHTML = current.map(paperHtml).join("");
-    if (countEl) countEl.textContent = String(current.length);
-    if (empty) empty.hidden = current.length > 0;
+    const palette = state.questions.map((entry, entryIndex) => {
+      let cls = "pyq-palette-btn";
+      if (entryIndex === index) cls += " is-current";
+      if (state.answers[entry.key] !== undefined) cls += " is-answered";
+      return `<button class="${cls}" type="button" data-palette-index="${entryIndex}" aria-label="Question ${entryIndex + 1}${state.answers[entry.key] !== undefined ? ", answered" : ", not answered"}" aria-current="${entryIndex === index ? "true" : "false"}">${entryIndex + 1}</button>`;
+    }).join("");
+
+    app.innerHTML = `
+      <section class="pyq-test" aria-labelledby="pyqTestTitle">
+        <div class="pyq-test__top">
+          <div>
+            <p class="eyebrow">Step 3 · Attempt the test</p>
+            <h2 id="pyqTestTitle">${html(exam.name)} practice test</h2>
+            <div class="pyq-test__top-meta">
+              <span class="badge badge--neutral">${total} question${total === 1 ? "" : "s"}</span>
+              <span class="badge badge--neutral">${html(selectedSummaryText())}</span>
+            </div>
+          </div>
+          <div class="pyq-test__status">
+            <span class="pyq-progress-pill">${icon("check-circle")} <span><strong id="pyqAnsweredCount">${answered}</strong> / ${total} ${html(tr("answered"))}</span></span>
+            <button class="btn btn--ghost btn--sm" type="button" data-exit-test>${icon("close")} Exit test</button>
+          </div>
+        </div>
+        <div class="pyq-test__progress" aria-hidden="true">
+          <div class="progress-bar"><span style="width:${percent}%"></span></div>
+        </div>
+        <div class="pyq-test__layout">
+          ${runnerCardHtml(item, index, lang)}
+          <aside class="pyq-side" aria-label="Question palette and test summary">
+            <div class="pyq-side-card">
+              <h3>Question palette</h3>
+              <div class="pyq-palette-grid">${palette}</div>
+              <ul class="pyq-palette-legend">
+                <li><span class="pyq-legend-dot is-current"></span> Current question</li>
+                <li><span class="pyq-legend-dot is-answered"></span> Answered</li>
+                <li><span class="pyq-legend-dot"></span> Not answered yet</li>
+              </ul>
+              <button class="btn btn--accent btn--sm pyq-side__submit" type="button" data-submit-test>Submit test</button>
+            </div>
+            <div class="pyq-side-card">
+              <h3>Your choices</h3>
+              <p class="pyq-side__filters">${html(selectedSummaryText())}</p>
+            </div>
+          </aside>
+        </div>
+      </section>`;
   }
 
-  function readFilters() {
-    state.exam = examSelect ? examSelect.value : "all";
-    state.year = yearSelect ? yearSelect.value : "all";
-    state.subject = subjectSelect ? subjectSelect.value : "all";
-    state.type = typeSelect ? typeSelect.value : "all";
+  function reviewOptionsHtml(item, lang, selected) {
+    const options = optionsFor(item.question, lang);
+    if (!options.length) {
+      return `<p class="pyq-descriptive-note">${icon("edit")} Descriptive practice question — compare your written answer with the outline below.</p>`;
+    }
+    const correct = Number(item.question.answer);
+    return `
+      <div class="pyq-option-list is-review" aria-label="Answer options and correct answer">
+        ${options.map((option, optionIndex) => {
+          let cls = "pyq-option is-static";
+          let tag = "";
+          if (optionIndex === correct) {
+            cls += " is-correct";
+            tag = `<span class="pyq-option__tag">${lang === "hi" ? "सही उत्तर" : "Correct"}</span>`;
+          } else if (selected === optionIndex) {
+            cls += " is-wrong";
+            tag = `<span class="pyq-option__tag">${lang === "hi" ? "आपका उत्तर" : "Your answer"}</span>`;
+          } else {
+            cls += " is-muted";
+          }
+          return `<div class="${cls}">
+            <span class="pyq-option__letter">${String.fromCharCode(65 + optionIndex)}</span>
+            <span class="pyq-option__text">${html(option)}</span>
+            ${tag}
+          </div>`;
+        }).join("")}
+      </div>`;
+  }
+
+  function reviewAnswerHtml(item, lang, selected) {
+    const options = optionsFor(item.question, lang);
+    const correctIndex = Number(item.question.answer);
+    const correctText = options[correctIndex] || "";
+    const explanation = localized(item.question.explanation, lang) || localized(item.question.answerOutline, lang) || "";
+    const isHindi = lang === "hi";
+    let answerStatus = "";
+
+    if (options.length) {
+      if (selected === undefined) {
+        answerStatus = `<span class="pyq-answer-status">${isHindi ? "उत्तर नहीं दिया" : "Not answered"}</span>`;
+      } else if (selected === correctIndex) {
+        answerStatus = `<span class="pyq-answer-status is-correct">${icon("check")} ${isHindi ? "आपका उत्तर सही है" : "Your answer is correct"}</span>`;
+      } else {
+        answerStatus = `<span class="pyq-answer-status is-wrong">${icon("x-circle")} ${isHindi ? "आपका उत्तर" : "Your answer"}: ${String.fromCharCode(65 + selected)}. ${html(options[selected] || "")}</span>`;
+      }
+    }
+
+    const answerLabel = isHindi ? "सही उत्तर" : "Correct answer";
+    const explanationLabel = isHindi ? "व्याख्या" : "Explanation";
+    const answerBody = options.length
+      ? `<div class="pyq-answer-block__correct">${icon("check-circle")}<div><strong>${answerLabel}:</strong> <span>${String.fromCharCode(65 + correctIndex)}. ${html(correctText)}</span></div></div>${answerStatus}`
+      : `<div class="pyq-answer-block__correct">${icon("file-text")}<div><strong>${isHindi ? "उत्तर रूपरेखा" : "Answer outline"}</strong></div></div>`;
+
+    return `
+      <div class="pyq-answer-block">
+        ${answerBody}
+        <div class="pyq-explanation">
+          <h4>${icon("lightbulb")} ${explanationLabel}</h4>
+          <p>${html(explanation || (isHindi ? "इस प्रश्न के लिए व्याख्या उपलब्ध नहीं है।" : "No explanation is available for this question."))}</p>
+        </div>
+      </div>`;
+  }
+
+  function reviewCardHtml(item, index) {
+    const lang = activeLang();
+    const selected = state.answers[item.key];
+    const isMcq = optionsFor(item.question, "en").length > 0;
+    const isCorrect = isMcq && selected !== undefined && selected === Number(item.question.answer);
+    const statusClass = !isMcq
+      ? "badge--neutral"
+      : selected === undefined
+        ? "badge--neutral"
+        : isCorrect ? "badge--green" : "badge--incorrect";
+    const statusText = !isMcq
+      ? "Attempted"
+      : selected === undefined ? "Skipped" : isCorrect ? "Correct" : "Incorrect";
+
+    return `
+      <article class="pyq-review-card" data-review-card data-question-key="${html(item.key)}" data-lang="${lang}">
+        <div class="pyq-review-card__head">
+          <div class="pyq-review-card__title">
+            <span class="pyq-review-card__num">${html(tr(`Question ${index + 1}`))}</span>
+            <span class="badge ${statusClass}">${html(tr(statusText))}</span>
+          </div>
+        </div>
+        <div class="pyq-review-card__meta">${questionMetaHtml(item)}</div>
+        ${promptHtml(item, lang, index + 1)}
+        ${reviewOptionsHtml(item, lang, selected)}
+        ${reviewAnswerHtml(item, lang, selected)}
+        <div class="pyq-review-card__foot">
+          <span>${html(item.paper.title)}</span>
+          <a href="${html(item.paper.sourceUrl)}" target="_blank" rel="noopener">${html(item.paper.sourceName || "Official source")} ${icon("external-link")}</a>
+        </div>
+      </article>`;
+  }
+
+  function renderResult() {
+    const exam = examById(state.exam);
+    const result = state.result || {
+      total: state.questions.length, correct: 0, wrong: 0, skipped: state.questions.length, percent: 0, timeSpent: 1
+    };
+    const title = result.percent >= 80 ? "Strong attempt" : result.percent >= 50 ? "A useful attempt" : "A clear place to begin";
+
+    app.innerHTML = `
+      <section class="pyq-result" aria-labelledby="pyqResultTitle">
+        <div class="pyq-result__steps">${stepsHtml(3)}</div>
+        <div class="result-hero">
+          <div class="result-ring" style="--pct:${result.percent}">
+            <span class="result-ring__value">${result.percent}%<small>Score</small></span>
+          </div>
+          <div class="result-copy">
+            <span class="badge badge--sample">${html(exam.name)} practice result</span>
+            <h2 id="pyqResultTitle">${title}</h2>
+            <p>${html(tr("You answered {correct} of {total} questions correctly in {time}. Review every answer and explanation below before your next attempt.", { correct: result.correct, total: result.total, time: formatTime(result.timeSpent) }))}</p>
+            <div class="result-stats">
+              <div class="result-stat"><strong>${result.total}</strong><span>Total</span></div>
+              <div class="result-stat result-stat--correct"><strong>${result.correct}</strong><span>Correct</span></div>
+              <div class="result-stat result-stat--wrong"><strong>${result.wrong}</strong><span>Wrong</span></div>
+              <div class="result-stat result-stat--skipped"><strong>${result.skipped}</strong><span>Skipped</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="result-actions">
+          <button class="btn btn--blue" type="button" data-retry-test>${icon("refresh")} Retry this test</button>
+          <button class="btn btn--outline" type="button" data-edit-filters>${icon("filter")} Change filters</button>
+          <button class="btn btn--outline" type="button" data-back-exams>${icon("layers")} Choose another exam</button>
+        </div>
+        <div class="pyq-result__review">
+          <div class="pyq-result__review-head">
+            <p class="eyebrow">Answer key & review</p>
+            <h2>Review every question</h2>
+            <p>Each question shows its exam, year and subject, and every answer includes an explanation.</p>
+          </div>
+          <div class="pyq-review-list">
+            ${state.questions.map(reviewCardHtml).join("")}
+          </div>
+        </div>
+      </section>`;
+  }
+
+  function render() {
+    if (state.stage === "configure") renderConfig();
+    else if (state.stage === "test") renderTest();
+    else if (state.stage === "result") renderResult();
+    else renderExams();
+  }
+
+  function scrollToApp() {
+    app.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function chooseExam(examId) {
+    initExamFilters(examId);
+    state.stage = "configure";
+    render();
+    scrollToApp();
+  }
+
+  function startTest() {
+    const selected = selectedQuestions();
+    if (!selected.length) return;
+    state.questions = selected;
+    state.current = 0;
+    state.answers = {};
+    state.startedAt = Date.now();
+    state.finishedAt = 0;
+    state.result = null;
+    state.stage = "test";
+    render();
+    scrollToApp();
+    VC.toast(`Test started with ${selected.length} question${selected.length === 1 ? "" : "s"}.`);
+  }
+
+  function finishTest() {
+    const total = state.questions.length;
+    let correct = 0;
+    let wrong = 0;
+    let skipped = 0;
+    state.questions.forEach((item) => {
+      const selected = state.answers[item.key];
+      const isMcq = optionsFor(item.question, "en").length > 0;
+      if (!isMcq || selected === undefined) skipped += 1;
+      else if (selected === Number(item.question.answer)) correct += 1;
+      else wrong += 1;
+    });
+    state.finishedAt = Date.now();
+    state.result = {
+      total,
+      correct,
+      wrong,
+      skipped,
+      percent: total ? Math.round((correct / total) * 100) : 0,
+      timeSpent: Math.max(1, Math.round((state.finishedAt - state.startedAt) / 1000))
+    };
+    state.stage = "result";
+    render();
+    scrollToApp();
+    VC.toast("Test submitted. Review your answers and explanations below.");
+  }
+
+  function submitTest() {
+    const unanswered = state.questions.length - answeredCount();
+    if (unanswered > 0) {
+      const message = tr(
+        unanswered === 1
+          ? "You still have {count} unanswered question. Submit the test anyway?"
+          : "You still have {count} unanswered questions. Submit the test anyway?",
+        { count: unanswered }
+      );
+      const confirmed = window.confirm(message);
+      if (!confirmed) return;
+    }
+    finishTest();
+  }
+
+  function exitTest() {
+    if (answeredCount() > 0) {
+      const confirmed = window.confirm(tr("Exit this test? Your current answers will be cleared."));
+      if (!confirmed) return;
+    }
+    state.answers = {};
+    state.current = 0;
+    state.result = null;
+    state.stage = "configure";
+    render();
+    scrollToApp();
+  }
+
+  function selectOption(optionIndex) {
+    const item = state.questions[state.current];
+    if (!item) return;
+    state.answers[item.key] = optionIndex;
+    render();
+    const target = app.querySelector(`.pyq-run-card [data-option-index="${optionIndex}"]`);
+    if (target) target.focus({ preventScroll: true });
+  }
+
+  function handleChip(kind, value) {
+    if (kind === "years") {
+      if (value === "all") state.years = new Set(state.availableYears);
+      else if (state.years.has(value)) state.years.delete(value);
+      else state.years.add(value);
+    } else if (kind === "subjects") {
+      if (value === "all") state.subjects = new Set(state.availableSubjects);
+      else if (state.subjects.has(value)) state.subjects.delete(value);
+      else state.subjects.add(value);
+    } else if (kind === "format") {
+      state.format = value;
+    }
+    render();
+    const chip = Array.from(app.querySelectorAll(".pyq-chip"))
+      .find((element) => element.dataset.pick === kind && element.dataset.value === value);
+    if (chip) chip.focus({ preventScroll: true });
+  }
+
+  function resetSelections() {
+    state.years = new Set(state.availableYears);
+    state.subjects = new Set(state.availableSubjects);
+    state.format = "all";
     render();
   }
 
-  [examSelect, yearSelect, subjectSelect, typeSelect].forEach((select) => {
-    if (select) select.addEventListener("change", readFilters);
-  });
-
-  if (resetButton) {
-    resetButton.addEventListener("click", () => {
-      window.setTimeout(() => {
-        state.exam = "all";
-        state.year = "all";
-        state.subject = "all";
-        state.type = "all";
-        render();
-      }, 0);
-    });
-  }
-
-  function openPaper(id) {
-    const paperEl = document.getElementById(`paper-${id}`);
-    if (!paperEl) return;
-    const body = paperEl.querySelector(".pyq-paper__body");
-    const button = paperEl.querySelector("[data-toggle-paper]");
-    if (!body || !button) return;
-    body.hidden = false;
-    button.setAttribute("aria-expanded", "true");
-    button.textContent = "Hide questions";
-    paperEl.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
-  list.addEventListener("click", (event) => {
-    const toggle = event.target.closest("[data-toggle-paper]");
-    if (toggle) {
-      const paperEl = toggle.closest(".pyq-paper");
-      const body = paperEl.querySelector(".pyq-paper__body");
-      const isHidden = body.hidden;
-      body.hidden = !isHidden;
-      toggle.setAttribute("aria-expanded", String(isHidden));
-      toggle.textContent = isHidden ? "Hide questions" : "View questions";
+  app.addEventListener("click", (event) => {
+    const examButton = event.target.closest("[data-select-exam]");
+    if (examButton) {
+      chooseExam(examButton.dataset.selectExam);
       return;
     }
 
-    const reveal = event.target.closest("[data-show-answers]");
-    if (reveal) {
-      const paperEl = reveal.closest(".pyq-paper");
-      const answers = Array.from(paperEl.querySelectorAll("[data-answer]"));
-      const shouldShow = answers.some((answer) => answer.hidden);
-      answers.forEach((answer) => { answer.hidden = !shouldShow; });
-      reveal.textContent = shouldShow ? "Hide all answers" : "Show all answers";
+    if (event.target.closest("[data-back-exams]")) {
+      state.stage = "exams";
+      state.exam = null;
+      state.questions = [];
+      state.answers = {};
+      state.result = null;
+      render();
+      scrollToApp();
+      return;
+    }
+
+    const chip = event.target.closest("[data-pick]");
+    if (chip) {
+      handleChip(chip.dataset.pick, chip.dataset.value);
+      return;
+    }
+
+    if (event.target.closest("[data-reset-selection]")) {
+      resetSelections();
+      return;
+    }
+
+    if (event.target.closest("[data-start-test]")) {
+      startTest();
+      return;
+    }
+
+    const option = event.target.closest("[data-option-index]");
+    if (option && !option.disabled) {
+      selectOption(Number(option.dataset.optionIndex));
+      return;
+    }
+
+    if (event.target.closest("[data-prev-question]")) {
+      if (state.current > 0) {
+        state.current -= 1;
+        render();
+        scrollToApp();
+      }
+      return;
+    }
+
+    if (event.target.closest("[data-next-question]")) {
+      if (state.current < state.questions.length - 1) {
+        state.current += 1;
+        render();
+        scrollToApp();
+      }
+      return;
+    }
+
+    if (event.target.closest("[data-clear-answer]")) {
+      const item = state.questions[state.current];
+      if (item) {
+        delete state.answers[item.key];
+        render();
+      }
+      return;
+    }
+
+    const paletteButton = event.target.closest("[data-palette-index]");
+    if (paletteButton) {
+      state.current = Number(paletteButton.dataset.paletteIndex);
+      render();
+      scrollToApp();
+      return;
+    }
+
+    if (event.target.closest("[data-submit-test]")) {
+      submitTest();
+      return;
+    }
+
+    if (event.target.closest("[data-exit-test]")) {
+      exitTest();
+      return;
+    }
+
+    if (event.target.closest("[data-retry-test]")) {
+      startTest();
+      return;
+    }
+
+    if (event.target.closest("[data-edit-filters]")) {
+      state.stage = "configure";
+      state.result = null;
+      state.answers = {};
+      render();
+      scrollToApp();
     }
   });
 
-  render();
+  document.addEventListener("vc:languagechange", () => {
+    if (!state.exam && state.stage === "exams") {
+      render();
+      return;
+    }
+    render();
+  });
 
-  const requested = new URLSearchParams(window.location.search).get("paper");
-  if (requested && document.getElementById(`paper-${requested}`)) {
-    window.setTimeout(() => openPaper(requested), 60);
-  }
+  // Deep links from search and the homepage preview open the test builder
+  // with that paper's exam, year and subject selected. The question itself
+  // is never shown until the user explicitly starts the test.
+  (function applyDeepLink() {
+    const paperId = new URLSearchParams(window.location.search).get("paper");
+    if (!paperId) return;
+    const paper = papers.find((entry) => entry.id === paperId);
+    if (!paper) return;
+    initExamFilters(paper.exam);
+    state.years = new Set([String(paper.year)]);
+    state.subjects = new Set([paper.subject]);
+    state.stage = "configure";
+  })();
+
+  render();
 })();

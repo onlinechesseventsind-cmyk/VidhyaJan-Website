@@ -20,7 +20,6 @@
   }
 
   let chapter = subject.chapters.find((item) => item.id === params.get("chapter")) || subject.chapters[0];
-  let currentLang = "en";
   let readerSettings = VC.getStorage("vcReaderSettings", { sizeStep: 0, theme: "light" });
   if (!readerSettings || typeof readerSettings !== "object") {
     readerSettings = { sizeStep: 0, theme: "light" };
@@ -28,25 +27,37 @@
   readerSettings.sizeStep = Math.max(-2, Math.min(3, Number(readerSettings.sizeStep) || 0));
   readerSettings.theme = readerSettings.theme === "dark" ? "dark" : "light";
   if (VC.getTheme && VC.getTheme() === "dark") readerSettings.theme = "dark";
-  readerSettings.lang = readerSettings.lang === "hi" ? "hi" : "en";
+
+  function activeLang() {
+    return VC.lang && VC.lang() === "hi" ? "hi" : "en";
+  }
+
+  function hiOverlay() {
+    const all = window.VC_NOTES_HI || {};
+    return all[`${subject.id}:${chapter.id}`] || null;
+  }
+
+  function tr(value) {
+    return VC.t ? VC.t(value) : value;
+  }
 
   const quizMap = {
     "general-studies": "daily",
     history: "bpsc",
-    polity: "upsc-prelims",
-    geography: "upsc-prelims",
-    economy: "upsc-prelims",
+    polity: "general-studies",
+    geography: "general-studies",
+    economy: "general-studies",
     science: "gk",
-    environment: "upsc-prelims",
+    environment: "general-studies",
     mathematics: "maths",
     reasoning: "reasoning",
     english: "english",
     hindi: "daily",
     computer: "gk",
     "bihar-gk": "bpsc",
-    society: "upsc-prelims",
-    ethics: "upsc-prelims",
-    security: "upsc-prelims"
+    society: "general-studies",
+    ethics: "general-studies",
+    security: "general-studies"
   };
 
   const subjectIndex = notes.findIndex((item) => item.id === subject.id);
@@ -59,13 +70,17 @@
   }
 
   function hasTranslation() {
+    const overlay = hiOverlay();
+    if (overlay && overlay.sections && overlay.sections.length) return true;
     return Boolean(chapter.hi && chapter.hi.sections && chapter.hi.sections.length);
   }
 
-  if (readerSettings.lang === "hi" && hasTranslation()) currentLang = "hi";
-
   function localized() {
-    if (currentLang === "hi" && hasTranslation()) return chapter.hi;
+    if (activeLang() === "hi") {
+      const overlay = hiOverlay();
+      if (overlay && overlay.sections && overlay.sections.length) return overlay;
+      if (chapter.hi && chapter.hi.sections && chapter.hi.sections.length) return chapter.hi;
+    }
     return {
       title: chapter.title,
       summary: chapter.summary,
@@ -134,12 +149,7 @@
   }
 
   function controlsHtml() {
-    const hindiDisabled = !hasTranslation();
     return `
-      <div class="lang-switch" role="group" aria-label="Reading language">
-        <button type="button" data-reader-lang="en" class="${currentLang === "en" ? "is-active" : ""}" aria-pressed="${currentLang === "en"}">English</button>
-        <button type="button" data-reader-lang="hi" class="${currentLang === "hi" ? "is-active" : ""}" aria-pressed="${currentLang === "hi"}" ${hindiDisabled ? `disabled title="Hindi translation is not available for this chapter yet"` : ""}>हिंदी</button>
-      </div>
       <div class="control-group" role="group" aria-label="Text size">
         <button class="control-btn" type="button" data-font-action="decrease" aria-label="Decrease text size">A−</button>
         <button class="control-btn" type="button" data-font-action="reset" aria-label="Reset text size">A</button>
@@ -173,10 +183,9 @@
             <span class="badge badge--saffron">${html(subject.title)} · ${html(chapter.level)}</span>
             <h1 id="chapterHeading">${html(localizedChapter.title)}</h1>
             <div class="notes-hero__meta">
-              <span>${VC.icon("clock")} ${html(chapter.time)} read</span>
-              <span>${VC.icon("layers")} Chapter ${chapterIndex + 1} of ${subject.chapters.length}</span>
-              <span>${VC.icon("file-text")} Original study note</span>
-              ${hasTranslation() ? `<span>${VC.icon("languages")} Bilingual note</span>` : ""}
+              <span>${VC.icon("clock")} ${html(tr(`${chapter.time} read`))}</span>
+              <span>${VC.icon("layers")} ${html(tr(`Chapter ${chapterIndex + 1} of ${subject.chapters.length}`))}</span>
+              <span>${VC.icon("file-text")} ${html(tr("Original study note"))}</span>
             </div>
           </div>
           <div class="reader-controls" id="readerControls">${controlsHtml()}</div>
@@ -190,8 +199,7 @@
 
   function articleHtml() {
     const localizedChapter = localized();
-    const lang = currentLang === "hi" && hasTranslation() ? "hi" : "en";
-    const pointsTitle = lang === "hi" ? "मुख्य पुनरावृत्ति बिंदु" : "Key revision points";
+    const lang = activeLang();
     const source = chapter.source;
     const points = localizedChapter.points || [];
 
@@ -206,18 +214,16 @@
         ${sections}
         ${points.length ? `
           <div class="key-points">
-            <h3>${pointsTitle}</h3>
+            <h3>${html(tr("Key revision points"))}</h3>
             <ul>${points.map((point) => `<li>${html(point)}</li>`).join("")}</ul>
           </div>` : ""}
         <div class="source-note">
-          <strong>${lang === "hi" ? "स्रोत और सत्यापन:" : "Source and verification:"}</strong>
+          <strong>${html(tr("Source and verification:"))}</strong>
           ${source && source.url && source.url !== "#"
             ? ` <a href="${html(source.url)}" target="_blank" rel="noopener">${html(source.label)} ${VC.icon("external-link")}</a>.`
-            : " Original educational summary prepared for Vidhyajan Classes."}
-          ${lang === "hi"
-            ? " परीक्षा-संबंधी तिथियों, पात्रता और पाठ्यक्रम के लिए वर्तमान आधिकारिक अधिसूचना देखें।"
-            : " Always verify exam dates, eligibility and the current syllabus against the relevant official notification."}
-          <br><span>PDF download is not available for this chapter.</span>
+            : ` ${html(tr("Original educational summary prepared for Vidhyajan Classes."))}`}
+          ${html(tr("Always verify exam dates, eligibility and the current syllabus against the relevant official notification."))}
+          <br><span>${html(tr("PDF download is not available for this chapter."))}</span>
         </div>
       </article>`;
   }
@@ -257,7 +263,7 @@
           ).join("")}
         </ul>
         <div class="toc-important">
-          <h3>${currentLang === "hi" ? "महत्वपूर्ण बिंदु" : "Important topics"}</h3>
+          <h3>${html(tr("Important topics"))}</h3>
           <ul>${(localizedChapter.points || []).slice(0, 4).map((point) => `<li>${html(point)}</li>`).join("")}</ul>
         </div>
         <div class="related-resources">
@@ -265,7 +271,6 @@
           <a href="${VC.url(`quizzes/quiz.html?quiz=${quizMap[subject.id] || "daily"}`)}">${VC.icon("target")} Attempt a related practice test</a>
           <a href="${VC.url("pyq/index.html")}">${VC.icon("file-text")} Browse previous year questions</a>
           <a href="${VC.url("current-affairs/index.html")}">${VC.icon("newspaper")} Read current-affairs explainers</a>
-          <a href="${VC.url("upsc/subjects.html")}">${VC.icon("landmark")} UPSC subject-wise notes</a>
         </div>
       </div>`;
   }
@@ -296,29 +301,19 @@
   }
 
   function renderPage() {
-    document.title = `${chapter.title} | ${subject.title} | Vidhyajan Classes`;
+    const scrollY = window.scrollY;
+    document.title = `${localized().title} | ${tr(subject.title)} | Vidhyajan Classes`;
     app.innerHTML = layoutHtml();
     saveLastLesson();
     saveStudyDay();
     setupReader();
     updateReadingProgress();
+    window.scrollTo(0, scrollY);
   }
 
-  function rerenderLocalized() {
-    const heading = document.getElementById("chapterHeading");
-    if (heading) heading.textContent = localized().title;
-    const readerShell = document.querySelector(".reader-shell");
-    if (readerShell) {
-      readerShell.innerHTML = `${articleHtml()}${toolbarHtml()}`;
-    }
-    const tocContainer = document.querySelector(".notes-toc");
-    if (tocContainer) tocContainer.outerHTML = tocHtml();
-    const controls = document.getElementById("readerControls");
-    if (controls) controls.innerHTML = controlsHtml();
-    setupReader();
-    bindDrawerLinks();
-    updateReadingProgress();
-  }
+  document.addEventListener("vc:languagechange", () => {
+    renderPage();
+  });
 
   function setupReader() {
     const reader = document.getElementById("readerContent");
@@ -359,14 +354,6 @@
     updateThemeUI();
   });
 
-  function setLanguage(lang) {
-    if (lang === "hi" && !hasTranslation()) return;
-    currentLang = lang;
-    readerSettings.lang = lang;
-    VC.setStorage("vcReaderSettings", readerSettings);
-    rerenderLocalized();
-  }
-
   function toggleBookmark() {
     const id = `${subject.id}:${chapter.id}`;
     let items = bookmarks();
@@ -388,7 +375,7 @@
     const button = document.getElementById("bookmarkButton");
     if (button) {
       button.setAttribute("aria-pressed", String(!exists));
-      button.innerHTML = `${VC.icon("bookmark")} <span>${!exists ? "Bookmarked" : "Bookmark"}</span>`;
+      button.innerHTML = `${VC.icon("bookmark")} <span>${html(tr(!exists ? "Bookmarked" : "Bookmark"))}</span>`;
     }
   }
 
@@ -411,15 +398,15 @@
       button.innerHTML = `${VC.icon("check")} ${!exists ? "Completed" : "Mark complete"}`;
     }
     if (status) {
-      status.textContent = !exists
+      status.textContent = tr(!exists
         ? "Saved to your local study progress."
-        : "Removed from your completed chapters.";
+        : "Removed from your completed chapters.");
     }
     const nav = document.querySelector(`.notes-chapter-nav a[href*="chapter=${chapter.id}"]`);
     if (nav) {
       const existingStatus = nav.querySelector(".chapter-status");
       if (!exists && !existingStatus) {
-        nav.insertAdjacentHTML("beforeend", `<span class="chapter-status" title="Marked complete">✓</span>`);
+        nav.insertAdjacentHTML("beforeend", `<span class="chapter-status" title="${html(tr("Marked complete"))}">✓</span>`);
       } else if (exists && existingStatus) {
         existingStatus.remove();
       }
@@ -460,12 +447,6 @@
       });
     });
 
-    document.querySelectorAll("[data-reader-lang]").forEach((button) => {
-      button.addEventListener("click", () => {
-        setLanguage(button.dataset.readerLang);
-      });
-    });
-
     const subjectSwitcher = document.getElementById("subjectSwitcher");
     if (subjectSwitcher) {
       subjectSwitcher.addEventListener("change", () => {
@@ -495,7 +476,7 @@
     backdrop = document.createElement("button");
     backdrop.type = "button";
     backdrop.className = "reader-drawer-backdrop";
-    backdrop.setAttribute("aria-label", "Close navigation panel");
+    backdrop.setAttribute("aria-label", tr("Close navigation panel"));
     backdrop.addEventListener("click", closeDrawers);
     document.body.appendChild(backdrop);
     const closeBtn = target.querySelector("[data-close-drawer]");
