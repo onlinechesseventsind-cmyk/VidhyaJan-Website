@@ -24,6 +24,42 @@
     Jul: "जुलाई", Aug: "अगस्त", Sep: "सितंबर", Oct: "अक्टूबर", Nov: "नवंबर", Dec: "दिसंबर"
   };
 
+  var NCERT_FILENAME_TOKENS = {
+    "prelims": "प्रारंभिक",
+    "prelim": "प्रारंभिक",
+    "prelism": "प्रारंभिक",
+    "warm up": "वार्म-अप",
+    "warm-up": "वार्म-अप",
+    "annexure": "परिशिष्ट",
+    "annexure 1": "परिशिष्ट 1",
+    "appendix": "परिशिष्ट",
+    "appendix-i": "परिशिष्ट-I",
+    "appendix-ii": "परिशिष्ट-II",
+    "appendices": "परिशिष्ट",
+    "glossary": "शब्दावली",
+    "answers": "उत्तर",
+    "anwers": "उत्तर",
+    "answer shints": "उत्तर संकेत",
+    "answer to some selected problems": "कुछ चयनित प्रश्नों के उत्तर",
+    "writer info": "लेखक जानकारी",
+    "writers introduction": "लेखकों का परिचय",
+    "writier introduction": "लेखकों का परिचय",
+    "writing introduction": "लेखन का परिचय",
+    "mathematical modelling a2": "गणितीय मॉडलिंग A2",
+    "proofs in mathematics a1": "गणित में प्रमाण A1",
+    "supplementary material": "पूरक सामग्री"
+  };
+
+  function translateNcertFilename(text) {
+    var m = text.match(/^(?:([A-E])-)?([\s\S]+)\.pdf$/i);
+    if (!m) return null;
+    var prefix = m[1] ? m[1].toUpperCase() + "-" : "";
+    var token = NCERT_FILENAME_TOKENS[m[2].trim().toLowerCase()];
+    if (!token) return null;
+    var output = prefix + token + ".pdf";
+    return output === text ? null : output;
+  }
+
   function translateDateText(text) {
     return text.replace(/^(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?:\s+(\d{4}))?$/, function (match, day, month, year) {
       return day + " " + MONTHS[month] + (year ? " " + year : "");
@@ -61,19 +97,19 @@
       "Test started with {count} questions.": "{count} प्रश्नों के साथ परीक्षा शुरू हुई।",
       "Read online, switch text size and reading theme, bookmark a chapter, or print a clean copy. Every page is also available in Hindi from the language switch in the header.": "ऑनलाइन पढ़ें, टेक्स्ट का आकार और पढ़ने की थीम बदलें, अध्याय बुकमार्क करें या साफ़ प्रति प्रिंट करें। हेडर में भाषा स्विच से हर पृष्ठ हिंदी में भी उपलब्ध है।",
       "Fully bilingual, end to end.": "पूरी तरह द्विभाषी, आदि से अंत तक।",
-      "Switch the entire site between English and Hindi — navigation, notes, practice questions, explanations and current affairs — from the header.": "हेडर से पूरी वेबसाइट को अंग्रेज़ी और हिंदी के बीच बदलें — नेविगेशन, नोट्स, अभ्यास प्रश्न, व्याख्याएँ और करेंट अफेयर्स।",
-      "Choose your exam, pick any years and subjects you want, then start a practice test. After you submit, every question shows its correct answer, a clear explanation with an icon, its year and subject. Use the language switch in the header to read the whole test in English or Hindi. Practice sets are original samples; previous-year questions are individually labelled with their exam and year.": "अपनी परीक्षा चुनें, कोई भी वर्ष और विषय चुनें, फिर अभ्यास परीक्षा शुरू करें। सबमिट करने के बाद हर प्रश्न अपना सही उत्तर, आइकन सहित स्पष्ट व्याख्या, अपना वर्ष और विषय दिखाता है। पूरी परीक्षा अंग्रेज़ी या हिंदी में पढ़ने के लिए हेडर में भाषा स्विच का उपयोग करें। अभ्यास सेट मूल नमूने हैं; पिछले वर्ष के प्रश्नों पर उनकी परीक्षा और वर्ष अलग से अंकित होते हैं।",
+      "Switch the entire site between English and Hindi — navigation, notes, practice questions, explanations and current affairs — from the header.": "हेडर से पूरी वेबसाइट को अंग्रेजी और हिंदी के बीच बदलें — नेविगेशन, नोट्स, अभ्यास प्रश्न, व्याख्याएँ और करेंट अफेयर्स।",
+      "Choose your exam, pick any years and subjects you want, then start a practice test. After you submit, every question shows its correct answer, a clear explanation with an icon, its year and subject. Use the language switch in the header to read the whole test in English or Hindi. Practice sets are original samples; previous-year questions are individually labelled with their exam and year.": "अपनी परीक्षा चुनें, कोई भी वर्ष और विषय चुनें, फिर अभ्यास परीक्षा शुरू करें। सबमिट करने के बाद हर प्रश्न अपना सही उत्तर, आइकन सहित स्पष्ट व्याख्या, अपना वर्ष और विषय दिखाता है। पूरी परीक्षा अंग्रेजी या हिंदी में पढ़ने के लिए हेडर में भाषा स्विच का उपयोग करें। अभ्यास सेट मूल नमूने हैं; पिछले वर्ष के प्रश्नों पर उनकी परीक्षा और वर्ष अलग से अंकित होते हैं।",
       "How do I switch the website to Hindi?": "वेबसाइट को हिंदी में कैसे बदलें?",
       "Use the EN/HI switch in the header. Your choice is saved on this device and applies across every page — navigation, notes, questions, explanations and current affairs.": "हेडर में EN / हिं स्विच का उपयोग करें। आपकी पसंद इस डिवाइस पर सहेजी जाती है और हर पृष्ठ पर लागू होती है — नेविगेशन, नोट्स, प्रश्न, व्याख्याएँ और करेंट अफेयर्स।",
       "Study notes:": "अध्ययन नोट्स:",
-      "original educational summaries. The whole site, including every chapter, practice question and explanation, can be read in English or Hindi using the language switch in the header.": "मूल शैक्षिक सारांश। हेडर में भाषा स्विच का उपयोग करके पूरी वेबसाइट, हर अध्याय, अभ्यास प्रश्न और व्याख्या सहित, अंग्रेज़ी या हिंदी में पढ़ी जा सकती है।",
+      "original educational summaries. The whole site, including every chapter, practice question and explanation, can be read in English or Hindi using the language switch in the header.": "मूल शैक्षिक सारांश। हेडर में भाषा स्विच का उपयोग करके पूरी वेबसाइट, हर अध्याय, अभ्यास प्रश्न और व्याख्या सहित, अंग्रेजी या हिंदी में पढ़ी जा सकती है।",
       "Hindi mode": "हिंदी मोड",
-      "The EN/HI switch in the header converts the whole website — navigation, notes, practice questions, explanations and current-affairs explainers — between English and Hindi. Hindi wording is prepared for this project, and the choice is remembered on your device.": "हेडर में EN / हिं स्विच पूरी वेबसाइट को — नेविगेशन, नोट्स, अभ्यास प्रश्न, व्याख्याएँ और करेंट-अफेयर्स व्याख्याएँ — अंग्रेज़ी और हिंदी के बीच बदलता है। हिंदी शब्दावली इस परियोजना के लिए तैयार की गई है, और आपकी पसंद आपके डिवाइस पर याद रहती है।",
-      "Full English and Hindi reading mode": "पूर्ण अंग्रेज़ी और हिंदी पठन मोड",
-      "Read chapter-wise study notes for BPSC, Bihar government and other competitive exams with revision points, print support and complete English and Hindi reading modes.": "BPSC, बिहार सरकार और अन्य प्रतियोगी परीक्षाओं के लिए पुनरावृत्ति बिंदुओं, प्रिंट सुविधा और पूर्ण अंग्रेज़ी व हिंदी पठन मोड के साथ अध्यायवार अध्ययन नोट्स पढ़ें।",
-      "Build an exam-wise PYQ practice test: choose an exam, pick any years and subjects, attempt the test, then review answers with explanations, year and subject labels in English or Hindi.": "परीक्षावार PYQ अभ्यास परीक्षा बनाएँ: परीक्षा चुनें, कोई भी वर्ष और विषय चुनें, परीक्षा का प्रयास करें, फिर अंग्रेज़ी या हिंदी में व्याख्याओं, वर्ष और विषय लेबल सहित उत्तरों की समीक्षा करें।",
-      "Full English and Hindi test mode": "पूर्ण अंग्रेज़ी और हिंदी परीक्षा मोड",
-      "Choose your exam, pick any years and subjects, then attempt a practice test. Submit to review every answer with an explanation, year and subject labels, in fully English or Hindi mode. Samples stay labelled as samples and previous-year questions carry their exam and year; use the official commission website for complete genuine papers.": "अपनी परीक्षा चुनें, कोई भी वर्ष और विषय चुनें, फिर अभ्यास परीक्षा का प्रयास करें। सबमिट करने पर हर उत्तर व्याख्या, वर्ष और विषय लेबल के साथ पूर्ण अंग्रेज़ी या हिंदी मोड में दिखाई देगा। नमूने नमूने के रूप में चिह्नित रहते हैं और पिछले वर्ष के प्रश्नों पर उनकी परीक्षा व वर्ष अंकित रहता है; पूरे असली पेपरों के लिए आधिकारिक आयोग की वेबसाइट का उपयोग करें।",
+      "The EN/HI switch in the header converts the whole website — navigation, notes, practice questions, explanations and current-affairs explainers — between English and Hindi. Hindi wording is prepared for this project, and the choice is remembered on your device.": "हेडर में EN / हिं स्विच पूरी वेबसाइट को — नेविगेशन, नोट्स, अभ्यास प्रश्न, व्याख्याएँ और करेंट-अफेयर्स व्याख्याएँ — अंग्रेजी और हिंदी के बीच बदलता है। हिंदी शब्दावली इस परियोजना के लिए तैयार की गई है, और आपकी पसंद आपके डिवाइस पर याद रहती है।",
+      "Full English and Hindi reading mode": "पूर्ण अंग्रेजी और हिंदी पठन मोड",
+      "Read chapter-wise study notes for BPSC, Bihar government and other competitive exams with revision points, print support and complete English and Hindi reading modes.": "BPSC, बिहार सरकार और अन्य प्रतियोगी परीक्षाओं के लिए पुनरावृत्ति बिंदुओं, प्रिंट सुविधा और पूर्ण अंग्रेजी व हिंदी पठन मोड के साथ अध्यायवार अध्ययन नोट्स पढ़ें।",
+      "Build an exam-wise PYQ practice test: choose an exam, pick any years and subjects, attempt the test, then review answers with explanations, year and subject labels in English or Hindi.": "परीक्षावार PYQ अभ्यास परीक्षा बनाएँ: परीक्षा चुनें, कोई भी वर्ष और विषय चुनें, परीक्षा का प्रयास करें, फिर अंग्रेजी या हिंदी में व्याख्याओं, वर्ष और विषय लेबल सहित उत्तरों की समीक्षा करें।",
+      "Full English and Hindi test mode": "पूर्ण अंग्रेजी और हिंदी परीक्षा मोड",
+      "Choose your exam, pick any years and subjects, then attempt a practice test. Submit to review every answer with an explanation, year and subject labels, in fully English or Hindi mode. Samples stay labelled as samples and previous-year questions carry their exam and year; use the official commission website for complete genuine papers.": "अपनी परीक्षा चुनें, कोई भी वर्ष और विषय चुनें, फिर अभ्यास परीक्षा का प्रयास करें। सबमिट करने पर हर उत्तर व्याख्या, वर्ष और विषय लेबल के साथ पूर्ण अंग्रेजी या हिंदी मोड में दिखाई देगा। नमूने नमूने के रूप में चिह्नित रहते हैं और पिछले वर्ष के प्रश्नों पर उनकी परीक्षा व वर्ष अंकित रहता है; पूरे असली पेपरों के लिए आधिकारिक आयोग की वेबसाइट का उपयोग करें।",
       "Curated current-affairs explainers for UPSC and BPSC, with syllabus relevance and official source links. Not a live news feed.": "UPSC और BPSC के लिए पाठ्यक्रम प्रासंगिकता और आधिकारिक स्रोत लिंक सहित चयनित करेंट-अफेयर्स व्याख्याएँ। यह लाइव न्यूज़ फ़ीड नहीं है।",
       "Saved to your local study progress.": "आपकी स्थानीय अध्ययन प्रगति में सहेजा गया।",
       "Removed from your completed chapters.": "आपके पूर्ण अध्यायों से हटा दिया गया।",
@@ -126,7 +162,7 @@
       "Study materials library": "अध्ययन सामग्री लाइब्रेरी",
       "All subjects and chapter-wise notes.": "सभी विषय और अध्यायवार नोट्स।",
       "NCERT books by class": "कक्षा के अनुसार NCERT पुस्तकें",
-      "Class 1 to 8 and Class 10 to 12 subject and book map, with Class 1 to Class 5 digital PDF libraries.": "कक्षा 1 से 8 और कक्षा 10 से 12 का विषय व पुस्तक मानचित्र, साथ में कक्षा 1 से कक्षा 5 की डिजिटल PDF लाइब्रेरी।",
+      "Class 1 to 12 subject and book map, with digital PDF libraries for every class.": "कक्षा 1 से 12 का विषय व पुस्तक मानचित्र, हर कक्षा के लिए डिजिटल PDF लाइब्रेरी के साथ।",
       "Curated explainers for BPSC, Bihar and other competitive exams.": "BPSC, बिहार और अन्य प्रतियोगी परीक्षाओं के लिए चयनित व्याख्याएँ।",
       "Daily, subject and exam-wise quizzes.": "दैनिक, विषयवार और परीक्षावार प्रश्नोत्तरी।",
       "How local demo data is stored.": "स्थानीय डेमो डेटा कैसे संग्रहीत होता है।",
@@ -225,7 +261,7 @@
       "Open on the official NCERT portal": "आधिकारिक NCERT पोर्टल पर खोलें",
       "Opens on ncert.nic.in": "ncert.nic.in पर खुलता है",
       "Opens on the official NCERT portal in a new tab": "नए टैब में आधिकारिक NCERT पोर्टल पर खुलता है",
-      "English medium": "अंग्रेज़ी माध्यम",
+      "English medium": "अंग्रेजी माध्यम",
       "Hindi medium": "हिंदी माध्यम",
       "Downloading": "डाउनलोड हो रहा है",
       "Downloading…": "डाउनलोड हो रहा है…",
@@ -314,9 +350,22 @@
       { pattern: /^(\d+) Q$/, replacement: "$1 प्रश्न" },
       { pattern: /^(\d+) in (.+)$/, replace: function (text) { var m = text.match(/^(\d+) in (.+)$/); return m[1] + " · " + translateWithEngine(m[2]); } },
       { pattern: /^(\d+) pages?$/, replacement: "$1 पृष्ठ" },
+      {
+        pattern: /^(\d+(?:\.\d+)?) (MB|KB|B)$/,
+        replace: function (text) {
+          var m = text.match(/^(\d+(?:\.\d+)?) (MB|KB|B)$/);
+          var unit = { MB: "एमबी", KB: "केबी", B: "बाइट" }[m[2]];
+          return m[1] + " " + unit;
+        }
+      },
 
       // Class labels used across NCERT navigation.
       { pattern: /^Class (\d+)$/, replacement: "कक्षा $1" },
+      { pattern: /^Classes (\d+) to (\d+)$/, replacement: "कक्षा $1 से $2" },
+      { pattern: /^Class (\d+) to Class (\d+)$/, replacement: "कक्षा $1 से कक्षा $2" },
+      { pattern: /^Open Class (\d+)$/, replacement: "कक्षा $1 खोलें" },
+      { pattern: /^Open Class (\d+) digital library$/, replacement: "कक्षा $1 डिजिटल लाइब्रेरी खोलें" },
+      { pattern: /^Open Class (\d+) library$/, replacement: "कक्षा $1 पुस्तकालय खोलें" },
       { pattern: /^NCERT Class (\d+) digital library$/, replacement: "NCERT कक्षा $1 डिजिटल पुस्तकालय" },
       {
         pattern: /^NCERT Class (\d+) (.+) chapters$/,
@@ -328,7 +377,7 @@
         pattern: /^Practice test: (.+) · (.+) · Previous-year question · Hindi \+ English$/,
         replace: function (text) {
           var m = text.match(/^Practice test: (.+) · (.+) · Previous-year question · Hindi \+ English$/);
-          return "अभ्यास परीक्षा: " + translateWithEngine(m[1]) + " · " + translateWithEngine(m[2]) + " · पिछले वर्ष का प्रश्न · हिंदी + अंग्रेज़ी";
+          return "अभ्यास परीक्षा: " + translateWithEngine(m[1]) + " · " + translateWithEngine(m[2]) + " · पिछले वर्ष का प्रश्न · हिंदी + अंग्रेजी";
         }
       },
       {
@@ -451,9 +500,9 @@
       { pattern: /^Downloading (\d+)%$/, replacement: "डाउनलोड हो रहा है $1%" },
       { pattern: /^Downloading ([\d.]+) MB$/, replacement: "डाउनलोड हो रहा है $1 MB" },
       {
-        pattern: /^Download started: Class (\d+) (.+?) — (.+)$/,
+        pattern: /^Download started: Class (\d+) (.+) — (.+)$/,
         replace: function (text) {
-          var m = text.match(/^Download started: Class (\d+) (.+?) — (.+)$/);
+          var m = text.match(/^Download started: Class (\d+) (.+) — (.+)$/);
           return "डाउनलोड शुरू हुआ: कक्षा " + m[1] + " " + translateWithEngine(m[2]) + " — " + translateWithEngine(m[3]);
         }
       },
@@ -481,6 +530,7 @@
       {
         pattern: /^(.+) medium$/,
         replace: function (text) {
+          if (/ [·•+] /.test(text)) return null;
           var m = text.match(/^(.+) medium$/);
           return translateWithEngine(m[1]) + " माध्यम";
         }
@@ -511,11 +561,27 @@
         replacement: "अध्याय $1 ऑनलाइन पढ़ें"
       },
       {
+        pattern: /^Read (.+) online$/,
+        replace: function (text) {
+          var m = text.match(/^Read (.+) online$/);
+          var label = translateWithEngine(m[1]);
+          return label && label !== m[1] ? label + " ऑनलाइन पढ़ें" : null;
+        }
+      },
+      {
         pattern: /^Download Chapter (\d+) PDF$/,
         replacement: "अध्याय $1 PDF डाउनलोड करें"
       },
       {
-        pattern: /^PRELIMS\.pdf$/i,
+        pattern: /^Download (.+) PDF$/,
+        replace: function (text) {
+          var m = text.match(/^Download (.+) PDF$/);
+          var label = translateWithEngine(m[1]);
+          return label && label !== m[1] ? label + " PDF डाउनलोड करें" : null;
+        }
+      },
+      {
+        pattern: /^PRELIMS?\.pdf$/i,
         replacement: "प्रारंभिक.pdf"
       },
       {
@@ -523,8 +589,51 @@
         replacement: "अध्याय-$1.pdf"
       },
       {
-        pattern: /^Download ([A-Za-z0-9._-]+\.pdf)$/,
+        pattern: /^(?:[A-E]-)?[\s\S]+\.pdf$/i,
+        replace: function (text) { return translateNcertFilename(text); }
+      },
+      {
+        pattern: /^Download (.+\.pdf)$/,
         replacement: "$1 डाउनलोड करें"
+      },
+      {
+        pattern: /^Class (\d+) (.+) chapters and PDFs: read each file online or download the original PDF\.$/,
+        replace: function (text) {
+          var m = text.match(/^Class (\d+) (.+) chapters and PDFs: read each file online or download the original PDF\.$/);
+          return "कक्षा " + m[1] + " " + translateWithEngine(m[2]) + " के अध्याय और PDFs: प्रत्येक फ़ाइल को ऑनलाइन पढ़ें या मूल PDF डाउनलोड करें।";
+        }
+      },
+      {
+        pattern: /^Class (\d+) (.+): open the current textbook on the official NCERT portal\.$/,
+        replace: function (text) {
+          var m = text.match(/^Class (\d+) (.+): open the current textbook on the official NCERT portal\.$/);
+          return "कक्षा " + m[1] + " " + translateWithEngine(m[2]) + ": आधिकारिक NCERT पोर्टल पर वर्तमान पाठ्यपुस्तक खोलें।";
+        }
+      },
+      {
+        pattern: /^Class (\d+) (.+)$/,
+        replace: function (text) {
+          var m = text.match(/^Class (\d+) (.+)$/);
+          if (/ [·•+] /.test(m[2])) return null;
+          var subject = translateWithEngine(m[2]);
+          return subject && subject !== m[2] ? "कक्षा " + m[1] + " " + subject : null;
+        }
+      },
+      {
+        pattern: /^(.+) \(Hindi\)$/,
+        replace: function (text) {
+          var m = text.match(/^(.+) \(Hindi\)$/);
+          var name = translateWithEngine(m[1]);
+          return name && name !== m[1] ? name + " (हिंदी)" : null;
+        }
+      },
+      {
+        pattern: /^(.+) on NCERT$/,
+        replace: function (text) {
+          var m = text.match(/^(.+) on NCERT$/);
+          var name = translateWithEngine(m[1]);
+          return name && name !== m[1] ? name + " NCERT पर" : null;
+        }
       },
       {
         pattern: /^NCERT Class (\d+)$/,

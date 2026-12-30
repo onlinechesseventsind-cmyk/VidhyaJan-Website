@@ -89,7 +89,7 @@
     if (view.gridEyebrow) view.gridEyebrow.textContent = "Subjects";
     if (view.notice) {
       view.notice.innerHTML =
-        `<strong>Class ${html(entry.id)} digital library:</strong> files are loaded from the project’s NCERT_Books repository on GitHub. Select a subject, then use the eye icon to read online or the download icon to save the original PDF.${stats.links ? " Subjects marked <em>NCERT link</em> open on the official NCERT textbook portal." : ""}`;
+        `<strong>Class ${html(entry.id)} digital library:</strong> files are loaded from the project’s textbook repositories on GitHub. Select a subject, then use the eye icon to read online or the download icon to save the original PDF.${stats.links ? " Subjects marked <em>NCERT link</em> open on the official NCERT textbook portal." : ""}`;
     }
     if (view.asideSource) {
       view.asideSource.innerHTML = `${VC.icon("eye")}<span>Read chapters online</span>`;

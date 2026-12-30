@@ -343,18 +343,18 @@ lightbulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-
                   { title: "Class 3", icon: "book-open", href: "ncert/class.html?class=3", desc: "Digital library · read online or download PDFs" },
                   { title: "Class 4", icon: "book-open", href: "ncert/class.html?class=4", desc: "Digital library · read online or download PDFs" },
                   { title: "Class 5", icon: "book-open", href: "ncert/class.html?class=5", desc: "Digital library · read online or download PDFs" },
-                  { title: "Class 6", icon: "layers", href: "ncert/class.html?class=6", desc: "Middle school · core subjects" },
-                  { title: "Class 7", icon: "layers", href: "ncert/class.html?class=7", desc: "Middle school · core subjects" },
-                  { title: "Class 8", icon: "layers", href: "ncert/class.html?class=8", desc: "Middle school · core subjects" }
+                  { title: "Class 6", icon: "book-open", href: "ncert/class.html?class=6", desc: "Digital library · read online or download PDFs" },
+                  { title: "Class 7", icon: "book-open", href: "ncert/class.html?class=7", desc: "Digital library · read online or download PDFs" },
+                  { title: "Class 8", icon: "book-open", href: "ncert/class.html?class=8", desc: "Digital library · read online or download PDFs" }
                 ]
               },
               {
-                title: "Classes 10 to 12",
-                note: "Class 9 is not part of this map.",
+                title: "Classes 9 to 12",
                 items: [
-                  { title: "Class 10", icon: "target", href: "ncert/class.html?class=10", desc: "Secondary · board exam foundation" },
-                  { title: "Class 11", icon: "graduation-cap", href: "ncert/class.html?class=11", desc: "Senior secondary · all streams" },
-                  { title: "Class 12", icon: "graduation-cap", href: "ncert/class.html?class=12", desc: "Senior secondary · board exam year" }
+                  { title: "Class 9", icon: "book-open", href: "ncert/class.html?class=9", desc: "Digital library · read online or download PDFs" },
+                  { title: "Class 10", icon: "book-open", href: "ncert/class.html?class=10", desc: "Digital library · read online or download PDFs" },
+                  { title: "Class 11", icon: "book-open", href: "ncert/class.html?class=11", desc: "Digital library · read online or download PDFs" },
+                  { title: "Class 12", icon: "book-open", href: "ncert/class.html?class=12", desc: "Digital library · read online or download PDFs" }
                 ]
               }
             ], { label: "Open the NCERT library", href: "ncert/index.html" })}
@@ -454,7 +454,8 @@ lightbulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-
                     <a href="${url("ncert/class.html?class=6")}">Class 6</a>
                     <a href="${url("ncert/class.html?class=7")}">Class 7</a>
                     <a href="${url("ncert/class.html?class=8")}">Class 8</a>
-                    <p class="mobile-sub__label">Classes 10 to 12</p>
+                    <p class="mobile-sub__label">Classes 9 to 12</p>
+                    <a href="${url("ncert/class.html?class=9")}">Class 9</a>
                     <a href="${url("ncert/class.html?class=10")}">Class 10</a>
                     <a href="${url("ncert/class.html?class=11")}">Class 11</a>
                     <a href="${url("ncert/class.html?class=12")}">Class 12</a>

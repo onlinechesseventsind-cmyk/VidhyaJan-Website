@@ -105,7 +105,7 @@
     if (!entry) {
       document.title = "NCERT class not found — Vidhyajan Classes";
       if (view.title) view.title.textContent = "Class not found";
-      if (view.lead) view.lead.textContent = "This map covers Classes 1 to 8 and Classes 10 to 12.";
+      if (view.lead) view.lead.textContent = "This map covers Classes 1 to 12.";
       if (view.crumb) view.crumb.textContent = "Not found";
       if (view.count) view.count.textContent = "No subjects to show";
       if (view.stage) view.stage.textContent = "—";

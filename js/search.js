@@ -163,7 +163,7 @@
       ["Contact and corrections", "Send a content correction or platform message.", "contact.html", "contact corrections help"],
       ["Bihar government exam portal", "BPSC, Bihar Police, BSSC, teaching and other exams.", "bihar-exams/index.html", "bihar bpsc police bssc teaching"],
       ["Study materials library", "All subjects and chapter-wise notes.", "study-materials/index.html", "notes subjects study materials"],
-      ["NCERT books by class", "Class 1 to 8 and Class 10 to 12 subject and book map, with Class 1 to Class 5 digital PDF libraries.", "ncert/index.html", "ncert class 1 2 3 4 5 6 7 8 10 11 12 books school pdf read online download"],
+      ["NCERT books by class", "Class 1 to 12 subject and book map, with digital PDF libraries for every class.", "ncert/index.html", "ncert class 1 2 3 4 5 6 7 8 9 10 11 12 books school pdf read online download"],
       ["Current affairs library", "Curated explainers for BPSC, Bihar and other competitive exams.", "current-affairs/index.html", "current affairs daily news"],
       ["Previous year questions", "Choose an exam, pick years and subjects, attempt a practice test and review answers with explanations.", "pyq/index.html", "pyq previous year papers bpsc 64th 2018 ancient history hindi english"],
       ["Practice tests", "Daily, subject and exam-wise quizzes.", "quizzes/index.html", "quiz mock test practice"],

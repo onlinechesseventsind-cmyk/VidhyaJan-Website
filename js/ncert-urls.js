@@ -52,8 +52,8 @@
   }
 
   function buildUrls(entry, subject, chapter) {
-    const repo = library.repo;
-    const branch = library.branch || "main";
+    const repo = (entry && entry.repo) || library.repo;
+    const branch = (entry && entry.branch) || library.branch || "main";
     const jsdelivrBase = (library.jsdelivrBase || "https://cdn.jsdelivr.net/gh").replace(/\/$/, "");
     const rawBase = (library.rawBase || "https://raw.githubusercontent.com").replace(/\/$/, "");
     const path = encodePath([entry.root, subject.folder, chapter.file]);
