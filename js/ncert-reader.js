@@ -19,6 +19,10 @@
   const html = VC.escapeHtml;
   const PDFJS_VERSION = "3.11.174";
   const PDFJS_BASE = `https://cdn.jsdelivr.net/npm/pdfjs-dist@${PDFJS_VERSION}`;
+  const RANGE_CHUNK_SIZE = 512 * 1024;
+  const RANGE_REQUEST_TIMEOUT = 25000;
+  const MAX_CANVAS_PIXELS = 2.8e6;
+  const MAX_RENDERED_PAGES = 18;
   const MIN_SCALE = 0.35;
   const MAX_SCALE = 4;
   const MAX_FIT_WIDTH = 1180;
@@ -59,7 +63,10 @@
     fitMode: true,
     currentPage: 1,
     starting: false,
-    downloadBusy: false
+    downloadBusy: false,
+    renderQueue: [],
+    activeRender: null,
+    layout: null
   };
 
   function clamp(value, min, max) {
@@ -148,28 +155,221 @@
     return state.pdfjsPromise;
   }
 
+  function concatChunks(chunks, totalLength) {
+    if (chunks.length === 1) return chunks[0];
+    const result = new Uint8Array(totalLength);
+    let offset = 0;
+    chunks.forEach((chunk) => {
+      result.set(chunk, offset);
+      offset += chunk.byteLength;
+    });
+    return result;
+  }
+
+  async function fetchByteRange(url, begin, end, signal) {
+    const expected = end - begin;
+    if (expected <= 0) return new Uint8Array(0);
+
+    const response = await fetch(url, {
+      headers: { Range: `bytes=${begin}-${end - 1}` },
+      signal,
+      credentials: "omit"
+    });
+    if (!response.ok) {
+      throw new Error(`The PDF server returned HTTP ${response.status}.`);
+    }
+    if (response.status === 206) {
+      const buffer = await response.arrayBuffer();
+      if (buffer.byteLength < expected) {
+        throw new Error("The PDF server returned an incomplete range.");
+      }
+      return new Uint8Array(buffer, 0, expected);
+    }
+
+    // Some hosts ignore the Range header and return the complete file.
+    if (!response.body || typeof response.body.getReader !== "function") {
+      const buffer = await response.arrayBuffer();
+      if (buffer.byteLength < end) {
+        throw new Error("The PDF server returned an incomplete file.");
+      }
+      return new Uint8Array(buffer, begin, expected);
+    }
+    const reader = response.body.getReader();
+    const chunks = [];
+    let skip = begin;
+    let remaining = expected;
+    try {
+      while (remaining > 0) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        let chunk = value;
+        if (skip >= chunk.byteLength) {
+          skip -= chunk.byteLength;
+          continue;
+        }
+        if (skip > 0) {
+          chunk = chunk.subarray(skip);
+          skip = 0;
+        }
+        if (chunk.byteLength > remaining) chunk = chunk.subarray(0, remaining);
+        chunks.push(chunk);
+        remaining -= chunk.byteLength;
+      }
+    } finally {
+      try {
+        await reader.cancel();
+      } catch (error) {
+        /* The stream is already closed. */
+      }
+    }
+    if (remaining > 0) {
+      throw new Error("The PDF server returned an incomplete file.");
+    }
+    return concatChunks(chunks, expected);
+  }
+
+  function createRangeTransport(pdfjs, length, initialData, urls, callbacks) {
+    const transport = new pdfjs.PDFDataRangeTransport(length, initialData);
+    const controllers = new Set();
+    let urlIndex = 0;
+    let aborted = false;
+
+    transport.requestDataRange = async function (begin, end) {
+      if (aborted) return;
+      const start = clamp(Math.floor(Number(begin) || 0), 0, length);
+      const finish = clamp(Math.floor(Number(end) || 0), start, length);
+      if (finish <= start) {
+        transport.onDataRange(start, new Uint8Array(0));
+        return;
+      }
+      let lastError = null;
+      for (let attempt = 0; attempt < urls.length; attempt += 1) {
+        if (aborted) return;
+        const index = (urlIndex + attempt) % urls.length;
+        const controller = typeof AbortController === "function" ? new AbortController() : null;
+        let timer = 0;
+        if (controller) {
+          controllers.add(controller);
+          timer = window.setTimeout(() => {
+            try {
+              controller.abort();
+            } catch (error) {
+              /* The request may already be finished. */
+            }
+          }, RANGE_REQUEST_TIMEOUT);
+        }
+        try {
+          const chunk = await fetchByteRange(
+            urls[index],
+            start,
+            finish,
+            controller ? controller.signal : undefined
+          );
+          if (aborted) return;
+          urlIndex = index;
+          transport.onDataRange(start, chunk);
+          return;
+        } catch (error) {
+          lastError = error;
+          if (aborted) return;
+        } finally {
+          if (timer) window.clearTimeout(timer);
+          if (controller) controllers.delete(controller);
+        }
+      }
+      if (!aborted && callbacks && typeof callbacks.onError === "function") {
+        callbacks.onError(lastError || new Error("The PDF range could not be loaded."));
+      }
+    };
+
+    transport.abort = function () {
+      aborted = true;
+      controllers.forEach((controller) => {
+        try {
+          controller.abort();
+        } catch (error) {
+          /* Ignore requests that already finished. */
+        }
+      });
+      controllers.clear();
+    };
+
+    return transport;
+  }
+
+  async function fetchInitialChunk(url, length, onController) {
+    const controller = typeof AbortController === "function" ? new AbortController() : null;
+    let timer = 0;
+    if (controller) {
+      if (typeof onController === "function") onController(controller);
+      timer = window.setTimeout(() => {
+        try {
+          controller.abort();
+        } catch (error) {
+          /* The request may already be finished. */
+        }
+      }, RANGE_REQUEST_TIMEOUT);
+    }
+    try {
+      return await fetchByteRange(
+        url,
+        0,
+        Math.min(length, RANGE_CHUNK_SIZE),
+        controller ? controller.signal : undefined
+      );
+    } finally {
+      if (timer) window.clearTimeout(timer);
+      if (typeof onController === "function") onController(null);
+    }
+  }
+
   async function openPdfDocument(pdfjs) {
     pdfjs.GlobalWorkerOptions.workerSrc = `${PDFJS_BASE}/build/pdf.worker.min.js`;
     const candidates = [resolved.primary, resolved.mirror].filter(
       (url, index, list) => Boolean(url) && list.indexOf(url) === index
     );
+    const length = Number(resolved.chapter.size) || 0;
+    if (!length) throw new Error("The PDF size is unavailable.");
     let lastError = null;
 
+    // PDF.js range requests only work when the host exposes Content-Range
+    // through CORS. Raw GitHub does not, so large files previously fell
+    // back to a full download. Fetching byte ranges directly keeps page 1
+    // independent of the total PDF size on every host.
     for (let index = 0; index < candidates.length; index += 1) {
-      const url = candidates[index];
+      setStatus(
+        index === 0 ? "Loading PDF…" : "Primary source unavailable — trying the backup source…",
+        true
+      );
+      let initialData;
+      try {
+        initialData = await fetchInitialChunk(candidates[index], length);
+      } catch (error) {
+        lastError = error;
+        continue;
+      }
+
+      const orderedUrls = candidates.slice(index).concat(candidates.slice(0, index));
+      let rejectFatal = null;
+      const fatalPromise = new Promise((resolve, reject) => {
+        rejectFatal = reject;
+      });
+      const transport = createRangeTransport(pdfjs, length, initialData, orderedUrls, {
+        onError(error) {
+          if (rejectFatal) rejectFatal(error);
+        }
+      });
       let task = null;
       let settled = false;
       try {
-        setStatus(
-          index === 0 ? "Loading PDF…" : "Primary source unavailable — trying the backup source…",
-          true
-        );
         task = pdfjs.getDocument({
-          url,
+          range: transport,
+          rangeChunkSize: RANGE_CHUNK_SIZE,
           cMapUrl: `${PDFJS_BASE}/cmaps/`,
           cMapPacked: true,
           standardFontDataUrl: `${PDFJS_BASE}/standard_fonts/`,
-          withCredentials: false
+          withCredentials: false,
+          disableAutoFetch: true
         });
         task.onProgress = ({ loaded, total }) => {
           if (settled) return;
@@ -179,13 +379,14 @@
             setStatus(`Loading PDF… ${(loaded / (1024 * 1024)).toFixed(1)} MB`, true);
           }
         };
-        const doc = await task.promise;
+        const doc = await Promise.race([task.promise, fatalPromise]);
         settled = true;
         task.onProgress = null;
         return doc;
       } catch (error) {
         settled = true;
         lastError = error;
+        transport.abort();
         if (task && typeof task.destroy === "function") {
           try {
             await task.destroy();
@@ -199,6 +400,22 @@
   }
 
   /* ---------- Page layout and lazy rendering ---------- */
+
+  function invalidateLayout() {
+    state.layout = null;
+  }
+
+  function ensureLayout() {
+    if (state.layout) return state.layout;
+    const tops = [];
+    const heights = [];
+    state.pageStates.forEach((page) => {
+      tops.push(page.shell.offsetTop);
+      heights.push(page.shell.offsetHeight);
+    });
+    state.layout = { tops, heights };
+    return state.layout;
+  }
 
   function cancelPageRender(page) {
     page.token += 1;
@@ -253,14 +470,17 @@
 
       const viewport = page.page.getViewport({ scale: pageScale });
       let outputScale = Math.min(window.devicePixelRatio || 1, 2);
-      const pixelBudget = 16e6;
       const pixels = viewport.width * viewport.height * outputScale * outputScale;
-      if (pixels > pixelBudget) outputScale *= Math.sqrt(pixelBudget / pixels);
+      if (pixels > MAX_CANVAS_PIXELS) outputScale *= Math.sqrt(MAX_CANVAS_PIXELS / pixels);
 
       const canvas = page.canvas;
       canvas.width = Math.max(1, Math.floor(viewport.width * outputScale));
       canvas.height = Math.max(1, Math.floor(viewport.height * outputScale));
-      page.shell.style.aspectRatio = `${viewport.width} / ${viewport.height}`;
+      const ratio = `${viewport.width} / ${viewport.height}`;
+      if (page.shell.style.aspectRatio !== ratio) {
+        page.shell.style.aspectRatio = ratio;
+        invalidateLayout();
+      }
 
       const context = canvas.getContext("2d", { alpha: false });
       const task = page.page.render({
@@ -291,24 +511,87 @@
     }
   }
 
+  function pruneRenderedPages() {
+    const rendered = state.pageStates.filter((page) => page.rendered);
+    if (rendered.length <= MAX_RENDERED_PAGES) return;
+    const current = state.currentPage;
+    const candidates = rendered
+      .filter((page) => Math.abs(page.number - current) > 2)
+      .sort((a, b) => Math.abs(b.number - current) - Math.abs(a.number - current));
+    const excess = rendered.length - MAX_RENDERED_PAGES;
+    for (let index = 0; index < Math.min(excess, candidates.length); index += 1) {
+      resetPage(candidates[index]);
+    }
+  }
+
+  function pumpRenderQueue() {
+    if (!state.doc || state.activeRender) return;
+    while (state.renderQueue.length) {
+      const page = state.renderQueue.shift();
+      if (!page || !page.shell.isConnected) continue;
+      if (page.rendered || page.rendering) continue;
+      if (page.failed && page.failedScale === state.scale) continue;
+      state.activeRender = page;
+      const job = Promise.resolve(renderPage(page));
+      job
+        .catch(() => {})
+        .then(() => {
+          if (state.activeRender === page) state.activeRender = null;
+          if (!state.doc) return;
+          pruneRenderedPages();
+          pumpRenderQueue();
+        });
+      return;
+    }
+  }
+
   function renderNearPages() {
     if (!state.doc || !state.pageStates.length) return;
+    const layout = ensureLayout();
     const viewport = el.viewport;
-    const margin = Math.max(viewport.clientHeight * 1.25, 600);
-    const top = viewport.scrollTop - margin;
-    const bottom = viewport.scrollTop + viewport.clientHeight + margin;
-    const candidates = [];
-    state.pageStates.forEach((page) => {
-      if (page.rendered || page.rendering) return;
+    const scrollTop = viewport.scrollTop;
+    const viewportHeight = viewport.clientHeight;
+    const ahead = Math.max(viewportHeight * 2.5, 1600);
+    const behind = Math.max(viewportHeight * 0.75, 600);
+    const top = scrollTop - behind;
+    const bottom = scrollTop + viewportHeight + ahead;
+    const visibleEnd = scrollTop + viewportHeight;
+    const visible = [];
+    const after = [];
+    const before = [];
+
+    state.pageStates.forEach((page, index) => {
+      if (page.rendered) return;
       if (page.failed && page.failedScale === state.scale) return;
-      const pageTop = page.shell.offsetTop;
-      const pageBottom = pageTop + page.shell.offsetHeight;
-      if (pageBottom >= top && pageTop <= bottom) candidates.push(page);
+      const pageTop = layout.tops[index];
+      const pageBottom = pageTop + layout.heights[index];
+      if (pageBottom < top || pageTop > bottom) return;
+      if (pageBottom >= scrollTop && pageTop <= visibleEnd) visible.push(page);
+      else if (pageTop > visibleEnd) after.push(page);
+      else before.push(page);
     });
-    candidates.sort(
+
+    visible.sort(
       (a, b) => Math.abs(a.number - state.currentPage) - Math.abs(b.number - state.currentPage)
     );
-    candidates.forEach((page) => renderPage(page));
+    after.sort((a, b) => a.number - b.number);
+    before.sort((a, b) => b.number - a.number);
+
+    const desired = visible.concat(after, before);
+    const desiredNumbers = new Set(desired.map((page) => page.number));
+    const active = state.activeRender;
+    if (active && !desiredNumbers.has(active.number)) {
+      state.activeRender = null;
+      cancelPageRender(active);
+    }
+
+    state.renderQueue = desired.filter(
+      (page) =>
+        !page.rendered &&
+        !page.rendering &&
+        !(page.failed && page.failedScale === state.scale)
+    );
+    pumpRenderQueue();
   }
 
   /* ---------- Zoom and fit to width ---------- */
@@ -342,10 +625,16 @@
 
     state.scale = scale;
     state.fitMode = fit;
+    state.renderQueue = [];
+    if (state.activeRender) {
+      cancelPageRender(state.activeRender);
+      state.activeRender = null;
+    }
     el.pages.style.setProperty("--pdf-page-width", `${widthPx}px`);
     el.zoomLabel.textContent = `${Math.round(scale * 100)}%`;
     el.fit.setAttribute("aria-pressed", String(state.fitMode));
     state.pageStates.forEach(resetPage);
+    invalidateLayout();
 
     if (anchor && settings.keepPosition !== false) {
       const restoredTop = anchor.shell.offsetTop + relative * anchor.shell.offsetHeight;
@@ -378,11 +667,11 @@
     if (viewport.scrollTop + viewport.clientHeight >= viewport.scrollHeight - 4) {
       return state.totalPages;
     }
+    const layout = ensureLayout();
     const marker = viewport.scrollTop + Math.min(viewport.clientHeight * 0.3, 220);
     let current = 1;
-    for (let index = 0; index < state.pageStates.length; index += 1) {
-      const page = state.pageStates[index];
-      if (page.shell.offsetTop <= marker + 2) current = page.number;
+    for (let index = 0; index < layout.tops.length; index += 1) {
+      if (layout.tops[index] <= marker + 2) current = index + 1;
       else break;
     }
     return current;
@@ -411,9 +700,9 @@
     const target = clamp(Math.round(Number(number)) || 1, 1, total);
     const page = state.pageStates[target - 1];
     if (!page) return;
+    const layout = ensureLayout();
     setCurrentPage(target, true);
-    renderPage(page);
-    const top = Math.max(0, page.shell.offsetTop - 14);
+    const top = Math.max(0, layout.tops[target - 1] - 14);
     // Jump straight to the requested page so intermediate pages are not
     // queued for rendering (vertical scrolling itself stays continuous).
     if (typeof el.viewport.scrollTo === "function") {
@@ -421,7 +710,12 @@
     } else {
       el.viewport.scrollTop = top;
     }
-    window.requestAnimationFrame(renderNearPages);
+    renderNearPages();
+    window.requestAnimationFrame(() => {
+      if (!state.doc) return;
+      renderNearPages();
+      setCurrentPage(computeCurrentPage());
+    });
   }
 
   /* ---------- Full screen ---------- */
@@ -533,6 +827,7 @@
       });
     }
     el.pages.appendChild(fragment);
+    invalidateLayout();
 
     el.loading.hidden = true;
     el.pageInput.value = "1";
@@ -551,6 +846,8 @@
   }
 
   function cleanupDocument() {
+    state.renderQueue = [];
+    state.activeRender = null;
     state.pageStates.forEach(cancelPageRender);
     if (state.doc) {
       try {
@@ -563,6 +860,7 @@
     state.pageStates = [];
     state.totalPages = 0;
     state.currentPage = 1;
+    invalidateLayout();
     el.pages.innerHTML = "";
     el.pageTotal.textContent = "/ –";
     el.pageInput.value = "1";

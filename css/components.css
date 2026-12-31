@@ -526,7 +526,6 @@ html[data-theme="dark"][data-lang="hi"] .lang-toggle__opt--hi {
     13px 12px 0 -0.1px #d4e6ff;
   opacity: 0;
   transition: opacity 0.4s ease;
-  animation: vc-twinkle 2.8s ease-in-out infinite alternate;
 }
 
 .theme-toggle__thumb {
@@ -602,20 +601,6 @@ html[data-theme="dark"] .theme-toggle__icon--sun {
 html[data-theme="dark"] .theme-toggle__icon--moon {
   opacity: 1;
   transform: rotate(0deg) scale(1);
-}
-
-@keyframes vc-twinkle {
-  0% {
-    opacity: 0.55;
-  }
-
-  50% {
-    opacity: 0.95;
-  }
-
-  100% {
-    opacity: 0.7;
-  }
 }
 
 .nav-login {

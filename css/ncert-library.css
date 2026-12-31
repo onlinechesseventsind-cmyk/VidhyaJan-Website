@@ -990,12 +990,10 @@ body[data-reader] .site-footer {
   gap: 0.45rem;
   padding: 1rem;
   background: linear-gradient(110deg, #f4f7fb 8%, #eaf1f8 18%, #f4f7fb 33%);
-  background-size: 200% 100%;
   color: var(--muted-2);
   font-size: 0.78rem;
   font-weight: 600;
   text-align: center;
-  animation: vc-ncert-shimmer 1.6s linear infinite;
 }
 
 .pdf-page__placeholder svg {
@@ -1011,7 +1009,6 @@ body[data-reader] .site-footer {
 .pdf-page.is-page-error .pdf-page__placeholder {
   background: #f8fafc;
   color: var(--muted);
-  animation: none;
 }
 
 .pdf-page.is-page-error .pdf-page__placeholder svg {
@@ -1094,12 +1091,6 @@ body[data-reader] .site-footer {
 @keyframes vc-ncert-spin {
   to {
     transform: rotate(360deg);
-  }
-}
-
-@keyframes vc-ncert-shimmer {
-  to {
-    background-position-x: -200%;
   }
 }
 
