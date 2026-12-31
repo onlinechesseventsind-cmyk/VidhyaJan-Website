@@ -437,6 +437,18 @@ hr {
   color: var(--navy);
 }
 
+.btn--skip {
+  --btn-bg: var(--saffron-50);
+  --btn-fg: var(--saffron-700);
+  --btn-border: #f2c58a;
+}
+
+.btn--skip:hover {
+  --btn-bg: var(--saffron-100);
+  --btn-border: var(--saffron);
+  --btn-fg: #8a4a0c;
+}
+
 .btn--light {
   --btn-bg: #ffffff;
   --btn-fg: var(--navy);

@@ -678,7 +678,7 @@
           <div class="pyq-test__actions-left">
             <button class="btn btn--outline btn--sm" type="button" data-prev-question ${index === 0 ? "disabled" : ""}>${icon("chevron-left")} Previous</button>
             <button class="btn btn--ghost btn--sm" type="button" data-clear-answer ${state.answers[item.key] === undefined ? "disabled" : ""}>Clear answer</button>
-            <button class="btn btn--ghost btn--sm" type="button" data-skip-question>Skip question ${icon("skip-forward")}</button>
+            <button class="btn btn--skip btn--sm" type="button" data-skip-question>Skip question ${icon("skip-forward")}</button>
           </div>
           <div class="pyq-test__actions-right">
             ${index === state.questions.length - 1
