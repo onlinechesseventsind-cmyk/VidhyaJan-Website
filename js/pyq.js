@@ -111,6 +111,7 @@
     questions: [],
     current: 0,
     answers: {},
+    openExplanations: new Set(),
     startedAt: 0,
     finishedAt: 0,
     result: null
@@ -164,6 +165,41 @@
       });
   }
 
+  function shuffleList(list) {
+    const copy = list.slice();
+    for (let i = copy.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const swap = copy[i];
+      copy[i] = copy[j];
+      copy[j] = swap;
+    }
+    return copy;
+  }
+
+  // Shuffle questions only inside their own subject group. Questions from
+  // different subjects are never interleaved, and every attempt (including
+  // retries) gets a fresh shuffle within each selected subject.
+  function shuffleWithinSubjects(list, previous) {
+    const groups = new Map();
+    list.forEach((item) => {
+      const subject = String(item.paper.subject || "");
+      if (!groups.has(subject)) groups.set(subject, []);
+      groups.get(subject).push(item);
+    });
+    const previousKeys = Array.isArray(previous) ? previous.map((item) => item.key) : [];
+    const build = () => Array.from(groups.keys())
+      .sort((a, b) => a.localeCompare(b))
+      .reduce((result, subject) => result.concat(shuffleList(groups.get(subject))), []);
+    let ordered = build();
+    for (let attempt = 0; attempt < 4 && ordered.length > 1; attempt += 1) {
+      const sameAsBefore = ordered.length === previousKeys.length
+        && ordered.every((item, index) => item.key === previousKeys[index]);
+      if (!sameAsBefore) break;
+      ordered = build();
+    }
+    return ordered;
+  }
+
   function selectedSummaryText() {
     const years = state.years.size === state.availableYears.length
       ? "All years"
@@ -191,6 +227,7 @@
     state.result = null;
     state.current = 0;
     state.answers = {};
+    state.openExplanations = new Set();
   }
 
   function isBilingual(question) {
@@ -590,12 +627,114 @@
       </div>`;
   }
 
+  function splitExplanationSentences(text) {
+    const chunks = [];
+    let current = "";
+    for (let index = 0; index < text.length; index += 1) {
+      const char = text[index];
+      current += char;
+      const isDanda = char === "।" || char === "?" || char === "!";
+      const isPeriod = char === ".";
+      if (!isDanda && !isPeriod) continue;
+      while (index + 1 < text.length && /[)"'”’\]]/.test(text[index + 1])) {
+        index += 1;
+        current += text[index];
+      }
+      const rest = text.slice(index + 1);
+      if (!/^\s+/.test(rest)) continue;
+      const nextChar = rest.replace(/^\s+/, "").charAt(0);
+      if (!nextChar) continue;
+      if (isDanda || /[A-Z("'“‘]/.test(nextChar)) {
+        chunks.push(current.trim());
+        current = "";
+      }
+    }
+    if (current.trim()) chunks.push(current.trim());
+    return chunks;
+  }
+
+  function parseExplanation(raw) {
+    const source = String(raw || "").replace(/\r\n?/g, "\n").trim();
+    const blocks = [];
+    if (!source) return blocks;
+
+    const addPart = (part, isBullet) => {
+      let text = String(part || "").trim();
+      if (!text) return;
+      if (isBullet) text = text.replace(/[;\u061b]\s*$/, "");
+      const sentences = splitExplanationSentences(text);
+      let bulletUsed = false;
+      sentences.forEach((sentence) => {
+        const value = sentence.trim();
+        if (!value) return;
+        if (value.endsWith(":")) {
+          blocks.push({ type: "heading", text: value });
+          return;
+        }
+        if (isBullet && !bulletUsed) {
+          blocks.push({ type: "bullet", text: value.replace(/[;\u061b]\s*$/, "") });
+          bulletUsed = true;
+          return;
+        }
+        blocks.push({ type: "paragraph", text: value });
+      });
+    };
+
+    source.split("\n").forEach((line) => {
+      const trimmed = line.trim();
+      if (!trimmed) return;
+      const parts = trimmed.split(/[•●▪]/);
+      if (parts.length > 1) {
+        if (parts[0].trim()) addPart(parts[0], false);
+        parts.slice(1).forEach((part) => addPart(part, true));
+        return;
+      }
+      if (/^[-*]\s+/.test(trimmed)) {
+        addPart(trimmed.replace(/^[-*]\s+/, ""), true);
+        return;
+      }
+      addPart(trimmed, false);
+    });
+    return blocks;
+  }
+
+  function explanationBodyHtml(raw) {
+    const blocks = parseExplanation(raw);
+    if (!blocks.length) return "";
+    let markup = "";
+    let bullets = [];
+    const flushBullets = () => {
+      if (!bullets.length) return;
+      markup += `<ul class="pyq-explanation__list">${bullets.map((bullet) => `<li>${bullet}</li>`).join("")}</ul>`;
+      bullets = [];
+    };
+    blocks.forEach((block) => {
+      if (block.type === "bullet") {
+        bullets.push(html(block.text));
+        return;
+      }
+      flushBullets();
+      if (block.type === "heading") {
+        markup += `<h5 class="pyq-explanation__heading">${html(block.text)}</h5>`;
+      } else {
+        markup += `<p class="pyq-explanation__para">${html(block.text)}</p>`;
+      }
+    });
+    flushBullets();
+    return markup;
+  }
+
   function reviewAnswerHtml(item, lang, selected) {
     const options = optionsFor(item.question, lang);
     const correctIndex = Number(item.question.answer);
     const correctText = options[correctIndex] || "";
     const explanation = localized(item.question.explanation, lang) || localized(item.question.answerOutline, lang) || "";
     const isHindi = lang === "hi";
+    const explanationOpen = state.openExplanations.has(item.key);
+    const panelId = `pyq-explanation-${String(item.key).replace(/[^a-zA-Z0-9_-]+/g, "-")}`;
+    const explanationMarkup = explanation
+      ? explanationBodyHtml(explanation)
+      : `<p class="pyq-explanation__para">${html(isHindi ? "इस प्रश्न के लिए व्याख्या उपलब्ध नहीं है।" : "No explanation is available for this question.")}</p>`;
     let answerStatus = "";
 
     if (options.length) {
@@ -617,9 +756,19 @@
     return `
       <div class="pyq-answer-block">
         ${answerBody}
-        <div class="pyq-explanation">
-          <h4>${icon("lightbulb")} ${explanationLabel}</h4>
-          <p>${html(explanation || (isHindi ? "इस प्रश्न के लिए व्याख्या उपलब्ध नहीं है।" : "No explanation is available for this question."))}</p>
+        <div class="pyq-explanation${explanationOpen ? " is-open" : ""}" data-explanation data-explanation-key="${html(item.key)}">
+          <h4 class="pyq-explanation__head">
+            <button class="pyq-explanation__toggle" type="button" data-explanation-toggle aria-expanded="${explanationOpen}" aria-controls="${panelId}" aria-label="${html(tr(explanationOpen ? "Hide explanation" : "Show explanation"))}" data-label-open="${html(tr("Show explanation"))}" data-label-close="${html(tr("Hide explanation"))}">
+              <span class="pyq-explanation__icon">${icon("lightbulb")}</span>
+              <span class="pyq-explanation__label">${html(explanationLabel)}</span>
+              <span class="pyq-explanation__chevron">${icon("chevron-down")}</span>
+            </button>
+          </h4>
+          <div class="pyq-explanation__panel" id="${panelId}"${explanationOpen ? "" : " hidden"}>
+            <div class="pyq-explanation__paper">
+              ${explanationMarkup}
+            </div>
+          </div>
         </div>
       </div>`;
   }
@@ -722,7 +871,9 @@
   function startTest() {
     const selected = selectedQuestions();
     if (!selected.length) return;
-    state.questions = selected;
+    const shuffled = shuffleWithinSubjects(selected, state.questions);
+    state.questions = shuffled;
+    state.openExplanations = new Set();
     state.current = 0;
     state.answers = {};
     state.startedAt = Date.now();
@@ -731,7 +882,7 @@
     state.stage = "test";
     render();
     scrollToApp();
-    VC.toast(`Test started with ${selected.length} question${selected.length === 1 ? "" : "s"}.`);
+    VC.toast(`Test started with ${shuffled.length} question${shuffled.length === 1 ? "" : "s"}.`);
   }
 
   function finishTest() {
@@ -784,6 +935,7 @@
     state.answers = {};
     state.current = 0;
     state.result = null;
+    state.openExplanations = new Set();
     state.stage = "configure";
     render();
     scrollToApp();
@@ -836,8 +988,28 @@
       state.questions = [];
       state.answers = {};
       state.result = null;
+      state.openExplanations = new Set();
       render();
       scrollToApp();
+      return;
+    }
+
+    const explanationToggle = event.target.closest("[data-explanation-toggle]");
+    if (explanationToggle) {
+      const wrapper = explanationToggle.closest("[data-explanation]");
+      const key = wrapper ? wrapper.dataset.explanationKey : "";
+      const panel = document.getElementById(explanationToggle.getAttribute("aria-controls") || "");
+      const willOpen = explanationToggle.getAttribute("aria-expanded") !== "true";
+      explanationToggle.setAttribute("aria-expanded", String(willOpen));
+      explanationToggle.setAttribute("aria-label", willOpen
+        ? (explanationToggle.dataset.labelClose || "")
+        : (explanationToggle.dataset.labelOpen || ""));
+      if (wrapper) wrapper.classList.toggle("is-open", willOpen);
+      if (panel) panel.hidden = !willOpen;
+      if (key) {
+        if (willOpen) state.openExplanations.add(key);
+        else state.openExplanations.delete(key);
+      }
       return;
     }
 
@@ -917,6 +1089,7 @@
       state.stage = "configure";
       state.result = null;
       state.answers = {};
+      state.openExplanations = new Set();
       render();
       scrollToApp();
     }

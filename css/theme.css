@@ -751,4 +751,40 @@
     color: #f0b3aa;
     border-color: #5b2c28;
   }
+
+  html[data-theme="dark"] .pyq-explanation__toggle {
+    border-color: #3b3527;
+    background: linear-gradient(135deg, #221c12 0%, #17202f 100%);
+    color: #f3e8d4;
+  }
+
+  html[data-theme="dark"] .pyq-explanation__toggle:hover {
+    border-color: #b97b3b;
+    box-shadow: 0 8px 20px -14px rgba(0, 0, 0, 0.9);
+  }
+
+  html[data-theme="dark"] .pyq-explanation.is-open .pyq-explanation__toggle {
+    border-color: #5a4a30;
+  }
+
+  html[data-theme="dark"] .pyq-explanation__chevron {
+    color: #f4b46c;
+  }
+
+  html[data-theme="dark"] .pyq-explanation__paper {
+    border-color: #2c4162;
+    background:
+      linear-gradient(90deg, rgba(244, 180, 108, 0.22) 0, rgba(244, 180, 108, 0.22) 4px, transparent 4px),
+      linear-gradient(180deg, #12203a 0%, #0e1a2d 100%);
+    color: #e8eff8;
+    box-shadow: 0 12px 30px -22px rgba(0, 0, 0, 0.9);
+  }
+
+  html[data-theme="dark"] .pyq-explanation__heading {
+    color: #fff1da;
+  }
+
+  html[data-theme="dark"] .pyq-explanation__list li::marker {
+    color: #f4b46c;
+  }
 }

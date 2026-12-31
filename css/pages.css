@@ -3357,35 +3357,179 @@ button.pyq-option:focus-visible {
 }
 
 .pyq-explanation {
-  margin-top: 0.65rem;
-  padding-top: 0.65rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
   border-top: 1px dashed var(--border);
 }
 
-.pyq-explanation h4 {
+.pyq-explanation__head {
+  margin: 0;
+}
+
+.pyq-explanation__toggle {
   display: flex;
   align-items: center;
-  gap: 0.36rem;
-  margin: 0 0 0.25rem;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #f0dcc0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fff9f0 0%, #fffdf8 100%);
   color: var(--navy);
   font-family: var(--font-sans);
-  font-size: 0.73rem;
+  font-size: 0.87rem;
   font-weight: 700;
-  letter-spacing: 0;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
 }
 
-.pyq-explanation h4 svg {
-  width: 0.92rem;
-  height: 0.92rem;
+.pyq-explanation__toggle:hover {
+  border-color: var(--saffron);
+  box-shadow: 0 6px 16px -12px rgba(168, 94, 19, 0.45);
+}
+
+.pyq-explanation__toggle:focus-visible {
+  outline: 2px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+.pyq-explanation__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f39a36, #ffbe6a);
+  color: #fff;
+  box-shadow: 0 4px 10px -6px rgba(168, 94, 19, 0.7);
+}
+
+.pyq-explanation__icon svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.pyq-explanation__label {
+  flex: 1;
+  min-width: 0;
+}
+
+.pyq-explanation__chevron {
+  display: inline-flex;
   flex: none;
   color: var(--saffron-700);
+  transition: transform 0.2s ease;
 }
 
-.pyq-explanation p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.77rem;
-  line-height: 1.65;
+.pyq-explanation__chevron svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.pyq-explanation.is-open .pyq-explanation__chevron {
+  transform: rotate(180deg);
+}
+
+.pyq-explanation.is-open .pyq-explanation__toggle {
+  border-color: #e6c79f;
+  border-radius: 12px 12px 0 0;
+  box-shadow: none;
+}
+
+.pyq-explanation__panel {
+  animation: pyq-explanation-in 0.22s ease;
+}
+
+.pyq-explanation__panel[hidden] {
+  display: none;
+}
+
+.pyq-explanation__paper {
+  position: relative;
+  padding: 1.05rem 1.15rem 1.05rem 1.35rem;
+  border: 1px solid #ead9be;
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+  background:
+    linear-gradient(90deg, rgba(243, 154, 54, 0.12) 0, rgba(243, 154, 54, 0.12) 4px, transparent 4px),
+    linear-gradient(180deg, #fffdf8 0%, #fffaf0 100%);
+  color: #223047;
+  font-size: clamp(0.92rem, 0.88rem + 0.2vw, 1rem);
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.pyq-explanation__para {
+  margin: 0 0 0.7rem;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.pyq-explanation__paper > :last-child {
+  margin-bottom: 0;
+}
+
+.pyq-explanation__heading {
+  margin: 0.85rem 0 0.4rem;
+  color: #142b4a;
+  font-family: var(--font-sans);
+  font-size: 1em;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.pyq-explanation__paper > .pyq-explanation__heading:first-child {
+  margin-top: 0;
+}
+
+.pyq-explanation__list {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.45rem 0 0.8rem;
+  padding-left: 1.25rem;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  list-style: disc;
+}
+
+.pyq-explanation__list li {
+  padding-left: 0.2rem;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.pyq-explanation__list li::marker {
+  color: var(--saffron-700);
+  font-weight: 700;
+}
+
+@keyframes pyq-explanation-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pyq-explanation__panel {
+    animation: none;
+  }
+
+  .pyq-explanation__chevron {
+    transition: none;
+  }
 }
 
 .pyq-review-card__foot {

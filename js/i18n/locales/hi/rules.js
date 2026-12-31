@@ -234,6 +234,8 @@
       "Correct answer": "सही उत्तर",
       "Your answer": "आपका उत्तर",
       "Explanation": "व्याख्या",
+      "Show explanation": "व्याख्या दिखाएँ",
+      "Hide explanation": "व्याख्या छिपाएँ",
       "Not answered": "उत्तर नहीं दिया",
       "Your answer is correct": "आपका उत्तर सही है",
       "No explanation is available for this question.": "इस प्रश्न के लिए व्याख्या उपलब्ध नहीं है।",
