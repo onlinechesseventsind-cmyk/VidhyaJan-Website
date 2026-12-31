@@ -1154,6 +1154,11 @@
     justify-content: center;
   }
 
+  .pyq-test__actions-left [data-skip-question] {
+    flex-basis: 100%;
+    order: 3;
+  }
+
   .pyq-config__actions .btn {
     flex-basis: 100%;
   }
@@ -1175,6 +1180,15 @@
   .pyq-match-code {
     grid-template-columns: repeat(var(--pyq-match-cols, 4), minmax(1.1rem, 1.55rem));
     column-gap: 0.45rem;
+  }
+
+  .pyq-statements__list {
+    padding-left: 1.5rem;
+    line-height: 1.6;
+  }
+
+  .pyq-statements__list li + li {
+    margin-top: 0.45rem;
   }
 
   .pyq-option__tag {

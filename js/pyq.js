@@ -113,6 +113,7 @@
     answers: {},
     optionOrders: {},
     explanationModalKey: null,
+    resultFilter: "all",
     startedAt: 0,
     finishedAt: 0,
     result: null
@@ -230,6 +231,7 @@
     state.answers = {};
     state.optionOrders = {};
     state.explanationModalKey = null;
+    state.resultFilter = "all";
   }
 
   function isBilingual(question) {
@@ -560,12 +562,50 @@
     </span>`;
   }
 
+  function parseStatementPrompt(raw) {
+    const text = String(raw || "").trim();
+    const first = /(?:^|\s)1[.)]\s+/.exec(text);
+    if (!first) return null;
+    const intro = text.slice(0, first.index).trim();
+    if (!intro || !/(?:कथन|statements?)/i.test(intro)) return null;
+
+    const rest = text.slice(first.index);
+    const instructionPattern = /(?:उपर्युक्त|उपरोक्त|Which\s+of\s+the\s+statements?|Choose\s+the\s+correct|Select\s+the\s+correct)/i;
+    const instructionMatch = instructionPattern.exec(rest);
+    if (!instructionMatch || instructionMatch.index <= 0) return null;
+    const statementsRaw = rest.slice(0, instructionMatch.index).trim();
+    const instruction = rest.slice(instructionMatch.index).trim();
+
+    const items = [];
+    const numberPattern = /(?:^|\s)(\d{1,2})[.)]\s*([\s\S]*?)(?=\s+\d{1,2}[.)]\s+|$)/g;
+    let numberMatch;
+    while ((numberMatch = numberPattern.exec(statementsRaw))) {
+      const itemText = numberMatch[2].trim();
+      if (itemText) items.push({ label: numberMatch[1], text: itemText });
+    }
+    if (items.length < 2 || items[0].label !== "1") return null;
+    return { intro, items, instruction };
+  }
+
   function promptHtml(item, lang, displayNumber) {
     const prefix = lang === "hi" ? `प्रश्न ${displayNumber}.` : `Q${displayNumber}.`;
     const text = localized(item.question.q, lang);
     const match = parseMatchPrompt(text);
-    if (!match) {
+    const statements = match ? null : parseStatementPrompt(text);
+    if (!match && !statements) {
       return `<p class="pyq-run-card__q">${html(prefix)} ${html(text)}</p>`;
+    }
+    if (statements) {
+      const startNumber = Number(statements.items[0].label);
+      const startAttr = startNumber > 1 ? ` start="${startNumber}"` : "";
+      return `
+        <div class="pyq-run-card__q pyq-statements">
+          <p class="pyq-statements__intro">${html(prefix)} ${html(statements.intro)}</p>
+          <ol class="pyq-statements__list"${startAttr}>
+            ${statements.items.map((entry) => `<li>${html(entry.text)}</li>`).join("")}
+          </ol>
+          ${statements.instruction ? `<p class="pyq-statements__instruction">${html(statements.instruction)}</p>` : ""}
+        </div>`;
     }
     const rowCount = Math.max(match.listI.length, match.listII.length);
     const cellHtml = (entry, kind) => {
@@ -638,6 +678,7 @@
           <div class="pyq-test__actions-left">
             <button class="btn btn--outline btn--sm" type="button" data-prev-question ${index === 0 ? "disabled" : ""}>${icon("chevron-left")} Previous</button>
             <button class="btn btn--ghost btn--sm" type="button" data-clear-answer ${state.answers[item.key] === undefined ? "disabled" : ""}>Clear answer</button>
+            <button class="btn btn--ghost btn--sm" type="button" data-skip-question>Skip question ${icon("skip-forward")}</button>
           </div>
           <div class="pyq-test__actions-right">
             ${index === state.questions.length - 1
@@ -951,6 +992,7 @@
       total: state.questions.length, correct: 0, wrong: 0, skipped: state.questions.length, percent: 0, timeSpent: 1
     };
     const title = result.percent >= 80 ? "Strong attempt" : result.percent >= 50 ? "A useful attempt" : "A clear place to begin";
+    const resultFilter = ["all", "correct", "wrong", "skipped"].includes(state.resultFilter) ? state.resultFilter : "all";
 
     app.innerHTML = `
       <section class="pyq-result" aria-labelledby="pyqResultTitle">
@@ -964,10 +1006,10 @@
             <h2 id="pyqResultTitle">${title}</h2>
             <p>${html(tr("You answered {correct} of {total} questions correctly in {time}. Review every answer and explanation below before your next attempt.", { correct: result.correct, total: result.total, time: formatTime(result.timeSpent) }))}</p>
             <div class="result-stats">
-              <div class="result-stat"><strong>${result.total}</strong><span>Total</span></div>
-              <div class="result-stat result-stat--correct"><strong>${result.correct}</strong><span>Correct</span></div>
-              <div class="result-stat result-stat--wrong"><strong>${result.wrong}</strong><span>Wrong</span></div>
-              <div class="result-stat result-stat--skipped"><strong>${result.skipped}</strong><span>Skipped</span></div>
+              <button class="result-stat${resultFilter === "all" ? " is-active" : ""}" type="button" data-result-filter="all" aria-pressed="${resultFilter === "all"}"><strong>${result.total}</strong><span>${html(tr("Total"))}</span></button>
+              <button class="result-stat result-stat--correct${resultFilter === "correct" ? " is-active" : ""}" type="button" data-result-filter="correct" aria-pressed="${resultFilter === "correct"}"><strong>${result.correct}</strong><span>${html(tr("Correct"))}</span></button>
+              <button class="result-stat result-stat--wrong${resultFilter === "wrong" ? " is-active" : ""}" type="button" data-result-filter="wrong" aria-pressed="${resultFilter === "wrong"}"><strong>${result.wrong}</strong><span>${html(tr("Wrong"))}</span></button>
+              <button class="result-stat result-stat--skipped${resultFilter === "skipped" ? " is-active" : ""}" type="button" data-result-filter="skipped" aria-pressed="${resultFilter === "skipped"}"><strong>${result.skipped}</strong><span>${html(tr("Skipped"))}</span></button>
             </div>
           </div>
         </div>
@@ -980,10 +1022,11 @@
           <div class="pyq-result__review-head">
             <p class="eyebrow">Answer key & review</p>
             <h2>Review every question</h2>
-            <p>Each question shows its exam, year and subject, and every answer includes an explanation.</p>
+            <p class="pyq-result__review-desc">Each question shows its exam, year and subject, and every answer includes an explanation.</p>
+            <p class="pyq-review-filter-status" data-review-filter-status aria-live="polite">${html(tr("Showing {count} of {total} questions", { count: resultFilter === "all" ? result.total : resultFilterCount(resultFilter), total: result.total }))}</p>
           </div>
-          <div class="pyq-review-list">
-            ${state.questions.map(reviewCardHtml).join("")}
+          <div class="pyq-review-list" data-result-review-list>
+            ${reviewListHtml(resultFilter)}
           </div>
         </div>
       </section>
@@ -1067,10 +1110,18 @@
     state.startedAt = Date.now();
     state.finishedAt = 0;
     state.result = null;
+    state.resultFilter = "all";
     state.stage = "test";
     render();
     scrollToApp();
     VC.toast(`Test started with ${shuffled.length} question${shuffled.length === 1 ? "" : "s"}.`);
+  }
+
+  function resultCategory(item) {
+    const selected = state.answers[item.key];
+    const isMcq = displayedOptions(item, "en").length > 0;
+    if (!isMcq || selected === undefined) return "skipped";
+    return selected === correctDisplayedIndex(item, "en") ? "correct" : "wrong";
   }
 
   function finishTest() {
@@ -1079,11 +1130,10 @@
     let wrong = 0;
     let skipped = 0;
     state.questions.forEach((item) => {
-      const selected = state.answers[item.key];
-      const isMcq = displayedOptions(item, "en").length > 0;
-      if (!isMcq || selected === undefined) skipped += 1;
-      else if (selected === correctDisplayedIndex(item, "en")) correct += 1;
-      else wrong += 1;
+      const category = resultCategory(item);
+      if (category === "correct") correct += 1;
+      else if (category === "wrong") wrong += 1;
+      else skipped += 1;
     });
     state.finishedAt = Date.now();
     state.result = {
@@ -1094,10 +1144,66 @@
       percent: total ? Math.round((correct / total) * 100) : 0,
       timeSpent: Math.max(1, Math.round((state.finishedAt - state.startedAt) / 1000))
     };
+    state.resultFilter = "all";
     state.stage = "result";
     render();
     scrollToApp();
     VC.toast("Test submitted. Review your answers and explanations below.");
+  }
+
+  function reviewListHtml(filter) {
+    const entries = state.questions
+      .map((item, index) => ({ item, index }))
+      .filter(({ item }) => filter === "all" || resultCategory(item) === filter);
+    if (!entries.length) {
+      return `<p class="pyq-review-empty">${html(tr("No questions match this filter. Choose another card above."))}</p>`;
+    }
+    const cards = entries.map(({ item, index }) => reviewCardHtml(item, index)).join("");
+    return cards;
+  }
+
+  function resultFilterCount(filter) {
+    if (filter === "all") return state.questions.length;
+    return state.questions.filter((item) => resultCategory(item) === filter).length;
+  }
+
+  function syncResultFilter() {
+    const filter = state.resultFilter || "all";
+    app.querySelectorAll("[data-result-filter]").forEach((button) => {
+      const active = button.dataset.resultFilter === filter;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    const list = app.querySelector("[data-result-review-list]");
+    if (list) list.innerHTML = reviewListHtml(filter);
+    const status = app.querySelector("[data-review-filter-status]");
+    if (status) {
+      status.textContent = tr("Showing {count} of {total} questions", {
+        count: resultFilterCount(filter),
+        total: state.questions.length
+      });
+    }
+  }
+
+  function setResultFilter(filter) {
+    state.resultFilter = ["all", "correct", "wrong", "skipped"].includes(filter) ? filter : "all";
+    syncResultFilter();
+  }
+
+  function skipQuestion() {
+    const item = state.questions[state.current];
+    if (!item) return;
+    delete state.answers[item.key];
+    const atEnd = state.current >= state.questions.length - 1;
+    if (!atEnd) {
+      state.current += 1;
+      render();
+      scrollToApp();
+      VC.toast(tr("Question skipped. You can review skipped questions after submitting."));
+    } else {
+      render();
+      VC.toast(tr("Question skipped. Submit the test to review skipped questions."));
+    }
   }
 
   function submitTest() {
@@ -1124,6 +1230,7 @@
     state.current = 0;
     state.result = null;
     state.explanationModalKey = null;
+    state.resultFilter = "all";
     state.stage = "configure";
     render();
     scrollToApp();
@@ -1178,6 +1285,7 @@
       state.optionOrders = {};
       state.result = null;
       state.explanationModalKey = null;
+      state.resultFilter = "all";
       render();
       scrollToApp();
       return;
@@ -1191,6 +1299,12 @@
 
     if (event.target.closest("[data-explanation-close]")) {
       closeExplanationModal();
+      return;
+    }
+
+    const resultFilterButton = event.target.closest("[data-result-filter]");
+    if (resultFilterButton) {
+      setResultFilter(resultFilterButton.dataset.resultFilter || "all");
       return;
     }
 
@@ -1234,6 +1348,11 @@
       return;
     }
 
+    if (event.target.closest("[data-skip-question]")) {
+      skipQuestion();
+      return;
+    }
+
     if (event.target.closest("[data-clear-answer]")) {
       const item = state.questions[state.current];
       if (item) {
@@ -1271,6 +1390,7 @@
       state.result = null;
       state.answers = {};
       state.explanationModalKey = null;
+      state.resultFilter = "all";
       render();
       scrollToApp();
     }

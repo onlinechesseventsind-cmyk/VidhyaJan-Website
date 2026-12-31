@@ -2814,7 +2814,8 @@ html[data-lang="hi"] .material-card__foot > span[lang="hi"] {
 }
 
 /* Matching questions are printed like a book: stem, two aligned lists, then instruction. */
-.pyq-match__intro {
+.pyq-match__intro,
+.pyq-statements__intro {
   margin: 0 0 0.55rem;
   color: var(--navy);
 }
@@ -2875,11 +2876,37 @@ html[data-lang="hi"] .material-card__foot > span[lang="hi"] {
   font-variant-numeric: tabular-nums;
 }
 
-.pyq-match__instruction {
+.pyq-match__instruction,
+.pyq-statements__instruction {
   margin: 0.6rem 0 0;
   color: var(--navy);
   font-weight: 700;
   line-height: 1.55;
+}
+
+/* Statement questions use a spaced, numbered book list instead of one crammed line. */
+.pyq-statements__list {
+  margin: 0.3rem 0 0.65rem;
+  padding-left: 1.75rem;
+  color: var(--text);
+  font-weight: 500;
+  line-height: 1.65;
+  list-style: decimal outside;
+}
+
+.pyq-statements__list li {
+  padding-left: 0.22rem;
+  overflow-wrap: anywhere;
+}
+
+.pyq-statements__list li + li {
+  margin-top: 0.55rem;
+}
+
+.pyq-statements__list li::marker {
+  color: var(--muted);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .pyq-match-code {
@@ -3337,11 +3364,31 @@ button.pyq-option:focus-visible {
   font-size: 1.35rem;
 }
 
-.pyq-result__review-head p:last-child {
+.pyq-result__review-head .pyq-result__review-desc {
   margin: 0;
   max-width: 78ch;
   color: var(--muted);
   font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.pyq-review-filter-status {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.pyq-review-empty {
+  margin: 0;
+  padding: 1.25rem 1rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.82rem;
   line-height: 1.6;
 }
 
@@ -4434,11 +4481,36 @@ button.pyq-option:focus-visible {
 }
 
 .result-stat {
+  --stat-accent: var(--blue);
+  display: block;
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
   padding: 0.9rem;
   border: 1px solid var(--border);
   border-radius: 11px;
   background: var(--surface);
+  color: inherit;
+  font: inherit;
   text-align: center;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+.result-stat:hover {
+  border-color: var(--stat-accent);
+  transform: translateY(-1px);
+}
+
+.result-stat:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.result-stat.is-active {
+  border-color: var(--stat-accent);
+  background: var(--surface-2);
+  box-shadow: 0 0 0 1px var(--stat-accent) inset;
 }
 
 .result-stat strong {
@@ -4451,6 +4523,18 @@ button.pyq-option:focus-visible {
 .result-stat span {
   color: var(--muted);
   font-size: 0.68rem;
+}
+
+.result-stat--correct {
+  --stat-accent: var(--green);
+}
+
+.result-stat--wrong {
+  --stat-accent: var(--red);
+}
+
+.result-stat--skipped {
+  --stat-accent: var(--muted);
 }
 
 .result-stat--correct strong {
