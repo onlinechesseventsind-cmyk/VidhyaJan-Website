@@ -520,6 +520,10 @@ window.VC_I18N_REGISTER && window.VC_I18N_REGISTER("hi", {
   "Yen": "येन",
   "You answered": "आपने उत्तर दिया",
   "Your answer:": "आपका उत्तर:",
-  "Yuan": "युआन"
+  "Yuan": "युआन",
+  "69th BPSC (Pre) 2023": "69वाँ BPSC (पूर्व) 2023",
+  "Bharatiya Itihas — Prachin Bharat": "भारतीय इतिहास — प्राचीन भारत",
+  "Bharatiya Itihas — Prachin Bharat — 69th BPSC (Pre) 2023": "भारतीय इतिहास — प्राचीन भारत — 69वाँ BPSC (पूर्व) 2023",
+  "Previous-year questions from the 69th BPSC (Pre) 2023 examination (General Studies), reproduced with detailed bilingual explanations. This set contains four questions, not the complete official paper.": "69वीं BPSC (पूर्व) 2023 परीक्षा (सामान्य अध्ययन) से पिछले वर्ष के प्रश्न, विस्तृत द्विभाषी स्पष्टीकरण के साथ पुन: प्रस्तुत किए गए। इस सेट में चार प्रश्न हैं, संपूर्ण आधिकारिक पेपर नहीं।"
 }
 });
