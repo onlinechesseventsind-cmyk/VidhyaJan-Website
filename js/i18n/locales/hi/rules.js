@@ -490,6 +490,7 @@
       // NCERT library and reader generated strings.
       { pattern: /^Choose a subject in Class (\d+)$/, replacement: "कक्षा $1 में एक विषय चुनें" },
       { pattern: /^Showing (\d+) of (\d+) files$/, replacement: "$2 में से $1 फ़ाइलें दिखाई जा रही हैं" },
+      { pattern: /^Showing (\d+) of (\d+) subjects$/, replacement: "$2 में से $1 विषय दिखाए जा रहे हैं" },
       {
         pattern: /^(\d+) files in (.+)$/,
         replace: function (text) {

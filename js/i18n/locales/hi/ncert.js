@@ -547,6 +547,11 @@ window.VC_I18N_REGISTER && window.VC_I18N_REGISTER("hi", {
   "Pick a class to see its subjects and the NCERT volume used for each one.": "प्रत्येक कक्षा के विषय और उसके लिए प्रयुक्त NCERT खंड देखने के लिए एक कक्षा चुनें।",
   "Read NCERT PDF Online — Vidhyajan Classes": "NCERT PDF ऑनलाइन पढ़ें - Vidhyajan Classes",
   "Subjects loading…": "विषय लोड हो रहे हैं…",
-  "This class at a glance": "यह कक्षा एक नज़र में"
+  "This class at a glance": "यह कक्षा एक नज़र में",
+  "Search subjects in this class": "इस कक्षा में विषय खोजें",
+  "Search subjects (e.g. Science, Hindi)": "विषय खोजें (जैसे विज्ञान, हिंदी)",
+  "Clear subject search": "विषय खोज साफ़ करें",
+  "No subjects match your search": "आपकी खोज से कोई विषय मेल नहीं खाता",
+  "Try a different subject name or clear the search.": "कोई दूसरा विषय नाम आज़माएँ या खोज साफ़ करें।"
 }
 });

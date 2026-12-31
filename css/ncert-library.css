@@ -73,6 +73,99 @@
 
 /* ---------- Subject cards (class page) ---------- */
 
+.class-search {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.7rem 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.class-search__field {
+  position: relative;
+  flex: 1 1 320px;
+  max-width: 560px;
+}
+
+.class-search__icon {
+  position: absolute;
+  top: 50%;
+  left: 0.9rem;
+  display: inline-flex;
+  transform: translateY(-50%);
+  color: var(--muted-2);
+  pointer-events: none;
+}
+
+.class-search__icon svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.class-search input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.6rem 2.8rem 0.6rem 2.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-xs);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.class-search input::placeholder {
+  color: var(--muted-2);
+}
+
+.class-search input:focus {
+  border-color: var(--blue);
+  outline: 2px solid rgba(36, 87, 167, 0.25);
+  outline-offset: 1px;
+  box-shadow: var(--shadow-sm);
+}
+
+.class-search input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.class-search__clear {
+  position: absolute;
+  top: 50%;
+  right: 0.45rem;
+  display: inline-grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  transform: translateY(-50%);
+}
+
+.class-search__clear:hover {
+  background: var(--blue-50);
+  color: var(--navy);
+}
+
+.class-search__clear svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.class-search__count {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 .library-subject-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
@@ -1097,6 +1190,10 @@ body[data-reader] .site-footer {
 /* ---------- Responsive ---------- */
 
 @media (max-width: 900px) {
+  .class-search__field {
+    max-width: none;
+  }
+
   .chapter-toolbar__tools {
     width: 100%;
     justify-content: space-between;
@@ -1184,6 +1281,14 @@ body[data-reader] .site-footer {
 }
 
 @media (max-width: 700px) {
+  .class-search {
+    align-items: stretch;
+  }
+
+  .class-search__field {
+    flex-basis: 100%;
+  }
+
   .chapter-toolbar__tools {
     align-items: stretch;
     flex-direction: column;

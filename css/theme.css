@@ -646,8 +646,14 @@
     background: rgba(255, 255, 255, 0.08);
   }
 
+  html[data-theme="dark"] .class-search input:focus,
   html[data-theme="dark"] .chapter-filter input:focus {
     outline-color: rgba(116, 174, 248, 0.35);
+  }
+
+  html[data-theme="dark"] .class-search__clear:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
   }
 
   html[data-theme="dark"] .chapter-row:hover {

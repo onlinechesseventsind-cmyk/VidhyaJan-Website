@@ -85,9 +85,25 @@
           </div>
         </div>
 
+        <div class="class-search" id="ncertSubjectSearchWrap" role="search" aria-label="Search subjects in this class" hidden>
+          <div class="class-search__field">
+            <span class="class-search__icon" data-icon="search"></span>
+            <label class="sr-only" for="ncertSubjectSearch">Search subjects in this class</label>
+            <input id="ncertSubjectSearch" type="search" placeholder="Search subjects (e.g. Science, Hindi)" autocomplete="off" spellcheck="false">
+            <button class="class-search__clear" id="ncertSubjectSearchClear" type="button" aria-label="Clear subject search" hidden><span data-icon="close"></span></button>
+          </div>
+          <p class="class-search__count" id="ncertSubjectSearchCount" aria-live="polite"></p>
+        </div>
+
         <div class="search-filters" id="ncertStreamFilters" role="group" aria-label="Filter subjects by stream" hidden></div>
 
         <div class="hub-grid" id="ncertSubjectGrid"></div>
+
+        <div class="empty-state" id="ncertSubjectSearchEmpty" hidden>
+          <span data-icon="search"></span>
+          <h3>No subjects match your search</h3>
+          <p>Try a different subject name or clear the search.</p>
+        </div>
 
         <div class="empty-state" id="ncertSubjectEmpty" hidden>
           <span data-icon="search"></span>

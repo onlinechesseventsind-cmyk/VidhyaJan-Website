@@ -30,9 +30,22 @@
 
   function subjectCard(libraryClass, subject) {
     const title = subject.name;
+    const search = [
+      title,
+      subject.id,
+      subject.book,
+      subject.stream,
+      subject.medium,
+      "Class " + libraryClass.id,
+      "Official NCERT textbook",
+      "NCERT link",
+      "PDF"
+    ]
+      .filter(Boolean)
+      .join(" · ");
     if (URLs.isExternalSubject(subject)) {
       return `
-      <a class="library-subject-card library-subject-card--external" href="${html(subject.href)}" target="_blank" rel="noopener" data-accent="${html(subject.accent || "saffron")}" data-subject="${html(subject.id)}" aria-label="${html(title)} — open on the official NCERT portal (opens in a new tab)">
+      <a class="library-subject-card library-subject-card--external" href="${html(subject.href)}" target="_blank" rel="noopener" data-accent="${html(subject.accent || "saffron")}" data-subject="${html(subject.id)}" data-search="${html(search)}" aria-label="${html(title)} — open on the official NCERT portal (opens in a new tab)">
         <span class="library-subject-card__top">
           <span class="library-subject-card__icon">${VC.icon(subject.icon || "external-link")}</span>
           <span class="badge badge--saffron">NCERT link</span>
@@ -51,7 +64,7 @@
     }
     const stats = URLs.summary.subject(subject);
     return `
-      <a class="library-subject-card" href="${html(URLs.href.chapters(libraryClass.id, subject.id))}" data-accent="${html(subject.accent || "blue")}" data-subject="${html(subject.id)}">
+      <a class="library-subject-card" href="${html(URLs.href.chapters(libraryClass.id, subject.id))}" data-accent="${html(subject.accent || "blue")}" data-subject="${html(subject.id)}" data-search="${html(search)}">
         <span class="library-subject-card__top">
           <span class="library-subject-card__icon">${VC.icon(subject.icon || "book-open")}</span>
           <span class="badge badge--neutral">Class ${html(libraryClass.id)}</span>

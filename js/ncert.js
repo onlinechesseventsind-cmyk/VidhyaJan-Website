@@ -55,14 +55,73 @@
     const isHindiEdition = subject.medium === "Hindi" && subject.name !== "Hindi";
     const title = isHindiEdition ? `${subject.name} (Hindi)` : subject.name;
     const meta = [subject.stream, subject.book].filter(Boolean).join(" · ");
+    const search = [title, subject.name, subject.id, subject.book, subject.stream, subject.medium, `Class ${entry.id}`]
+      .filter(Boolean)
+      .join(" · ");
     return `
-      <a class="subject-link-card" href="${html(subject.href || data.official.url)}" target="_blank" rel="noopener" data-stream="${html(subject.stream || "")}">
+      <a class="subject-link-card" href="${html(subject.href || data.official.url)}" target="_blank" rel="noopener" data-stream="${html(subject.stream || "")}" data-search="${html(search)}">
         <span class="subject-link-card__icon">${VC.icon(subject.icon || "book-open")}</span>
         <span class="subject-link-card__body">
           <h4>${html(title)}</h4>
           <p>${html(meta)}</p>
         </span>
       </a>`;
+  }
+
+  function initSubjectSearch(grid, view) {
+    const wrap = view.search;
+    const input = view.searchInput;
+    const count = view.searchCount;
+    const clear = view.searchClear;
+    const empty = view.searchEmpty;
+    if (!wrap || !input) return;
+
+    const cards = Array.from(grid.children).filter((node) => node.nodeType === 1);
+    const entries = cards.map((card) => {
+      const raw = card.dataset.search || "";
+      const hindi = typeof VC.translateText === "function" ? VC.translateText(raw, "hi") : "";
+      return { card, raw: raw.toLowerCase(), hindi: hindi.toLowerCase() };
+    });
+
+    function apply() {
+      const query = input.value.trim().toLowerCase();
+      const tokens = query.split(/\s+/).filter(Boolean);
+      let shown = 0;
+      entries.forEach(({ card, raw, hindi }) => {
+        const haystack = `${raw} ${hindi} ${(card.textContent || "").toLowerCase()}`;
+        const match = tokens.every((token) => haystack.includes(token));
+        card.hidden = !match;
+        if (match) shown += 1;
+      });
+      if (clear) clear.hidden = !query;
+      if (count) {
+        count.textContent = query
+          ? `Showing ${shown} of ${cards.length} subjects`
+          : `${cards.length} subject${cards.length === 1 ? "" : "s"}`;
+      }
+      if (empty) empty.hidden = !query || shown > 0;
+    }
+
+    wrap.hidden = false;
+    input.value = "";
+    input.addEventListener("input", apply);
+    input.addEventListener("search", apply);
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && input.value) {
+        event.preventDefault();
+        input.value = "";
+        apply();
+      }
+    });
+    if (clear) {
+      clear.addEventListener("click", () => {
+        input.value = "";
+        apply();
+        input.focus();
+      });
+    }
+    document.addEventListener("vc:languagechange", apply);
+    apply();
   }
 
   function initHub() {
@@ -95,6 +154,11 @@
       asideMode: document.getElementById("ncertAsideMode"),
       empty: document.getElementById("ncertSubjectEmpty"),
       filters: document.getElementById("ncertStreamFilters"),
+      search: document.getElementById("ncertSubjectSearchWrap"),
+      searchInput: document.getElementById("ncertSubjectSearch"),
+      searchClear: document.getElementById("ncertSubjectSearchClear"),
+      searchCount: document.getElementById("ncertSubjectSearchCount"),
+      searchEmpty: document.getElementById("ncertSubjectSearchEmpty"),
       related: document.getElementById("ncertRelated"),
       relatedGrid: document.getElementById("ncertRelatedGrid")
     };
@@ -111,6 +175,8 @@
       if (view.stage) view.stage.textContent = "—";
       if (view.heading) view.heading.textContent = "Nothing listed for this class";
       grid.hidden = true;
+      if (view.search) view.search.hidden = true;
+      if (view.searchEmpty) view.searchEmpty.hidden = true;
       if (view.empty) view.empty.hidden = false;
       return;
     }
@@ -158,6 +224,11 @@
           });
         });
       }
+    }
+
+    const classId = Number(entry.id);
+    if (classId >= 4 && classId <= 12) {
+      initSubjectSearch(grid, view);
     }
 
     if (view.related && view.relatedGrid && group) {
