@@ -111,7 +111,8 @@
     questions: [],
     current: 0,
     answers: {},
-    openExplanations: new Set(),
+    optionOrders: {},
+    explanationModalKey: null,
     startedAt: 0,
     finishedAt: 0,
     result: null
@@ -227,7 +228,8 @@
     state.result = null;
     state.current = 0;
     state.answers = {};
-    state.openExplanations = new Set();
+    state.optionOrders = {};
+    state.explanationModalKey = null;
   }
 
   function isBilingual(question) {
@@ -256,6 +258,24 @@
       return Array.isArray(source) ? source.map((option) => localized(option, lang)) : [];
     }
     return [];
+  }
+
+  function optionOrderFor(item, count) {
+    const previous = state.optionOrders && state.optionOrders[item.key];
+    if (Array.isArray(previous) && previous.length === count) return previous;
+    return Array.from({ length: count }, (_, index) => index);
+  }
+
+  function displayedOptions(item, lang) {
+    const options = optionsFor(item.question, lang);
+    const order = optionOrderFor(item, options.length);
+    return order.map((index) => options[index]);
+  }
+
+  function correctDisplayedIndex(item, lang) {
+    const options = optionsFor(item.question, lang);
+    const order = optionOrderFor(item, options.length);
+    return order.indexOf(Number(item.question.answer));
   }
 
   function activeLang() {
@@ -478,13 +498,106 @@
       </section>`;
   }
 
+  function parseMatchPrompt(raw) {
+    const text = String(raw || "").trim();
+    const listOne = /(?:सूची[\s-]*I|List[\s-]*I)\s*:/i.exec(text);
+    if (!listOne) return null;
+    const afterListOne = text.slice(listOne.index + listOne[0].length);
+    const listTwo = /(?:सूची[\s-]*II|List[\s-]*II)\s*:/i.exec(afterListOne);
+    if (!listTwo) return null;
+    const listTwoIndex = listOne.index + listOne[0].length + listTwo.index;
+
+    const intro = text.slice(0, listOne.index).trim();
+    const firstRaw = text.slice(listOne.index + listOne[0].length, listTwoIndex).trim();
+    const afterSecond = text.slice(listTwoIndex + listTwo[0].length).trim();
+    const instructionMatch = /(?:नीचे\s+दिए\s+गए|Select\s+the\s+correct|Choose\s+the\s+correct|Which\s+of\s+the\s+following)[\s\S]*$/i.exec(afterSecond);
+    const secondRaw = (instructionMatch ? afterSecond.slice(0, instructionMatch.index) : afterSecond).trim();
+    const instruction = instructionMatch ? instructionMatch[0].trim() : "";
+
+    const listI = [];
+    const letterPattern = /\(([a-z])\)\s*([\s\S]*?)(?=\s*\([a-z]\)\s*|$)/gi;
+    let letterMatch;
+    while ((letterMatch = letterPattern.exec(firstRaw))) {
+      const itemText = letterMatch[2].replace(/[।.;,\s]+$/u, "").trim();
+      if (itemText) listI.push({ label: letterMatch[1].toLowerCase(), text: itemText });
+    }
+
+    const listII = [];
+    const numberPattern = /(?:^|\s)(\d{1,2})[.)]\s*([\s\S]*?)(?=\s+\d{1,2}[.)]\s+|$)/g;
+    let numberMatch;
+    while ((numberMatch = numberPattern.exec(secondRaw))) {
+      const itemText = numberMatch[2].replace(/[।.;,\s]+$/u, "").trim();
+      if (itemText) listII.push({ label: numberMatch[1], text: itemText });
+    }
+
+    if (listI.length < 2 || listII.length < 2) return null;
+    return {
+      intro,
+      listITitle: listOne[0].replace(/\s*:\s*$/, "").trim(),
+      listIITitle: listTwo[0].replace(/\s*:\s*$/, "").trim(),
+      listI,
+      listII,
+      instruction
+    };
+  }
+
+  function parseMatchCode(raw) {
+    const text = String(raw || "").trim();
+    const match = /^([a-d](?:\s+[a-d]){1,3})\s*[—–:-]\s*(\d+(?:\s+\d+){1,3})$/i.exec(text);
+    if (!match) return null;
+    const labels = match[1].trim().split(/\s+/);
+    const values = match[2].trim().split(/\s+/);
+    if (labels.length !== values.length || labels.length < 2) return null;
+    return { labels, values };
+  }
+
+  function optionTextHtml(option) {
+    const code = parseMatchCode(option);
+    if (!code) return html(option);
+    return `<span class="pyq-match-code" style="--pyq-match-cols:${code.labels.length}" role="img" aria-label="${html(String(option))}">
+      ${code.labels.map((label) => `<span class="pyq-match-code__label">${html(label)}</span>`).join("")}
+      ${code.values.map((value) => `<span class="pyq-match-code__value">${html(value)}</span>`).join("")}
+    </span>`;
+  }
+
   function promptHtml(item, lang, displayNumber) {
     const prefix = lang === "hi" ? `प्रश्न ${displayNumber}.` : `Q${displayNumber}.`;
-    return `<p class="pyq-run-card__q">${html(prefix)} ${html(localized(item.question.q, lang))}</p>`;
+    const text = localized(item.question.q, lang);
+    const match = parseMatchPrompt(text);
+    if (!match) {
+      return `<p class="pyq-run-card__q">${html(prefix)} ${html(text)}</p>`;
+    }
+    const rowCount = Math.max(match.listI.length, match.listII.length);
+    const cellHtml = (entry, kind) => {
+      if (!entry) return "";
+      const label = kind === "letter" ? `(${html(entry.label)})` : `${html(entry.label)}.`;
+      return `<span class="pyq-match__label">${label}</span> <span class="pyq-match__text">${html(entry.text)}</span>`;
+    };
+    const rows = Array.from({ length: rowCount }, (_, rowIndex) => `
+      <tr>
+        <td>${cellHtml(match.listI[rowIndex], "letter")}</td>
+        <td>${cellHtml(match.listII[rowIndex], "number")}</td>
+      </tr>`).join("");
+    return `
+      <div class="pyq-run-card__q pyq-match">
+        <p class="pyq-match__intro">${html(prefix)} ${html(match.intro)}</p>
+        <div class="pyq-match__table-wrap">
+          <table class="pyq-match__table" aria-label="${html(match.intro || match.listITitle)}">
+            <thead>
+              <tr>
+                <th scope="col">${html(match.listITitle)}</th>
+                <th scope="col">${html(match.listIITitle)}</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+        ${match.instruction ? `<p class="pyq-match__instruction">${html(match.instruction)}</p>` : ""}
+      </div>`;
   }
 
   function testOptionsHtml(item, lang) {
-    const options = optionsFor(item.question, lang);
+    const options = displayedOptions(item, lang);
     if (!options.length) {
       return `<p class="pyq-descriptive-note">${icon("file-text")} This is a descriptive practice question. Write your answer, then submit to compare the answer outline.</p>`;
     }
@@ -495,7 +608,7 @@
           const active = selected === optionIndex;
           return `<button class="pyq-option${active ? " is-selected" : ""}" type="button" data-option-index="${optionIndex}" aria-pressed="${active}">
             <span class="pyq-option__letter">${String.fromCharCode(65 + optionIndex)}</span>
-            <span class="pyq-option__text">${html(option)}</span>
+            <span class="pyq-option__text">${optionTextHtml(option)}</span>
           </button>`;
         }).join("")}
       </div>`;
@@ -599,11 +712,11 @@
   }
 
   function reviewOptionsHtml(item, lang, selected) {
-    const options = optionsFor(item.question, lang);
+    const options = displayedOptions(item, lang);
     if (!options.length) {
       return `<p class="pyq-descriptive-note">${icon("edit")} Descriptive practice question — compare your written answer with the outline below.</p>`;
     }
-    const correct = Number(item.question.answer);
+    const correct = correctDisplayedIndex(item, lang);
     return `
       <div class="pyq-option-list is-review" aria-label="Answer options and correct answer">
         ${options.map((option, optionIndex) => {
@@ -620,7 +733,7 @@
           }
           return `<div class="${cls}">
             <span class="pyq-option__letter">${String.fromCharCode(65 + optionIndex)}</span>
-            <span class="pyq-option__text">${html(option)}</span>
+            <span class="pyq-option__text">${optionTextHtml(option)}</span>
             ${tag}
           </div>`;
         }).join("")}
@@ -725,16 +838,10 @@
   }
 
   function reviewAnswerHtml(item, lang, selected) {
-    const options = optionsFor(item.question, lang);
-    const correctIndex = Number(item.question.answer);
+    const options = displayedOptions(item, lang);
+    const correctIndex = correctDisplayedIndex(item, lang);
     const correctText = options[correctIndex] || "";
-    const explanation = localized(item.question.explanation, lang) || localized(item.question.answerOutline, lang) || "";
     const isHindi = lang === "hi";
-    const explanationOpen = state.openExplanations.has(item.key);
-    const panelId = `pyq-explanation-${String(item.key).replace(/[^a-zA-Z0-9_-]+/g, "-")}`;
-    const explanationMarkup = explanation
-      ? explanationBodyHtml(explanation)
-      : `<p class="pyq-explanation__para">${html(isHindi ? "इस प्रश्न के लिए व्याख्या उपलब्ध नहीं है।" : "No explanation is available for this question.")}</p>`;
     let answerStatus = "";
 
     if (options.length) {
@@ -743,32 +850,27 @@
       } else if (selected === correctIndex) {
         answerStatus = `<span class="pyq-answer-status is-correct">${icon("check")} ${isHindi ? "आपका उत्तर सही है" : "Your answer is correct"}</span>`;
       } else {
-        answerStatus = `<span class="pyq-answer-status is-wrong">${icon("x-circle")} ${isHindi ? "आपका उत्तर" : "Your answer"}: ${String.fromCharCode(65 + selected)}. ${html(options[selected] || "")}</span>`;
+        answerStatus = `<span class="pyq-answer-status is-wrong">${icon("x-circle")} ${isHindi ? "आपका उत्तर" : "Your answer"}: ${String.fromCharCode(65 + selected)}. ${optionTextHtml(options[selected] || "")}</span>`;
       }
     }
 
     const answerLabel = isHindi ? "सही उत्तर" : "Correct answer";
     const explanationLabel = isHindi ? "व्याख्या" : "Explanation";
     const answerBody = options.length
-      ? `<div class="pyq-answer-block__correct">${icon("check-circle")}<div><strong>${answerLabel}:</strong> <span>${String.fromCharCode(65 + correctIndex)}. ${html(correctText)}</span></div></div>${answerStatus}`
+      ? `<div class="pyq-answer-block__correct">${icon("check-circle")}<div><strong>${answerLabel}:</strong> <span>${String.fromCharCode(65 + correctIndex)}. ${optionTextHtml(correctText)}</span></div></div>${answerStatus}`
       : `<div class="pyq-answer-block__correct">${icon("file-text")}<div><strong>${isHindi ? "उत्तर रूपरेखा" : "Answer outline"}</strong></div></div>`;
 
     return `
       <div class="pyq-answer-block">
         ${answerBody}
-        <div class="pyq-explanation${explanationOpen ? " is-open" : ""}" data-explanation data-explanation-key="${html(item.key)}">
+        <div class="pyq-explanation" data-explanation>
           <h4 class="pyq-explanation__head">
-            <button class="pyq-explanation__toggle" type="button" data-explanation-toggle aria-expanded="${explanationOpen}" aria-controls="${panelId}" aria-label="${html(tr(explanationOpen ? "Hide explanation" : "Show explanation"))}" data-label-open="${html(tr("Show explanation"))}" data-label-close="${html(tr("Hide explanation"))}">
+            <button class="pyq-explanation__toggle" type="button" data-explanation-open="${html(item.key)}" aria-haspopup="dialog" aria-label="${html(tr("Show explanation"))}">
               <span class="pyq-explanation__icon">${icon("lightbulb")}</span>
               <span class="pyq-explanation__label">${html(explanationLabel)}</span>
-              <span class="pyq-explanation__chevron">${icon("chevron-down")}</span>
+              <span class="pyq-explanation__pop">${icon("maximize")}</span>
             </button>
           </h4>
-          <div class="pyq-explanation__panel" id="${panelId}"${explanationOpen ? "" : " hidden"}>
-            <div class="pyq-explanation__paper">
-              ${explanationMarkup}
-            </div>
-          </div>
         </div>
       </div>`;
   }
@@ -776,8 +878,8 @@
   function reviewCardHtml(item, index) {
     const lang = activeLang();
     const selected = state.answers[item.key];
-    const isMcq = optionsFor(item.question, "en").length > 0;
-    const isCorrect = isMcq && selected !== undefined && selected === Number(item.question.answer);
+    const isMcq = displayedOptions(item, lang).length > 0;
+    const isCorrect = isMcq && selected !== undefined && selected === correctDisplayedIndex(item, lang);
     const statusClass = !isMcq
       ? "badge--neutral"
       : selected === undefined
@@ -804,6 +906,43 @@
           <a href="${html(item.paper.sourceUrl)}" target="_blank" rel="noopener">${html(item.paper.sourceName || "Official source")} ${icon("external-link")}</a>
         </div>
       </article>`;
+  }
+
+  function explanationModalHtml() {
+    if (!state.explanationModalKey) return "";
+    const item = state.questions.find((entry) => entry.key === state.explanationModalKey);
+    if (!item) return "";
+    const lang = activeLang();
+    const isHindi = lang === "hi";
+    const explanation = localized(item.question.explanation, lang) || localized(item.question.answerOutline, lang) || "";
+    const body = explanation
+      ? explanationBodyHtml(explanation)
+      : `<p class="pyq-explanation__para">${html(isHindi ? "इस प्रश्न के लिए व्याख्या उपलब्ध नहीं है।" : "No explanation is available for this question.")}</p>`;
+    const index = state.questions.indexOf(item);
+    const meta = [
+      tr("Question {number}", { number: index + 1 }),
+      tr(item.paper.subject),
+      tr(item.paper.examLabel)
+    ].filter(Boolean).map(html).join(" · ");
+    return `
+      <div class="pyq-explanation-modal" data-explanation-modal>
+        <div class="pyq-explanation-modal__backdrop" data-explanation-close aria-hidden="true"></div>
+        <div class="pyq-explanation-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="pyqExplanationModalTitle" tabindex="-1">
+          <div class="pyq-explanation-modal__head">
+            <span class="pyq-explanation-modal__icon">${icon("lightbulb")}</span>
+            <div class="pyq-explanation-modal__titles">
+              <h3 id="pyqExplanationModalTitle">${html(tr("Explanation"))}</h3>
+              <p class="pyq-explanation-modal__meta">${meta}</p>
+            </div>
+            <button class="pyq-explanation-modal__close" type="button" data-explanation-close aria-label="${html(tr("Close explanation"))}">${icon("close")}</button>
+          </div>
+          <div class="pyq-explanation-modal__body">
+            <div class="pyq-explanation__paper">
+              ${body}
+            </div>
+          </div>
+        </div>
+      </div>`;
   }
 
   function renderResult() {
@@ -847,7 +986,12 @@
             ${state.questions.map(reviewCardHtml).join("")}
           </div>
         </div>
-      </section>`;
+      </section>
+      ${explanationModalHtml()}`;
+  }
+
+  function syncExplanationModalLock() {
+    document.body.classList.toggle("pyq-modal-open", !!state.explanationModalKey);
   }
 
   function render() {
@@ -855,6 +999,25 @@
     else if (state.stage === "test") renderTest();
     else if (state.stage === "result") renderResult();
     else renderExams();
+    syncExplanationModalLock();
+  }
+
+  function openExplanationModal(key) {
+    if (!key) return;
+    state.explanationModalKey = key;
+    render();
+    const dialog = app.querySelector(".pyq-explanation-modal__dialog");
+    if (dialog) dialog.focus({ preventScroll: true });
+  }
+
+  function closeExplanationModal() {
+    const key = state.explanationModalKey;
+    if (!key) return;
+    state.explanationModalKey = null;
+    render();
+    const triggers = Array.from(app.querySelectorAll("[data-explanation-open]"));
+    const trigger = triggers.find((element) => element.dataset.explanationOpen === key);
+    if (trigger) trigger.focus({ preventScroll: true });
   }
 
   function scrollToApp() {
@@ -868,12 +1031,37 @@
     scrollToApp();
   }
 
+  function shuffledOptionOrder(item, previousOrders) {
+    const total = optionsFor(item.question, "en").length || optionsFor(item.question, "hi").length;
+    const base = Array.from({ length: total }, (_, index) => index);
+    if (total < 2) return base;
+    const answer = Number(item.question.answer);
+    const previous = previousOrders ? previousOrders[item.key] : null;
+    const previousCorrect = Array.isArray(previous) ? previous.indexOf(answer) : -1;
+    let order = shuffleList(base);
+    for (let attempt = 0; attempt < 16; attempt += 1) {
+      const sameOrder = Array.isArray(previous)
+        && previous.length === total
+        && order.every((value, index) => value === previous[index]);
+      const sameCorrect = previousCorrect !== -1 && order.indexOf(answer) === previousCorrect;
+      if (!sameOrder && !sameCorrect) break;
+      order = shuffleList(base);
+    }
+    return order;
+  }
+
   function startTest() {
     const selected = selectedQuestions();
     if (!selected.length) return;
     const shuffled = shuffleWithinSubjects(selected, state.questions);
+    const previousOrders = state.optionOrders || {};
+    const nextOrders = {};
+    shuffled.forEach((item) => {
+      nextOrders[item.key] = shuffledOptionOrder(item, previousOrders);
+    });
+    state.optionOrders = nextOrders;
     state.questions = shuffled;
-    state.openExplanations = new Set();
+    state.explanationModalKey = null;
     state.current = 0;
     state.answers = {};
     state.startedAt = Date.now();
@@ -892,9 +1080,9 @@
     let skipped = 0;
     state.questions.forEach((item) => {
       const selected = state.answers[item.key];
-      const isMcq = optionsFor(item.question, "en").length > 0;
+      const isMcq = displayedOptions(item, "en").length > 0;
       if (!isMcq || selected === undefined) skipped += 1;
-      else if (selected === Number(item.question.answer)) correct += 1;
+      else if (selected === correctDisplayedIndex(item, "en")) correct += 1;
       else wrong += 1;
     });
     state.finishedAt = Date.now();
@@ -935,7 +1123,7 @@
     state.answers = {};
     state.current = 0;
     state.result = null;
-    state.openExplanations = new Set();
+    state.explanationModalKey = null;
     state.stage = "configure";
     render();
     scrollToApp();
@@ -987,29 +1175,22 @@
       state.exam = null;
       state.questions = [];
       state.answers = {};
+      state.optionOrders = {};
       state.result = null;
-      state.openExplanations = new Set();
+      state.explanationModalKey = null;
       render();
       scrollToApp();
       return;
     }
 
-    const explanationToggle = event.target.closest("[data-explanation-toggle]");
-    if (explanationToggle) {
-      const wrapper = explanationToggle.closest("[data-explanation]");
-      const key = wrapper ? wrapper.dataset.explanationKey : "";
-      const panel = document.getElementById(explanationToggle.getAttribute("aria-controls") || "");
-      const willOpen = explanationToggle.getAttribute("aria-expanded") !== "true";
-      explanationToggle.setAttribute("aria-expanded", String(willOpen));
-      explanationToggle.setAttribute("aria-label", willOpen
-        ? (explanationToggle.dataset.labelClose || "")
-        : (explanationToggle.dataset.labelOpen || ""));
-      if (wrapper) wrapper.classList.toggle("is-open", willOpen);
-      if (panel) panel.hidden = !willOpen;
-      if (key) {
-        if (willOpen) state.openExplanations.add(key);
-        else state.openExplanations.delete(key);
-      }
+    const explanationOpener = event.target.closest("[data-explanation-open]");
+    if (explanationOpener) {
+      openExplanationModal(explanationOpener.dataset.explanationOpen || "");
+      return;
+    }
+
+    if (event.target.closest("[data-explanation-close]")) {
+      closeExplanationModal();
       return;
     }
 
@@ -1089,9 +1270,37 @@
       state.stage = "configure";
       state.result = null;
       state.answers = {};
-      state.openExplanations = new Set();
+      state.explanationModalKey = null;
       render();
       scrollToApp();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (!state.explanationModalKey) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeExplanationModal();
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const modal = app.querySelector("[data-explanation-modal]");
+    const dialog = modal && modal.querySelector(".pyq-explanation-modal__dialog");
+    if (!dialog) return;
+    const focusables = Array.from(dialog.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+    if (!focusables.length) {
+      event.preventDefault();
+      dialog.focus();
+      return;
+    }
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
     }
   });
 
@@ -1101,6 +1310,10 @@
       return;
     }
     render();
+    if (state.explanationModalKey) {
+      const dialog = app.querySelector(".pyq-explanation-modal__dialog");
+      if (dialog) dialog.focus({ preventScroll: true });
+    }
   });
 
   // Deep links from search and the homepage preview open the test builder

@@ -763,28 +763,26 @@
     box-shadow: 0 8px 20px -14px rgba(0, 0, 0, 0.9);
   }
 
-  html[data-theme="dark"] .pyq-explanation.is-open .pyq-explanation__toggle {
-    border-color: #5a4a30;
-  }
-
-  html[data-theme="dark"] .pyq-explanation__chevron {
+  html[data-theme="dark"] .pyq-explanation__pop {
     color: #f4b46c;
   }
 
-  html[data-theme="dark"] .pyq-explanation__paper {
-    border-color: #2c4162;
-    background:
-      linear-gradient(90deg, rgba(244, 180, 108, 0.22) 0, rgba(244, 180, 108, 0.22) 4px, transparent 4px),
-      linear-gradient(180deg, #12203a 0%, #0e1a2d 100%);
-    color: #e8eff8;
-    box-shadow: 0 12px 30px -22px rgba(0, 0, 0, 0.9);
+  html[data-theme="dark"] .pyq-explanation-modal__backdrop {
+    background: rgba(2, 6, 14, 0.8);
   }
 
-  html[data-theme="dark"] .pyq-explanation__heading {
-    color: #fff1da;
+  html[data-theme="dark"] .pyq-explanation-modal__dialog {
+    --book-bg: linear-gradient(180deg, #12203a 0%, #0c182a 100%);
+    --book-ink: #e8eff8;
+    --book-heading: #fff1da;
+    --book-muted: #a9bad0;
+    --book-border: #2c4162;
+    --book-head-bg: rgba(8, 16, 30, 0.35);
+    --book-accent: #f4b46c;
+    box-shadow: 0 34px 90px -28px rgba(0, 0, 0, 0.9), 0 8px 24px -14px rgba(0, 0, 0, 0.7);
   }
 
-  html[data-theme="dark"] .pyq-explanation__list li::marker {
-    color: #f4b46c;
+  html[data-theme="dark"] .pyq-explanation-modal__close:hover {
+    background: rgba(244, 180, 108, 0.16);
   }
 }

@@ -179,8 +179,8 @@
           },
           answer: 3,
           explanation: {
-            hi: "सूची-I तथा सूची-II का सही मिलान इस प्रकार है: • चरक — चिकित्सा; • ब्रह्मगुप्त — गणित; • वराहमिहिर — ज्योतिष; • विशाखदत्त — नाटककार। अतः सही कूट (D) a-2, b-1, c-4, d-3 है।",
-            en: "The correct matching between List-I and List-II is: • Charaka — Medicine; • Brahmagupta — Mathematics; • Varahamihira — Astrology; • Vishakhadatta — Playwright. Therefore, the correct code is (D): a-2, b-1, c-4, d-3."
+            hi: "सूची-I तथा सूची-II का सही मिलान इस प्रकार है: • चरक — चिकित्सा; • ब्रह्मगुप्त — गणित; • वराहमिहिर — ज्योतिष; • विशाखदत्त — नाटककार। अतः सही कूट a-2, b-1, c-4, d-3 है।",
+            en: "The correct matching between List-I and List-II is: • Charaka — Medicine; • Brahmagupta — Mathematics; • Varahamihira — Astrology; • Vishakhadatta — Playwright. Therefore, the correct code is: a-2, b-1, c-4, d-3."
           }
         }
       ]

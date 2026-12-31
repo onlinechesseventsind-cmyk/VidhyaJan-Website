@@ -236,6 +236,7 @@
       "Explanation": "व्याख्या",
       "Show explanation": "व्याख्या दिखाएँ",
       "Hide explanation": "व्याख्या छिपाएँ",
+      "Close explanation": "व्याख्या बंद करें",
       "Not answered": "उत्तर नहीं दिया",
       "Your answer is correct": "आपका उत्तर सही है",
       "No explanation is available for this question.": "इस प्रश्न के लिए व्याख्या उपलब्ध नहीं है।",

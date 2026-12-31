@@ -1163,6 +1163,20 @@
     font-size: 0.8rem;
   }
 
+  .pyq-match__table {
+    font-size: 0.88em;
+  }
+
+  .pyq-match__table th,
+  .pyq-match__table td {
+    padding: 0.42rem 0.6rem;
+  }
+
+  .pyq-match-code {
+    grid-template-columns: repeat(var(--pyq-match-cols, 4), minmax(1.1rem, 1.55rem));
+    column-gap: 0.45rem;
+  }
+
   .pyq-option__tag {
     align-self: flex-start;
   }
@@ -1172,15 +1186,34 @@
     font-size: 0.84rem;
   }
 
-  .pyq-explanation__paper {
-    padding: 0.9rem 0.9rem 0.9rem 1.05rem;
-    font-size: 0.95rem;
-    line-height: 1.8;
+  .pyq-explanation-modal {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .pyq-explanation-modal__dialog {
+    width: 100%;
+    max-height: 92vh;
+    max-height: 92dvh;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .pyq-explanation-modal__head {
+    padding: 0.85rem 0.9rem;
+  }
+
+  .pyq-explanation-modal__body {
+    padding: 1rem 1rem 1.35rem;
+    font-size: 0.97rem;
+    line-height: 1.85;
   }
 
   .pyq-explanation__list {
-    gap: 0.3rem;
-    padding-left: 1.15rem;
+    gap: 0.35rem;
+    padding-left: 1.2rem;
   }
 }
 
