@@ -800,15 +800,6 @@
 
   /* ---------- PYQ study mode ---------- */
 
-  html[data-theme="dark"] .pyq-study-explanation {
-    --book-bg: linear-gradient(180deg, #12203a 0%, #0c182a 100%);
-    --book-ink: #e8eff8;
-    --book-heading: #fff1da;
-    --book-muted: #a9bad0;
-    --book-border: #2c4162;
-    --book-accent: #f4b46c;
-  }
-
   html[data-theme="dark"] .pyq-study__search:focus-within {
     box-shadow: 0 0 0 3px rgba(116, 174, 248, 0.2);
   }

@@ -1010,6 +1010,21 @@
       </article>`;
   }
 
+  function studyQuestionNumber(item) {
+    const items = state.questions;
+    const index = items.indexOf(item);
+    if (index < 0) return 1;
+    const subject = String(item.paper.subject || "");
+    let number = 0;
+    for (let i = 0; i <= index; i += 1) {
+      const currentSubject = String(items[i].paper.subject || "");
+      const previousSubject = i > 0 ? String(items[i - 1].paper.subject || "") : "";
+      if (i === 0 || currentSubject !== previousSubject) number = 0;
+      if (currentSubject === subject) number += 1;
+    }
+    return number || 1;
+  }
+
   function explanationModalHtml() {
     if (!state.explanationModalKey) return "";
     const item = state.questions.find((entry) => entry.key === state.explanationModalKey);
@@ -1021,8 +1036,9 @@
       ? explanationBodyHtml(explanation)
       : `<p class="pyq-explanation__para">${html(isHindi ? "इस प्रश्न के लिए व्याख्या उपलब्ध नहीं है।" : "No explanation is available for this question.")}</p>`;
     const index = state.questions.indexOf(item);
+    const questionNumber = state.stage === "study" ? studyQuestionNumber(item) : index + 1;
     const meta = [
-      tr("Question {number}", { number: index + 1 }),
+      tr("Question {number}", { number: questionNumber }),
       tr(item.paper.subject),
       tr(item.paper.examLabel)
     ].filter(Boolean).map(html).join(" · ");
@@ -1121,10 +1137,6 @@
     const options = optionsFor(item.question, lang);
     const correctIndex = Number(item.question.answer);
     const correctText = options[correctIndex] || "";
-    const explanation = localized(item.question.explanation, lang) || localized(item.question.answerOutline, lang) || "";
-    const explanationBody = explanation
-      ? explanationBodyHtml(explanation)
-      : `<p class="pyq-explanation__para">${html(isHindi ? "इस प्रश्न के लिए व्याख्या उपलब्ध नहीं है।" : "No explanation is available for this question.")}</p>`;
     const answerBlock = options.length
       ? `<div class="pyq-answer-block__correct">${icon("check-circle")}<div><strong>${isHindi ? "सही उत्तर" : "Correct answer"}:</strong> <span>${html(String.fromCharCode(65 + correctIndex))}. ${optionTextHtml(correctText)}</span></div></div>`
       : `<div class="pyq-answer-block__correct">${icon("file-text")}<div><strong>${isHindi ? "उत्तर रूपरेखा" : "Answer outline"}</strong></div></div>`;
@@ -1140,14 +1152,14 @@
         <div class="pyq-study-answer">
           ${answerBlock}
         </div>
-        <div class="pyq-study-explanation">
-          <h4 class="pyq-study-explanation__title">
-            <span class="pyq-explanation__icon">${icon("lightbulb")}</span>
-            <span>${html(tr("Explanation"))}</span>
+        <div class="pyq-explanation" data-explanation>
+          <h4 class="pyq-explanation__head">
+            <button class="pyq-explanation__toggle" type="button" data-explanation-open="${html(item.key)}" aria-haspopup="dialog" aria-label="${html(tr("Show explanation"))}">
+              <span class="pyq-explanation__icon">${icon("lightbulb")}</span>
+              <span class="pyq-explanation__label">${html(tr("Explanation"))}</span>
+              <span class="pyq-explanation__pop">${icon("maximize")}</span>
+            </button>
           </h4>
-          <div class="pyq-explanation__paper pyq-study-explanation__paper">
-            ${explanationBody}
-          </div>
         </div>
         <div class="pyq-study-card__foot">
           <span>${html(tr(item.paper.title))}</span>
@@ -1274,7 +1286,8 @@
           </div>
           <button class="btn btn--accent" type="button" data-start-test-from-study>${icon("play")} ${html(tr("Take a test on this selection"))}</button>
         </div>
-      </section>`;
+      </section>
+      ${explanationModalHtml()}`;
   }
 
   function syncStudyFilter() {

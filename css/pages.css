@@ -3855,9 +3855,12 @@ button.pyq-option:focus-visible {
 }
 
 .pyq-explanation-modal__body {
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
   padding: 1.25rem 1.5rem 1.55rem;
   overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   color: var(--book-ink, #223047);
   font-size: clamp(0.98rem, 0.94rem + 0.22vw, 1.06rem);
   line-height: 1.9;
@@ -4331,31 +4334,8 @@ button.pyq-option:focus-visible {
   background: var(--surface-2);
 }
 
-.pyq-study-explanation {
-  margin-top: 0.8rem;
-  padding: 0.85rem 0.95rem;
-  border: 1px solid var(--book-border, #e6cfa9);
-  border-radius: 14px;
-  background: var(--book-bg, linear-gradient(180deg, #fffcf5 0%, #fff7e9 100%));
-  color: var(--book-ink, #223047);
-}
-
-.pyq-study-explanation__title {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0 0 0.6rem;
-  color: var(--book-heading, #142b4a);
-  font-family: var(--font-sans);
-  font-size: 0.9rem;
-  font-weight: 800;
-  line-height: 1.3;
-}
-
-.pyq-study-explanation__paper {
-  color: var(--book-ink, #223047);
-  font-size: clamp(0.92rem, 0.88rem + 0.18vw, 1rem);
-  line-height: 1.85;
+.pyq-study-card .pyq-explanation {
+  margin-top: 0.85rem;
 }
 
 .pyq-study-card__foot {
