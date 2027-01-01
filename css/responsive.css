@@ -1113,6 +1113,10 @@
 }
 
 @media (max-width: 760px) {
+  .pyq-mode-grid {
+    grid-template-columns: 1fr;
+  }
+
   .pyq-pick {
     grid-template-columns: 1fr;
     gap: 0.6rem;
@@ -1228,6 +1232,70 @@
   .pyq-explanation__list {
     gap: 0.35rem;
     padding-left: 1.2rem;
+  }
+
+  .pyq-study__hero {
+    padding: 1rem;
+  }
+
+  .pyq-study__hero-copy {
+    gap: 0.7rem;
+  }
+
+  .pyq-study__hero-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+
+  .pyq-study__hero-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .pyq-study__hero-actions,
+  .pyq-study__hero-actions .btn,
+  .pyq-study__footer-cta .btn {
+    width: 100%;
+  }
+
+  .pyq-study__hero-actions .btn,
+  .pyq-study__footer-cta .btn {
+    justify-content: center;
+  }
+
+  .pyq-study__search {
+    max-width: none;
+  }
+
+  .pyq-study__toolbar {
+    align-items: stretch;
+  }
+
+  .pyq-study__status {
+    width: 100%;
+  }
+
+  .pyq-study-card {
+    padding: 0.9rem;
+    border-radius: 14px;
+  }
+
+  .pyq-study-explanation {
+    padding: 0.75rem 0.8rem;
+  }
+
+  .pyq-study-explanation__paper {
+    font-size: 0.94rem;
+    line-height: 1.8;
+  }
+
+  .pyq-study-subject__head h2 {
+    font-size: 1.22rem;
+  }
+
+  .pyq-study-paper__head {
+    align-items: flex-start;
   }
 }
 

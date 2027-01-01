@@ -258,6 +258,9 @@
       "Practice questions for this examination.": "इस परीक्षा के लिए अभ्यास प्रश्न।",
       "You answered {correct} of {total} questions correctly in {time}. Review every answer and explanation below before your next attempt.": "आपने {time} में {total} में से {correct} प्रश्न सही हल किए। अगले प्रयास से पहले नीचे हर उत्तर और व्याख्या की समीक्षा करें।",
       "Question {number}": "प्रश्न {number}",
+      "{count} questions": "{count} प्रश्न",
+      "{count} questions in this subject": "इस विषय में {count} प्रश्न",
+      "Showing {count} of {total} in this subject": "इस विषय में {total} में से {count} दिखाए जा रहे हैं",
 
       // NCERT digital library and reader.
       "Choose a subject in Class {number}": "कक्षा {number} में एक विषय चुनें",

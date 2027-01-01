@@ -73,10 +73,10 @@
       type: "MCQ",
       kind: "previous-year",
       title: "Bharatiya Itihas — Prachin Bharat — 69th BPSC (Pre) 2023",
-      note: "Previous-year questions from the 69th BPSC (Pre) 2023 examination (General Studies), reproduced with detailed bilingual explanations. This set contains eight questions, not the complete official paper.",
+      note: "Previous-year questions from the 69th BPSC (Pre) 2023 examination (General Studies), reproduced with detailed bilingual explanations. This set contains ten questions, not the complete official paper.",
       sourceUrl: "https://bpsc.bihar.gov.in/",
       sourceName: "Bihar Public Service Commission",
-      keywords: "Ashtapradhan Ashta Pradhan Maratha Shivaji 1674 Bodhisattva Padmapani Ajanta Ellora Badami Bagh Fa-Hien Fahien Hiuen Tsang Chandragupta II Harsha Charaka Brahmagupta Varahamihira Vishakhadatta Charaka Samhita Mudrarakshasa Nathpanthi Siddha Yogi Bhakti Nayanar Adi Shankaracharya Rajgriha Rajgir Pataliputra Magadha Nitisara Kamandak Kamandaki Kautilya Meghavarman Samudragupta Allahabad pillar Harishena अष्टप्रधान मराठा शिवाजी बोधिसत्व पद्मपाणि अजंता एलोरा बादामी बाग फाहियान ह्वेनसांग चरक ब्रह्मगुप्त वराहमिहिर विशाखदत्त नाथपंथी सिद्ध योगी भक्ति नयनार आदि शंकराचार्य राजगृह पाटलिपुत्र मगध नीतिसार कामन्दक कौटिल्य मेघवर्मन समुद्रगुप्त प्रयाग स्तंभ हरिषेण",
+      keywords: "Ashtapradhan Ashta Pradhan Maratha Shivaji 1674 Bodhisattva Padmapani Ajanta Ellora Badami Bagh Fa-Hien Fahien Hiuen Tsang Chandragupta II Harsha Charaka Brahmagupta Varahamihira Vishakhadatta Charaka Samhita Mudrarakshasa Nathpanthi Siddha Yogi Bhakti Nayanar Adi Shankaracharya Rajgriha Rajgir Pataliputra Magadha Nitisara Kamandak Kamandaki Kautilya Meghavarman Samudragupta Allahabad pillar Harishena Stupa Chaitya Vihara Buddhist architecture Horse Indus Valley Civilisation Surkotada Kutch Gujarat A.K. Sharma J.B. Joshi domestication अष्टप्रधान मराठा शिवाजी बोधिसत्व पद्मपाणि अजंता एलोरा बादामी बाग फाहियान ह्वेनसांग चरक ब्रह्मगुप्त वराहमिहिर विशाखदत्त नाथपंथी सिद्ध योगी भक्ति नयनार आदि शंकराचार्य राजगृह पाटलिपुत्र मगध नीतिसार कामन्दक कौटिल्य मेघवर्मन समुद्रगुप्त प्रयाग स्तंभ हरिषेण स्तूप चैत्य विहार बौद्ध वास्तुकला घोड़ा सिंधु घाटी सभ्यता सुरकोटडा कच्छ गुजरात पालतू पशु",
       pdfAvailable: false,
       questions: [
         {
@@ -285,6 +285,154 @@
           explanation: {
             hi: "• गुप्त सम्राट समुद्रगुप्त ने श्रीलंका (सीलोन) के बौद्ध राजा मेघवर्मन को बोधगया में एक मठ बनाने की अनुमति दी। इस कार्य के लिए समुद्रगुप्त को अनुकंपवन (करुणा से भरा) कहा गया। समुद्रगुप्त (335–375 ई.): • समुद्रगुप्त, गुप्त साम्राज्य के एक प्रसिद्ध शासक थे जो गुप्त वंश के चौथा राजा और चंद्रगुप्त प्रथम के उत्तराधिकारी थे। • समुद्रगुप्त से संबंधित इलाहाबाद स्तंभ शिलालेख उनके दरबारी कवि हरिषेण द्वारा रचित प्रशस्ति लेख है जिसमें समुद्रगुप्त के सैन्य विजयों का वर्णन है।",
             en: "• The Gupta emperor Samudragupta permitted Meghavarman, the Buddhist king of Sri Lanka (Ceylon), to build a monastery at Bodh Gaya. For this act, Samudragupta was called Anukampavana (filled with compassion). Samudragupta (335–375 CE): • Samudragupta was a famous ruler of the Gupta empire, the fourth king of the Gupta dynasty and the successor of Chandragupta I. • The Allahabad Pillar inscription relating to Samudragupta is a prashasti composed by his court poet Harishena, describing Samudragupta's military conquests."
+          }
+        },
+        {
+          id: "bpsc-69th-prelims-2023-stupa-chaitya-vihara",
+          q: {
+            hi: "भारतीय कला में स्तूप, चैत्य और विहार का निर्माण निम्नलिखित में से किससे संबंधित है?",
+            en: "In Indian art, the construction of stupas, chaityas and viharas is associated with which of the following?"
+          },
+          options: {
+            hi: [
+              "वैष्णव सम्प्रदाय",
+              "बौद्ध धर्म",
+              "शैव सम्प्रदाय",
+              "आजीवक सम्प्रदाय"
+            ],
+            en: [
+              "Vaishnava sect",
+              "Buddhism",
+              "Shaiva sect",
+              "Ajivika sect"
+            ]
+          },
+          answer: 1,
+          explanation: {
+            hi: "• भारतीय कला में स्तूप, चैत्य और विहारों को बौद्ध वास्तुकला के रूप में देखा जा सकता है। • चैत्य: बौद्ध धर्म में पूजा स्थल के लिए चैत्यों का निर्माण किया गया था। • विहार: विहारों का निर्माण बौद्ध भिक्षुओं के रहने के उद्देश्य से किया गया था। वे भिक्षुओं के निवास स्थान हैं। • स्तूप: स्तूप बौद्ध संतों की उपासना के लिए प्रयोग किये जाने वाले एक अनुष्ठानिक स्थल के रूप में होता है जो एक कब्र के समान दिखता है।",
+            en: "• In Indian art, stupas, chaityas and viharas can be seen as Buddhist architecture. • Chaitya: In Buddhism, chaityas were built as places of worship. • Vihara: Viharas were built for the purpose of residence of Buddhist monks. They are the dwelling places of monks. • Stupa: A stupa serves as a ritual site used for the veneration of Buddhist saints, resembling a grave."
+          }
+        },
+        {
+          id: "bpsc-69th-prelims-2023-indus-valley-horse",
+          q: {
+            hi: "निम्नलिखित में से कौन-सा जानवर सिंधु घाटी सभ्यता के लोगों को नहीं पता था?",
+            en: "Which of the following animals was not known to the people of the Indus Valley Civilisation?"
+          },
+          options: {
+            hi: [
+              "हाथी",
+              "घोड़ा",
+              "बैल",
+              "उपर्युक्त में से कोई नहीं"
+            ],
+            en: [
+              "Elephant",
+              "Horse",
+              "Bull",
+              "None of the above"
+            ]
+          },
+          answer: 1,
+          explanation: {
+            hi: "• सुरकोटडा गुजरात के कच्छ जिले में स्थित सिंधु घाटी सभ्यता से संबंधित पुरातात्विक स्थल है। यहाँ घोड़े की हड्डियों के अवशेष और कुछ संबंधित कलाकृतियाँ मिली हैं, हालाँकि सिंधु घाटी सभ्यता के लोगों को घोड़े के संबंध में पूर्णतः ज्ञान नहीं था। • ए. के. शर्मा और जे. बी. जोशी ने 2100–1700 ईसा पूर्व के दौरान घोड़े की हड्डियों के निष्कर्षों से सिंधु घाटी सभ्यता में इसकी मौजूदगी की सूचना दी। सिंधु घाटी सभ्यता: • इस सभ्यता के लोगों ने कई जानवरों को पालतू बनाया था। इसका प्रमाण यहाँ से प्राप्त मुहरों और दफनाने की विधि से मिलता है। • इन पालतू जानवरों में कुबड़ और सींग वाले मवेशी, कुत्ते और बिल्ली आदि शामिल थे। • एशियाई हाथी को भी पालतू बनाया गया था और इसके हाथी दांत का स्वतंत्र रूप से उपयोग किया गया था।",
+            en: "• Surkotada, located in Kutch district of Gujarat, is an archaeological site associated with the Indus Valley Civilisation. Remains of horse bones and some related artefacts have been found here; however, the people of the Indus Valley Civilisation did not have complete knowledge about the horse. • A. K. Sharma and J. B. Joshi reported the presence of the horse in the Indus Valley Civilisation on the basis of findings of horse bones dated to 2100–1700 BCE. Indus Valley Civilisation: • The people of this civilisation domesticated several animals. Evidence of this comes from the seals and burial practices found here. • These domesticated animals included humped and horned cattle, dogs and cats, etc. • The Asian elephant was also domesticated, and its ivory was used independently."
+          }
+        }
+      ]
+    },
+    {
+      id: "bpsc-69th-prelims-2023-bharatiya-itihas-madhyakalin-bharat",
+      exam: "BPSC",
+      examLabel: "69th BPSC (Pre) 2023",
+      year: 2023,
+      subject: "Bharatiya Itihas — Madhyakalin Bharat",
+      paper: "General Studies",
+      type: "MCQ",
+      kind: "previous-year",
+      title: "Bharatiya Itihas — Madhyakalin Bharat — 69th BPSC (Pre) 2023",
+      note: "Previous-year questions from the 69th BPSC (Pre) 2023 examination (General Studies), reproduced with detailed bilingual explanations. This set contains three questions, not the complete official paper.",
+      sourceUrl: "https://bpsc.bihar.gov.in/",
+      sourceName: "Bihar Public Service Commission",
+      keywords: "Babur Timurid Mughal Panipat Khanwa Chanderi Ghagra Balban Nowruz Sijda Paibos Diwan-i-Arz Zill-i-Ilahi Futa-hat-e-Alamgiri Ishwardas Nagar Jahanara Baburnama Humayunnama Ain-e-Akbari Akbarnama बाबर तैमूरिद मुगल पानीपत खानवा चंदेरी घाघरा बलबन नौरोज सिजदा पैबोस दीवान-ए-अर्ज जिल्ल-ए-इलाही फुतुहात-ए-आलमगीरी ईश्वरदास नागर मध्यकालीन भारत",
+      pdfAvailable: false,
+      questions: [
+        {
+          id: "bpsc-69th-prelims-2023-babur-arrival",
+          q: {
+            hi: "निम्नलिखित कथनों पर विचार कीजिए: भारत में बाबर के आगमन के कारण 1. उपमहाद्वीप में बारूद का आगमन हुआ 2. क्षेत्र की वास्तुकला में मेहराब और गुंबद का परिचय हुआ 3. प्रदेश में तैमूरिद राजवंश की स्थापना हुई 4. युद्ध में तोपों की शुरुआत हुई उपर्युक्त में से कौन-सा/से कथन सही है/हैं?",
+            en: "Consider the following statements: Because of Babur's arrival in India 1. Gunpowder was introduced into the subcontinent 2. Arches and domes were introduced into the region's architecture 3. The Timurid dynasty was established in the region 4. Cannons were introduced in warfare Which of the statements given above is/are correct?"
+          },
+          options: {
+            hi: [
+              "3 और 4",
+              "1, 2 और 3",
+              "केवल 1 और 2",
+              "उपर्युक्त में से कोई नहीं"
+            ],
+            en: [
+              "3 and 4",
+              "1, 2 and 3",
+              "Only 1 and 2",
+              "None of the above"
+            ]
+          },
+          answer: 0,
+          explanation: {
+            hi: "• बाबर के आगमन से पूर्व भारत में गन पाउडर (बारूद) मौजूद था। उसके आगमन के पूर्व भी मेहराब और गुंबद विद्यमान थे। • अतः प्रश्न में दिए गए विकल्प 1 और 2 असत्य हैं जबकि विकल्प 3 और 4 सही हैं। बाबर (1526–30 ई.): • जहीरुद्दीन मुहम्मद बाबर का जन्म 14 फरवरी 1483 को फरगना में हुआ, जो कालांतर में मुगल साम्राज्य का संस्थापक बना। वह पितृ वंश की ओर से तैमूर का वंशज एवं मातृ वंश की ओर से चेंगेज खाँ का वंशज था। • 11 वर्ष की आयु में बाबर फरगना की गद्दी (1494 ई.) पर बैठा। बाबर का भारत पर आक्रमण: → बाबर काबुल दर्रा से होकर भारत आया और इसने अपने प्रथम आक्रमण (1519 ई.) में बाजौरा तथा भेरा को जीता। → पानीपत का प्रथम युद्ध — 21 अप्रैल, 1526 ई. → खानवा का युद्ध — 17 मार्च, 1527 ई. → चंदेरी का युद्ध — 29 जनवरी, 1528 ई. → घाघरा का युद्ध — 6 मई, 1529 ई.",
+            en: "• Gunpowder was already present in India before Babur's arrival. Arches and domes also existed before his arrival. • Therefore, statements 1 and 2 given in the question are false, while statements 3 and 4 are correct. Babur (1526–30 CE): • Zahir-ud-din Muhammad Babur was born on 14 February 1483 in Fergana; he later became the founder of the Mughal Empire. On his father's side he was a descendant of Timur, and on his mother's side a descendant of Genghis Khan. • At the age of 11, Babur ascended the throne of Fergana (1494 CE). Babur's invasions of India: → Babur entered India through the Khyber Pass and in his first invasion (1519 CE) captured Bajaur and Bhera. → First Battle of Panipat — 21 April 1526 CE. → Battle of Khanwa — 17 March 1527 CE. → Battle of Chanderi — 29 January 1528 CE. → Battle of Ghaghra — 6 May 1529 CE."
+          }
+        },
+        {
+          id: "bpsc-69th-prelims-2023-balban-nowruz",
+          q: {
+            hi: "इनमें से किसने भारत में फारसी त्यौहार नौरोज की शुरुआत की?",
+            en: "Who among the following started the Persian festival Nowruz in India?"
+          },
+          options: {
+            hi: [
+              "अलाउद्दीन खिलजी",
+              "बलबन",
+              "इल्तुतमिश",
+              "फिरोज शाह तुगलक"
+            ],
+            en: [
+              "Alauddin Khalji",
+              "Balban",
+              "Iltutmish",
+              "Firuz Shah Tughlaq"
+            ]
+          },
+          answer: 1,
+          explanation: {
+            hi: "• बलबन ने ईरानी त्यौहार नौरोज आरंभ किया था। इसने कई ईरानी परंपराएँ जैसे सिजदा (भूमि पर लेटकर अभिवादन) एवं पैबोस (सुल्तान के चरणों को चूमना) प्रारंभ करवाया था। • इसने इल्तुतमिश के समय गठित चालीस तुर्क सरदारों के गुट की समाप्ति कर दी। • बलबन ने 'रक्त व लौह' की नीति का पालन किया। वह स्वयं को फिरदौस के शाहनामा में वर्णित अफरासियाब वंश से जोड़ता था। • बलबन ने एक पृथक सैन्य विभाग 'दीवान-ए-अर्ज' की स्थापना की। • बलबन ने जिल्ल-ए-इलाही (ईश्वर का प्रतिबिम्ब) की उपाधि धारण की थी।",
+            en: "• Balban started the Iranian festival Nowruz in India. He introduced several Iranian traditions such as sijda (prostration on the ground) and paibos (kissing the Sultan's feet). • He put an end to the group of forty Turkic nobles (Chalisa) formed during the time of Iltutmish. • Balban followed the policy of 'blood and iron'. He traced his descent to the Afrasiyab dynasty described in Firdausi's Shahnameh. • Balban established a separate military department, 'Diwan-i-Arz'. • Balban assumed the title Zill-i-Ilahi (Shadow of God)."
+          }
+        },
+        {
+          id: "bpsc-69th-prelims-2023-futuh-al-alamgiri",
+          q: {
+            hi: "फुतुहात-ए-आलमगीरी किसके द्वारा लिखी गई थी?",
+            en: "Who wrote 'Futuh al-Alamgiri'?"
+          },
+          options: {
+            hi: [
+              "हरिदास",
+              "भीमसेन",
+              "ईश्वरदास नागर",
+              "इनमें से कोई नहीं"
+            ],
+            en: [
+              "Haridas",
+              "Bhimsena",
+              "Ishwardas Nagar",
+              "None of these"
+            ]
+          },
+          answer: 2,
+          explanation: {
+            hi: "लेखक एवं पुस्तक: • फुतुहात-ए-आलमगीरी — ईश्वरदास नागर • तुजुक-ए-बाबरी (तुर्की भाषा में आत्मकथा) — बाबर • तुजुक-ए-जहाँगीरी (आत्मकथा) — जहाँगीर • हुमायूँनामा (फारसी) — गुलबदन बेगम • आइन-ए-अकबरी तथा अकबरनामा — अबुल फजल • आलमगीर नामा — मिर्जा मोहम्मद • तारीख-ए-शेरशाही — अब्बास खाँ शेरवानी • नामा-ए-जहाँगीरी — मुतमिद खाँ • मासीर-ए-जहाँगीरी — ख्वाजा कामगार • पादशाहनामा — अब्दुल हमीद • तबाकत-ए-अकबरी — निजामुद्दीन अहमद • शाहजहाँनामा — इनायत खाँ",
+            en: "Authors and books: • Futuh al-Alamgiri — Ishwardas Nagar • Tuzuk-i-Baburi (autobiography in Turkish) — Babur • Tuzuk-i-Jahangiri (autobiography) — Jahangir • Humayunnama (Persian) — Gulbadan Begum • Ain-i-Akbari and Akbarnama — Abul Fazl • Alamgirnama — Mirza Muhammad • Tarikh-i-Sher Shahi — Abbas Khan Sarwani • Nama-i-Jahangiri — Mutamid Khan • Maasir-i-Jahangiri — Khwaja Kamgar • Padshahnama — Abdul Hamid • Tabaqat-i-Akbari — Nizamuddin Ahmad • Shahjahannama — Inayat Khan"
           }
         }
       ]

@@ -101,6 +101,7 @@
 
   const state = {
     stage: "exams",
+    mode: "test",
     exam: null,
     availableYears: [],
     availableSubjects: [],
@@ -114,6 +115,7 @@
     optionOrders: {},
     explanationModalKey: null,
     resultFilter: "all",
+    studyQuery: "",
     startedAt: 0,
     finishedAt: 0,
     result: null
@@ -232,6 +234,7 @@
     state.optionOrders = {};
     state.explanationModalKey = null;
     state.resultFilter = "all";
+    state.studyQuery = "";
   }
 
   function isBilingual(question) {
@@ -304,21 +307,61 @@
   }
 
   function stepsHtml(activeStep) {
+    const isStudyFlow = state.mode === "study" && state.stage !== "test" && state.stage !== "result";
     const steps = [
       { number: 1, label: "Choose exam" },
       { number: 2, label: "Pick years & subjects" },
-      { number: 3, label: "Attempt & review" }
+      { number: 3, label: isStudyFlow ? "Study questions" : "Attempt & review" }
     ];
     return `
-      <ol class="pyq-steps" aria-label="Practice test steps">
+      <ol class="pyq-steps" aria-label="${html(tr(isStudyFlow ? "Study steps" : "Practice test steps"))}">
         ${steps.map((step) => {
           const cls = step.number === activeStep ? "is-active" : step.number < activeStep ? "is-done" : "";
           return `<li class="${cls}"${step.number === activeStep ? ' aria-current="step"' : ""}>
             <span class="pyq-steps__num">${step.number < activeStep ? icon("check") : step.number}</span>
-            <span>${step.label}</span>
+            <span>${html(tr(step.label))}</span>
           </li>`;
         }).join("")}
       </ol>`;
+  }
+
+  function modeSwitchHtml() {
+    const modes = [
+      {
+        id: "test",
+        icon: "play",
+        kicker: "Practice & score",
+        title: "Take a test",
+        description: "Pick an exam, years and subjects, attempt a practice test, then review your score, correct answers and explanations.",
+        action: "Choose test mode"
+      },
+      {
+        id: "study",
+        icon: "book-open",
+        kicker: "Read & revise",
+        title: "Study questions",
+        description: "Read previous-year questions organised by subject and year with correct answers and detailed explanations always visible.",
+        action: "Choose study mode"
+      }
+    ];
+    const active = state.mode === "study" ? "study" : "test";
+    return `
+      <div class="pyq-mode-grid" role="group" aria-label="${html(tr("Choose how to use previous-year questions"))}">
+        ${modes.map((mode) => {
+          const isActive = mode.id === active;
+          return `
+            <button class="pyq-mode-card pyq-mode-card--${mode.id}${isActive ? " is-active" : ""}" type="button" data-set-mode="${mode.id}" aria-pressed="${isActive}">
+              <span class="pyq-mode-card__top">
+                <span class="pyq-mode-card__icon">${icon(mode.icon)}</span>
+                <span class="pyq-mode-card__state">${icon("check")} ${html(tr("Selected"))}</span>
+              </span>
+              <span class="pyq-mode-card__kicker">${html(tr(mode.kicker))}</span>
+              <span class="pyq-mode-card__title">${html(tr(mode.title))}</span>
+              <span class="pyq-mode-card__desc">${html(tr(mode.description))}</span>
+              <span class="pyq-mode-card__cta">${html(tr(mode.action))} ${icon("arrow-right")}</span>
+            </button>`;
+        }).join("")}
+      </div>`;
   }
 
   function examCardHtml(exam) {
@@ -350,18 +393,22 @@
   }
 
   function renderExams() {
+    const isStudy = state.mode === "study";
     app.innerHTML = `
       <section class="pyq-stage" aria-labelledby="pyqExamsTitle">
+        ${modeSwitchHtml()}
         ${stepsHtml(1)}
         <div class="pyq-stage__head">
           <div>
-            <p class="eyebrow">Step 1 · Choose exam</p>
-            <h2 id="pyqExamsTitle">Which exam are you preparing for?</h2>
-            <p>Pick an exam to see only its own years and subjects. Then choose as many years and subjects as you like, or keep everything selected.</p>
+            <p class="eyebrow">${html(tr(isStudy ? "Step 1 · Choose exam to study" : "Step 1 · Choose exam"))}</p>
+            <h2 id="pyqExamsTitle">${html(tr(isStudy ? "Which exam do you want to study?" : "Which exam are you preparing for?"))}</h2>
+            <p>${html(tr(isStudy
+              ? "Pick an exam to read its previous-year questions with answers and explanations. Choose the years, subjects and format you want to study, then open your reading list."
+              : "Pick an exam to see only its own years and subjects. Then choose as many years and subjects as you like, or keep everything selected."))}</p>
           </div>
-          <div class="pyq-stage__stats" aria-label="Question bank summary">
-            <span class="pyq-stat-pill"><strong>${questions.length}</strong><span>questions</span></span>
-            <span class="pyq-stat-pill"><strong>${papers.length}</strong><span>practice sets</span></span>
+          <div class="pyq-stage__stats" aria-label="${html(tr("Question bank summary"))}">
+            <span class="pyq-stat-pill"><strong>${questions.length}</strong><span>${html(tr("questions"))}</span></span>
+            <span class="pyq-stat-pill"><strong>${papers.length}</strong><span>${html(tr("practice sets"))}</span></span>
           </div>
         </div>
         <div class="pyq-exam-grid">
@@ -399,12 +446,16 @@
     const exam = examById(state.exam);
     const examPapers = papersForExam(state.exam);
     const examQuestions = questionsInPapers(examPapers);
+    const isStudy = state.mode === "study";
 
     if (!examPapers.length) {
       app.innerHTML = `
         <section class="pyq-stage" aria-labelledby="pyqComingTitle">
           <div class="pyq-config__bar">
-            <button class="btn btn--ghost btn--sm" type="button" data-back-exams>${icon("chevron-left")} All exams</button>
+            <div class="pyq-config__bar-actions">
+              <button class="btn btn--ghost btn--sm" type="button" data-back-exams>${icon("chevron-left")} All exams</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-set-mode="${isStudy ? "test" : "study"}">${icon(isStudy ? "play" : "book-open")} ${html(tr(isStudy ? "Switch to test mode" : "Switch to study mode"))}</button>
+            </div>
             ${stepsHtml(2)}
           </div>
           <div class="pyq-config-card">
@@ -451,15 +502,20 @@
     app.innerHTML = `
       <section class="pyq-stage" aria-labelledby="pyqConfigTitle">
         <div class="pyq-config__bar">
-          <button class="btn btn--ghost btn--sm" type="button" data-back-exams>${icon("chevron-left")} All exams</button>
+          <div class="pyq-config__bar-actions">
+            <button class="btn btn--ghost btn--sm" type="button" data-back-exams>${icon("chevron-left")} All exams</button>
+            <button class="btn btn--ghost btn--sm" type="button" data-set-mode="${isStudy ? "test" : "study"}">${icon(isStudy ? "play" : "book-open")} ${html(tr(isStudy ? "Switch to test mode" : "Switch to study mode"))}</button>
+          </div>
           ${stepsHtml(2)}
         </div>
         <div class="pyq-config-card">
           <div class="pyq-config__hero">
             <span class="pyq-exam-card__icon pyq-exam-card--${exam.theme}">${icon(exam.icon)}</span>
             <div>
-              <p class="eyebrow">Step 2 · Build your test</p>
-              <h2 id="pyqConfigTitle">${html(exam.name)} practice test</h2>
+              <p class="eyebrow">${html(tr(isStudy ? "Step 2 · Build your study list" : "Step 2 · Build your test"))}</p>
+              <h2 id="pyqConfigTitle">${isStudy
+                ? `${html(exam.name)} — ${html(tr("Study previous-year questions"))}`
+                : `${html(exam.name)} practice test`}</h2>
               <p><span>${html(exam.description)}</span> <span>${html(tr("Only the years, subjects and formats available for {exam} are shown below.", { exam: exam.name }))}</span></p>
             </div>
             <span class="badge badge--neutral pyq-config__badge">${examPapers.length} set${examPapers.length === 1 ? "" : "s"} · ${examQuestions} Q</span>
@@ -493,7 +549,9 @@
             </div>
             <div class="pyq-config__actions">
               <button class="btn btn--outline" type="button" data-reset-selection>${icon("refresh")} Reset choices</button>
-              <button class="btn btn--accent btn--lg" type="button" data-start-test ${selected.length ? "" : "disabled"}>Start the test ${icon("play")}</button>
+              ${isStudy
+                ? `<button class="btn btn--blue btn--lg" type="button" data-start-study ${selected.length ? "" : "disabled"}>${icon("book-open")} ${html(tr("Open study list"))}</button>`
+                : `<button class="btn btn--accent btn--lg" type="button" data-start-test ${selected.length ? "" : "disabled"}>Start the test ${icon("play")}</button>`}
             </div>
           </div>
         </div>
@@ -1033,6 +1091,230 @@
       ${explanationModalHtml()}`;
   }
 
+  function studySearchText(item) {
+    const question = item.question || {};
+    const paper = item.paper || {};
+    const parts = [
+      paper.title,
+      paper.subject,
+      paper.examLabel,
+      paper.type,
+      paper.year,
+      paper.keywords,
+      localized(question.q, "en"),
+      localized(question.q, "hi"),
+      optionsFor(question, "en").join(" "),
+      optionsFor(question, "hi").join(" "),
+      localized(question.explanation, "en"),
+      localized(question.explanation, "hi"),
+      localized(question.answerOutline, "en"),
+      localized(question.answerOutline, "hi")
+    ];
+    return parts.filter(Boolean).join(" ").toLowerCase().replace(/\s+/g, " ").trim();
+  }
+
+  function studyCardHtml(item, displayNumber, lang) {
+    const isHindi = lang === "hi";
+    const options = optionsFor(item.question, lang);
+    const correctIndex = Number(item.question.answer);
+    const correctText = options[correctIndex] || "";
+    const explanation = localized(item.question.explanation, lang) || localized(item.question.answerOutline, lang) || "";
+    const explanationBody = explanation
+      ? explanationBodyHtml(explanation)
+      : `<p class="pyq-explanation__para">${html(isHindi ? "इस प्रश्न के लिए व्याख्या उपलब्ध नहीं है।" : "No explanation is available for this question.")}</p>`;
+    const answerBlock = options.length
+      ? `<div class="pyq-answer-block__correct">${icon("check-circle")}<div><strong>${isHindi ? "सही उत्तर" : "Correct answer"}:</strong> <span>${html(String.fromCharCode(65 + correctIndex))}. ${optionTextHtml(correctText)}</span></div></div>`
+      : `<div class="pyq-answer-block__correct">${icon("file-text")}<div><strong>${isHindi ? "उत्तर रूपरेखा" : "Answer outline"}</strong></div></div>`;
+    return `
+      <article class="pyq-study-card" data-study-card data-question-key="${html(item.key)}" data-study-search="${html(studySearchText(item))}">
+        <div class="pyq-study-card__head">
+          <span class="pyq-study-card__num">${html(tr("Question {number}", { number: displayNumber }))}</span>
+          <span class="badge badge--neutral">${html(tr(item.paper.examLabel))}</span>
+        </div>
+        <div class="pyq-review-card__meta">${questionMetaHtml(item)}</div>
+        ${promptHtml(item, lang, displayNumber)}
+        ${options.length ? reviewOptionsHtml(item, lang, undefined) : ""}
+        <div class="pyq-study-answer">
+          ${answerBlock}
+        </div>
+        <div class="pyq-study-explanation">
+          <h4 class="pyq-study-explanation__title">
+            <span class="pyq-explanation__icon">${icon("lightbulb")}</span>
+            <span>${html(tr("Explanation"))}</span>
+          </h4>
+          <div class="pyq-explanation__paper pyq-study-explanation__paper">
+            ${explanationBody}
+          </div>
+        </div>
+        <div class="pyq-study-card__foot">
+          <span>${html(tr(item.paper.title))}</span>
+          <a href="${html(item.paper.sourceUrl)}" target="_blank" rel="noopener">${html(tr(item.paper.sourceName || "Official source"))} ${icon("external-link")}</a>
+        </div>
+      </article>`;
+  }
+
+  function renderStudy() {
+    const exam = examById(state.exam);
+    const items = state.questions;
+    const lang = activeLang();
+    const total = items.length;
+    const subjectMap = new Map();
+    const subjectGroups = [];
+
+    items.forEach((item) => {
+      const subject = String(item.paper.subject || "");
+      let group = subjectMap.get(subject);
+      if (!group) {
+        group = { subject, count: 0, paperMap: new Map(), papers: [] };
+        subjectMap.set(subject, group);
+        subjectGroups.push(group);
+      }
+      let paperGroup = group.paperMap.get(item.paper.id);
+      if (!paperGroup) {
+        paperGroup = { paper: item.paper, entries: [] };
+        group.paperMap.set(item.paper.id, paperGroup);
+        group.papers.push(paperGroup);
+      }
+      group.count += 1;
+      paperGroup.entries.push({ item, number: group.count });
+    });
+    subjectGroups.sort((a, b) => String(a.subject).localeCompare(String(b.subject)));
+
+    const groupsHtml = subjectGroups.map((group, groupIndex) => {
+      const papersHtml = group.papers.map((paperGroup) => {
+        const cards = paperGroup.entries.map(({ item, number }) => studyCardHtml(item, number, lang)).join("");
+        return `
+          <div class="pyq-study-paper">
+            <div class="pyq-study-paper__head">
+              <h3>${html(tr(paperGroup.paper.title))}</h3>
+              <div class="pyq-study-paper__meta">
+                <span class="badge badge--neutral">${html(tr(paperGroup.paper.examLabel))}</span>
+                <span class="badge badge--neutral">${html(paperGroup.paper.type || "MCQ")}</span>
+              </div>
+            </div>
+            <div class="pyq-study-paper__cards">
+              ${cards}
+            </div>
+          </div>`;
+      }).join("");
+      return `
+        <section class="pyq-study-subject" id="pyqStudySubject${groupIndex}" data-study-subject data-study-subject-index="${groupIndex}" aria-labelledby="pyqStudySubjectTitle${groupIndex}">
+          <div class="pyq-study-subject__head">
+            <span class="pyq-study-subject__icon">${icon("book-open")}</span>
+            <div>
+              <p class="eyebrow">${html(tr("Subject"))}</p>
+              <h2 id="pyqStudySubjectTitle${groupIndex}">${html(tr(group.subject))}</h2>
+              <p class="pyq-study-subject__count" data-study-subject-count data-total="${group.count}">${html(tr("{count} questions in this subject", { count: group.count }))}</p>
+            </div>
+          </div>
+          ${papersHtml}
+        </section>`;
+    }).join("");
+
+    const tocHtml = subjectGroups.length > 1
+      ? `<nav class="pyq-study-toc" aria-label="${html(tr("Jump to a subject"))}">
+          <span class="pyq-study-toc__label">${html(tr("Jump to"))}</span>
+          ${subjectGroups.map((group, index) => `
+            <button class="pyq-study-toc__chip" type="button" data-study-jump="${index}" data-study-toc="${index}">
+              ${icon("book-open")} ${html(tr(group.subject))}
+            </button>`).join("")}
+        </nav>`
+      : "";
+
+    app.innerHTML = `
+      <section class="pyq-study" aria-labelledby="pyqStudyTitle">
+        <div class="pyq-study__bar">
+          <button class="btn btn--ghost btn--sm" type="button" data-edit-study-filters>${icon("chevron-left")} ${html(tr("Back to filters"))}</button>
+          ${stepsHtml(3)}
+        </div>
+        <div class="pyq-study__hero">
+          <div class="pyq-study__hero-copy">
+            <span class="pyq-study__hero-icon">${icon("book-open")}</span>
+            <div>
+              <p class="eyebrow">${html(tr("Study mode · Read & revise"))}</p>
+              <h2 id="pyqStudyTitle">${html(tr("Study previous-year questions"))}</h2>
+              <p>${html(tr("Read every question with its correct answer and detailed explanation, organised subject-wise and paper-wise. Take the test whenever you feel ready."))}</p>
+              <div class="pyq-study__meta">
+                <span class="badge badge--neutral">${html(exam.name)}</span>
+                <span class="badge badge--neutral">${html(tr("{count} questions", { count: total }))}</span>
+                <span class="badge badge--neutral">${html(tr(selectedSummaryText()))}</span>
+              </div>
+            </div>
+          </div>
+          <div class="pyq-study__hero-actions">
+            <button class="btn btn--blue" type="button" data-start-test-from-study>${icon("play")} ${html(tr("Take a test on this selection"))}</button>
+            <button class="btn btn--outline" type="button" data-back-exams>${icon("layers")} ${html(tr("Choose another exam"))}</button>
+          </div>
+        </div>
+        <div class="pyq-study__toolbar">
+          <label class="pyq-study__search">
+            <span class="pyq-study__search-icon">${icon("search")}</span>
+            <span class="sr-only">${html(tr("Search questions, topics or keywords"))}</span>
+            <input type="search" data-study-search value="${html(state.studyQuery || "")}" placeholder="${html(tr("Search questions, topics or keywords"))}" autocomplete="off" />
+            <button class="pyq-study__search-clear" type="button" data-study-search-clear aria-label="${html(tr("Clear search"))}">${icon("close")}</button>
+          </label>
+          <p class="pyq-study__status" data-study-status aria-live="polite">${html(tr("Showing {count} of {total} questions", { count: total, total }))}</p>
+        </div>
+        ${tocHtml}
+        <div class="pyq-study__list" data-study-list>
+          ${groupsHtml}
+        </div>
+        <p class="pyq-study-empty" data-study-search-empty hidden>
+          ${icon("search")}
+          <span>${html(tr("No questions match your search. Try a different topic or clear the search."))}</span>
+        </p>
+        <div class="pyq-study__footer-cta">
+          <div>
+            <h3>${html(tr("Ready to test yourself?"))}</h3>
+            <p>${html(tr("Start a practice test with the same filters, then review your score and explanations."))}</p>
+          </div>
+          <button class="btn btn--accent" type="button" data-start-test-from-study>${icon("play")} ${html(tr("Take a test on this selection"))}</button>
+        </div>
+      </section>`;
+  }
+
+  function syncStudyFilter() {
+    if (state.stage !== "study") return;
+    const query = String(state.studyQuery || "").trim().toLowerCase();
+    const tokens = query ? query.split(/\s+/).filter(Boolean) : [];
+    const cards = Array.from(app.querySelectorAll("[data-study-card]"));
+    let visible = 0;
+    cards.forEach((card) => {
+      const haystack = card.dataset.studySearch || "";
+      const matches = !tokens.length || tokens.every((token) => haystack.includes(token));
+      card.hidden = !matches;
+      if (matches) visible += 1;
+    });
+    app.querySelectorAll("[data-study-subject]").forEach((section) => {
+      const sectionCards = Array.from(section.querySelectorAll("[data-study-card]"));
+      const shown = sectionCards.filter((card) => !card.hidden).length;
+      section.hidden = shown === 0;
+      const count = section.querySelector("[data-study-subject-count]");
+      if (count) {
+        const total = Number(count.dataset.total || sectionCards.length);
+        count.textContent = tokens.length
+          ? tr("Showing {count} of {total} in this subject", { count: shown, total })
+          : tr("{count} questions in this subject", { count: total });
+      }
+      const index = section.dataset.studySubjectIndex;
+      const tocChip = app.querySelector(`[data-study-toc="${index}"]`);
+      if (tocChip) tocChip.hidden = shown === 0;
+    });
+    const toc = app.querySelector(".pyq-study-toc");
+    if (toc) {
+      const anyToc = Array.from(toc.querySelectorAll("[data-study-toc]")).some((chip) => !chip.hidden);
+      toc.hidden = !anyToc;
+    }
+    const status = app.querySelector("[data-study-status]");
+    if (status) {
+      status.textContent = tr("Showing {count} of {total} questions", { count: visible, total: cards.length });
+    }
+    const empty = app.querySelector("[data-study-search-empty]");
+    if (empty) empty.hidden = visible !== 0 || cards.length === 0;
+    const clear = app.querySelector("[data-study-search-clear]");
+    if (clear) clear.hidden = !query;
+  }
+
   function syncExplanationModalLock() {
     document.body.classList.toggle("pyq-modal-open", !!state.explanationModalKey);
   }
@@ -1041,8 +1323,10 @@
     if (state.stage === "configure") renderConfig();
     else if (state.stage === "test") renderTest();
     else if (state.stage === "result") renderResult();
+    else if (state.stage === "study") renderStudy();
     else renderExams();
     syncExplanationModalLock();
+    if (state.stage === "study") syncStudyFilter();
   }
 
   function openExplanationModal(key) {
@@ -1093,9 +1377,26 @@
     return order;
   }
 
+  function startStudy() {
+    const selected = selectedQuestions();
+    if (!selected.length) return;
+    state.questions = selected;
+    state.optionOrders = {};
+    state.answers = {};
+    state.current = 0;
+    state.result = null;
+    state.resultFilter = "all";
+    state.explanationModalKey = null;
+    state.studyQuery = "";
+    state.stage = "study";
+    render();
+    scrollToApp();
+  }
+
   function startTest() {
     const selected = selectedQuestions();
     if (!selected.length) return;
+    state.mode = "test";
     const shuffled = shuffleWithinSubjects(selected, state.questions);
     const previousOrders = state.optionOrders || {};
     const nextOrders = {};
@@ -1271,6 +1572,21 @@
   }
 
   app.addEventListener("click", (event) => {
+    const modeButton = event.target.closest("[data-set-mode]");
+    if (modeButton) {
+      const nextMode = modeButton.dataset.setMode === "study" ? "study" : "test";
+      if (state.mode !== nextMode) {
+        state.mode = nextMode;
+        state.explanationModalKey = null;
+        state.studyQuery = "";
+        if (state.stage === "study") state.stage = "configure";
+        render();
+        const activeMode = app.querySelector(`[data-set-mode="${nextMode}"]`);
+        if (activeMode) activeMode.focus({ preventScroll: true });
+      }
+      return;
+    }
+
     const examButton = event.target.closest("[data-select-exam]");
     if (examButton) {
       chooseExam(examButton.dataset.selectExam);
@@ -1286,6 +1602,7 @@
       state.result = null;
       state.explanationModalKey = null;
       state.resultFilter = "all";
+      state.studyQuery = "";
       render();
       scrollToApp();
       return;
@@ -1321,6 +1638,49 @@
 
     if (event.target.closest("[data-start-test]")) {
       startTest();
+      return;
+    }
+
+    if (event.target.closest("[data-start-study]")) {
+      startStudy();
+      return;
+    }
+
+    if (event.target.closest("[data-edit-study-filters]")) {
+      state.stage = "configure";
+      state.explanationModalKey = null;
+      render();
+      scrollToApp();
+      return;
+    }
+
+    if (event.target.closest("[data-start-test-from-study]")) {
+      startTest();
+      return;
+    }
+
+    const studyJump = event.target.closest("[data-study-jump]");
+    if (studyJump) {
+      const target = app.querySelector(`[data-study-subject-index="${studyJump.dataset.studyJump}"]`);
+      if (target && !target.hidden) {
+        const heading = target.querySelector("h2");
+        if (heading) {
+          heading.setAttribute("tabindex", "-1");
+          heading.focus({ preventScroll: true });
+        }
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      return;
+    }
+
+    if (event.target.closest("[data-study-search-clear]")) {
+      state.studyQuery = "";
+      const input = app.querySelector("[data-study-search]");
+      if (input) {
+        input.value = "";
+        input.focus();
+      }
+      syncStudyFilter();
       return;
     }
 
@@ -1394,6 +1754,13 @@
       render();
       scrollToApp();
     }
+  });
+
+  app.addEventListener("input", (event) => {
+    const input = event.target.closest("[data-study-search]");
+    if (!input) return;
+    state.studyQuery = input.value;
+    syncStudyFilter();
   });
 
   document.addEventListener("keydown", (event) => {
