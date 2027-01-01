@@ -150,23 +150,26 @@
       .reduce((total, paper) => total + (Array.isArray(paper.questions) ? paper.questions.length : 0), 0);
   }
 
-  function selectedQuestions() {
-    return questions
-      .filter((item) => {
-        const paper = item.paper;
-        if (paper.exam !== state.exam) return false;
-        if (!state.years.has(String(paper.year))) return false;
-        if (!state.subjects.has(paper.subject)) return false;
-        if (state.format !== "all" && paper.type !== state.format) return false;
-        return true;
-      })
-      .sort((a, b) => {
-        const yearDiff = Number(b.paper.year) - Number(a.paper.year);
-        if (yearDiff) return yearDiff;
-        const titleDiff = String(a.paper.title).localeCompare(String(b.paper.title));
-        if (titleDiff) return titleDiff;
-        return a.paperQuestionNumber - b.paperQuestionNumber;
-      });
+  // `preserveOrder` keeps the original data-file order (papers in the order
+  // they are added, questions in array order). Study mode uses that order;
+  // tests shuffle separately inside each subject group.
+  function selectedQuestions(preserveOrder) {
+    const filtered = questions.filter((item) => {
+      const paper = item.paper;
+      if (paper.exam !== state.exam) return false;
+      if (!state.years.has(String(paper.year))) return false;
+      if (!state.subjects.has(paper.subject)) return false;
+      if (state.format !== "all" && paper.type !== state.format) return false;
+      return true;
+    });
+    if (preserveOrder) return filtered;
+    return filtered.sort((a, b) => {
+      const yearDiff = Number(b.paper.year) - Number(a.paper.year);
+      if (yearDiff) return yearDiff;
+      const titleDiff = String(a.paper.title).localeCompare(String(b.paper.title));
+      if (titleDiff) return titleDiff;
+      return a.paperQuestionNumber - b.paperQuestionNumber;
+    });
   }
 
   function shuffleList(list) {
@@ -1158,15 +1161,17 @@
     const items = state.questions;
     const lang = activeLang();
     const total = items.length;
-    const subjectMap = new Map();
     const subjectGroups = [];
 
+    // Keep the exact order of the question bank file: papers stay in the
+    // order they are written in data/pyq/*, and questions stay in array
+    // order. Subject sections are only started when the subject changes,
+    // so nothing is re-sorted or shuffled in study mode.
     items.forEach((item) => {
       const subject = String(item.paper.subject || "");
-      let group = subjectMap.get(subject);
-      if (!group) {
+      let group = subjectGroups[subjectGroups.length - 1];
+      if (!group || group.subject !== subject) {
         group = { subject, count: 0, paperMap: new Map(), papers: [] };
-        subjectMap.set(subject, group);
         subjectGroups.push(group);
       }
       let paperGroup = group.paperMap.get(item.paper.id);
@@ -1178,7 +1183,6 @@
       group.count += 1;
       paperGroup.entries.push({ item, number: group.count });
     });
-    subjectGroups.sort((a, b) => String(a.subject).localeCompare(String(b.subject)));
 
     const groupsHtml = subjectGroups.map((group, groupIndex) => {
       const papersHtml = group.papers.map((paperGroup) => {
@@ -1378,7 +1382,7 @@
   }
 
   function startStudy() {
-    const selected = selectedQuestions();
+    const selected = selectedQuestions(true);
     if (!selected.length) return;
     state.questions = selected;
     state.optionOrders = {};
